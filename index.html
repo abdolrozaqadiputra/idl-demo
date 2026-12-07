@@ -172,6 +172,19 @@ fieldset{border:0;margin:0;padding:0;min-width:0}fieldset.q{border:1px solid var
 .scale button.inv{background:#173C63;color:#C9D3E3;border-color:#173C63}.scale button.inv.on{background:#fff;color:var(--navy)}
 .seg.dark{background:#082037;border-color:#173C63}.seg.dark button{color:#C9D3E3}.seg.dark button.on{color:var(--ink)}
 .cal .ev{word-break:break-word}
+.lvrow{display:grid;grid-template-columns:minmax(0,1fr) 120px 30px 34px;gap:8px;align-items:center;padding:5px 0}
+.lvbar{display:flex;gap:3px}.lvbar i{flex:1;height:10px;border-radius:3px;background:var(--line);position:relative}.lvbar i.on{background:var(--navy2)}.lvbar i.tg{outline:2px solid var(--red2);outline-offset:1px}
+.heat2{display:grid;gap:3px;font-size:12px;min-width:640px}.heat2 .hh{text-align:center;font-weight:800;padding:4px}.heat2 .hh span{font-weight:600;color:var(--mut);font-size:10px}.heat2 .hr{display:flex;align-items:center;font-weight:700;padding-right:6px}
+.hc{border:0;border-radius:6px;padding:6px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;min-height:44px;font:inherit}.hc b{font-size:13px}.hc span{font-size:11px;opacity:.9}.hc.on{outline:3px solid var(--red2);outline-offset:1px}
+.fnb{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 40px;gap:10px;align-items:center;width:100%;background:none;border:0;padding:6px 4px;border-radius:8px;cursor:pointer;text-align:left;color:inherit;font:inherit}.fnb:hover,.fnb.on{background:var(--soft)}.fnb .b{height:20px;border-radius:5px;background:var(--navy2)}
+.fn{grid-template-columns:minmax(0,190px) minmax(0,1fr) 44px}
+.verifgrid{grid-template-columns:minmax(0,340px) minmax(0,1fr)}
+.vitem{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px;cursor:pointer;color:inherit;font:inherit;border-radius:8px}.vitem.on{background:var(--navy);color:#fff}.vitem.on .muted{color:#C9D3E3}
+.docbox{min-height:200px;border:1px dashed var(--line2);border-radius:10px;display:grid;place-items:center;padding:10px;background:var(--soft)}.docbox img{max-width:100%;max-height:360px;border-radius:6px}
+.rowlink{cursor:pointer}.rowlink:hover td{background:var(--soft)}
+details>summary.btn{list-style:none}details>summary.btn::-webkit-details-marker{display:none}
+@media(max-width:820px){.verifgrid{grid-template-columns:1fr}.lvrow{grid-template-columns:minmax(0,1fr) 90px 28px 30px}.fnb,.fn{grid-template-columns:minmax(0,120px) minmax(0,1fr) 40px}}
+
 .pill{align-self:flex-start}
 @media(max-width:820px){.grps .grp{flex:none}.grps .nav{overflow:visible}.grps{scrollbar-width:none}.hero,.thead,.calgrid,.tnagrid,.dirgrid{grid-template-columns:1fr}.skrow{grid-template-columns:1fr}}
 </style>
@@ -291,7 +304,7 @@ V['p-beranda']=()=>{
   ['Post-test COM-01',`Nilai ${P('COM-01').post.score} · naik ${P('COM-01').post.score-P('COM-01').pre.score} poin dari pre-test`,'selesai','done','p-belajar','COM-01']];
  const notif=[['Pengingat: Form A COM-01 tenggat 11 Feb','Email dan WhatsApp · hari ini 07.00','var(--red)'],['MAN-PP-01 Visi, Misi & Panca Prima sudah dibuka','Sejak 29 Jan','var(--navy2)'],['Siti Aminah memberi kesempatan praktik di briefing Line 2','Atasan · kemarin','var(--navy2)']];
  if(S.formB)notif.unshift([`Siti Aminah mengisi Form B COM-01: ${S.formB.decision}`,'baru saja','var(--ok)']);
- const cats=Object.keys(CAT).map(k=>{const ts=T.filter(t=>t.code.startsWith(k+'-'));return[k,CAT[k],ts.filter(t=>P(t.code).post.done).length,ts.length]});
+ const cats=Object.keys(CAT).map(k=>{const ts=T.filter(t=>t.code.startsWith(k+'-'));return[k,CAT[k],ts.filter(t=>P(t.code).post.done).length,ts.length]}).filter(x=>x[3]);
  return `<div class="top"><div><p class="eyebrow">Senin, 1 Februari 2027 · Selamat pagi, Rina</p><h1>${S.formASent?'Form A COM-01 terkirim. Tinggal tunggu konfirmasi atasan.':`Minggu ini, catat ${left} instruksi lagi untuk Form A.`}</h1></div>
  <label class="f" style="width:min(340px,100%)"><span class="muted small">Cari topik</span><input type="search" data-a="search" placeholder="Cari kode atau judul topik"></label></div>
  <div id="searchRes"></div>
@@ -310,10 +323,10 @@ V['p-beranda']=()=>{
  <section class="card" style="background:var(--soft)"><p class="eyebrow" style="font-weight:800">BERIKUTNYA DI JADWAL</p>${next.map(t=>`<a href="#p-belajar" data-a="opentopic" data-v="${t.code}" class="card" style="display:flex;justify-content:space-between;gap:10px;margin-top:10px;text-decoration:none;padding:14px"><span><b>${t.code} · ${esc(t.name)}</b><br><span class="muted small">${cat(t.code)}</span></span><span class="pill">${fmtS(t.rel)}</span></a>`).join('')}</section></div>`};
 
 V['p-katalog']=()=>{
- const f=ui.katF;const list=T.filter(t=>f==='Semua'||cat(t.code)===f);
+ const f=ui.katF;const list=T.filter(t=>f==='Semua'||groupOf(t.code)===f);
  return `<div class="top"><div><p class="eyebrow">Jadwal rilis 2027 dari HC Development</p><h1>Katalog 15 topik</h1></div></div>
- <div class="chipsel" role="group" aria-label="Filter kategori">${['Semua',...Object.values(CAT)].map(c=>`<button class="${f===c?'on':''}" data-a="katf" data-v="${c}">${c}</button>`).join('')}</div>
- <div class="grid g3 mt">${list.map(t=>{const[s,k]=status(t.code);return `<a href="#p-belajar" data-a="opentopic" data-v="${t.code}" class="card tcard">${cover(t.code)}<div class="between" style="margin-top:10px"><b class="small">${t.code} · ${cat(t.code)}</b><span class="pill ${k}">${s}</span></div><b style="display:block">${esc(t.name)}</b><span class="muted small">Video ${mm(t.dur)} · 5 soal · dibuka ${fmtL(t.rel)}${PREREQ[t.code]?` · prasyarat ${PREREQ[t.code]}`:''}</span></a>`}).join('')}</div>`};
+ <div class="chipsel" role="group" aria-label="Filter kategori">${['Semua','General','Core','Leadership','Technical'].map(c=>`<button class="${f===c?'on':''}" data-a="katf" data-v="${c}">${c==='Semua'?c:c+' competency'}</button>`).join('')}</div>${f!=='Semua'?`<p class="muted small mt">${esc(GROUPS.find(g=>g.id===f).note)}</p>`:''}${list.length?'':'<p class="card mt">Belum ada topik e-learning di kelompok ini.</p>'}
+ <div class="grid g3 mt">${list.map(t=>{const[s,k]=status(t.code);return `<a href="#p-belajar" data-a="opentopic" data-v="${t.code}" class="card tcard">${cover(t.code)}<div class="between" style="margin-top:10px"><b class="small">${t.code} · ${groupOf(t.code)}</b><span class="pill ${k}">${s}</span></div><b style="display:block">${esc(t.name)}</b><span class="muted small">Video ${mm(t.dur)} · 5 soal · dibuka ${fmtL(t.rel)}${PREREQ[t.code]?` · prasyarat ${PREREQ[t.code]}`:''}</span></a>`}).join('')}</div>`};
 
 function testView(c){
  const t=TP[c],qs=t.questions,kind=ui.test;
@@ -401,7 +414,7 @@ V['p-kalender']=()=>{
 V['p-profil']=()=>{
  const isA=S.role==='atasan';const pp=PEOPLE.find(x=>x[0]===(isA?'Siti Aminah':'Rina Kusuma'));
  const lv=c=>isA?(pp[3][c]||0):level(c);
- const groups=Object.keys(CAT).map(k=>[CAT[k],T.filter(t=>t.code.startsWith(k+'-')).map(t=>t.code)]);
+ const groups=Object.keys(CAT).map(k=>[groupOf(k+'-')+' · '+CAT[k],T.filter(t=>t.code.startsWith(k+'-')).map(t=>t.code)]).filter(g=>g[1].length);
  const hist=isA?[]:Object.entries(S.prog).filter(([c,p])=>p.pre.done).map(([c,p])=>[fmtS(TP[c].rel),c+' '+TP[c].name,`${p.pre.score} → ${p.post.done?p.post.score:'—'}`]);
  return `<div class="card" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:18px"><span class="av" style="width:64px;height:64px;font-size:20px;background:var(--navy);color:#fff">${isA?'SA':'RK'}</span><div style="flex:1;min-width:200px"><h1>${pp[0]}</h1><p class="muted">${pp[1]} · atasan ${pp[2]}</p></div>
  <div class="row">${[[T.filter(t=>lv(t.code)>=3).length,'Level 3'],[T.filter(t=>lv(t.code)===2).length,'Level 2'],[isA?'—':hours().toFixed(1).replace('.',','),'jam 2027']].map(([v,l])=>`<div style="text-align:center;padding:8px 16px;border:1px solid var(--line);border-radius:10px"><b style="font-size:22px;display:block">${v}</b><span class="small muted">${l}</span></div>`).join('')}</div></div>
@@ -409,8 +422,7 @@ V['p-profil']=()=>{
  ${groups.map(([n,cs])=>`<div class="skrow"><b class="small">${n}</b><div class="chips">${cs.map(c=>`<span class="l${lv(c)}" title="${esc(tname(c))}">${c}</span>`).join('')}</div></div>`).join('')}
  <p class="muted small mt">Level 2 tercatat setelah Form B dikonfirmasi; Level 3 setelah Form C terverifikasi.</p></section>
  <section class="card"><h2>Sertifikat</h2>${!isA&&S.formB&&S.formB.decision==='Dikonfirmasi'?`<article class="cert"><p class="small" style="color:#C9A24A;font-weight:800">LEVEL 2 TERKONFIRMASI</p><p style="font-size:22px;font-weight:800">Active Listening</p><p class="small" style="color:#C9D3E3">${pp[0]} · COM-01 · Form B oleh Siti Aminah</p></article>`:`<p class="muted small" style="margin-top:8px">Sertifikat internal terbit otomatis setelah Level 3 terverifikasi (Form C). Pilot pertama selesai Maret 2027.</p>`}
- <div class="between" style="padding:10px 0;border-bottom:1px solid var(--line)"><span><b>Ahli K3 Umum</b><br><span class="muted small">Eksternal · contoh data · berlaku s.d. Mar 2027</span></span><span class="pill warn">Habis 60 hr</span></div>
- <label class="btn mt" style="width:100%">+ Unggah sertifikat eksternal<input type="file" data-a="certup" accept=".pdf,image/*" class="vh"></label></section></div>
+ ${certSection(isA)}</section></div>
  ${isA?'':`<section class="card mt"><h2>Riwayat training</h2>${hist.map(([d,t,s])=>`<div class="row" style="flex-wrap:nowrap;padding:10px 0;border-bottom:1px solid var(--line)"><span class="muted small" style="min-width:52px">${d}</span><b style="flex:1">${esc(t)}</b><span class="small" style="font-weight:800">${s}</span></div>`).join('')}</section>`}`};
 
 /* ---------- atasan ---------- */
@@ -524,6 +536,249 @@ V['a-analitik']=()=>{
  <section class="card"><h2>Funnel per topik (contoh)</h2>${[['Diundang',16],['Post-test',15],['Form A',13],['Form B',12],['Form C ≥ 3 kali',10],['Level 3',9]].map(([s,n],i)=>`<div class="fn"><span>${s}</span><div class="b" style="width:${n/16*100}%;background:${i>=4?'var(--red)':'var(--navy2)'}"></div><b>${n}</b></div>`).join('')}</section></div>
  <section class="card mt" style="background:var(--navy);color:#fff;border-color:var(--navy)"><div class="between"><div><h2>Simulasi passing score</h2><p class="small" style="color:#C9D3E3">Passing score belum ditetapkan · contoh dari 16 peserta</p></div><div class="seg dark">${[60,80,100].map(v=>`<button data-a="pass" data-v="${v}" class="${ui.passT===v?'on':''}">≥ ${v}</button>`).join('')}</div></div><p style="font-size:44px;font-weight:800;margin-top:10px">${rates[ui.passT]}</p><p class="small" style="color:#C9D3E3">peserta lulus post-test pada ambang ini</p></section>`};
 
+/* =====================================================================
+   FITUR TAMBAHAN: kerangka kompetensi, direktori >1.000 karyawan,
+   verifikasi sertifikat, dashboard riwayat training.
+   Karyawan, SBU, riwayat, dan sertifikat = DATA CONTOH (dibangkitkan).
+   ===================================================================== */
+/* --- kerangka kompetensi (dari competency_framework.csv & competency_dictionary.csv) --- */
+const GROUPS=[
+ {id:'General',note:'Usulan: 8 kompetensi lapisan "Basic Staff (mandatory)" dari competency_framework.csv. Perlu konfirmasi.',todo:false},
+ {id:'Core',note:'Usulan: budaya kerja & nilai perusahaan (topik MAN). Isi resmi: TODO.',todo:false},
+ {id:'Leadership',note:'TODO: daftar kompetensi Leadership belum diterima.',todo:true},
+ {id:'Technical',note:'TODO: kompetensi Technical per fungsi belum diterima (jobdesk_mapping: "technical remains role-specific").',todo:true}];
+const COMPS=[
+ ['COM','Effective Communication','General','Menyampaikan dan menerima informasi kerja secara jelas, runtut, dan terkonfirmasi, lisan maupun tertulis/digital.'],
+ ['TWC','Teamwork & Collaboration','General','Bekerja sama lintas peran dan fungsi, serah terima informasi lengkap, mengelola beda pendapat, dan menepati komitmen.'],
+ ['PS','Basic Problem Solving','General','Merumuskan masalah berbasis fakta, menelusuri penyebab, membandingkan solusi, dan mengecek hasil.'],
+ ['WP','Work Planning & Prioritization','General','Menyusun prioritas dan rencana kerja realistis, memantau progres, dan mengelola perubahan atau keterlambatan.'],
+ ['RD','Reporting & Data Accuracy','General','Menghasilkan data dan laporan yang akurat, lengkap, ringkas, dan mengeskalasi kendala dengan bukti.'],
+ ['DP','Digital Work Practices','General','Mengelola file, versi, dan dokumen digital secara rapi dan aman, serta menjaga kerahasiaan data.'],
+ ['CI','Continuous Improvement','General','Mengenali pemborosan, menguji perbaikan kecil secara terkontrol, dan menstandarkan cara kerja yang lebih baik.'],
+ ['SA','Safety & Compliance Awareness','General','Mengikuti SOP dan aturan keselamatan, berhenti dan mengecek saat berisiko, serta melapor lewat jalur resmi.'],
+ ['MAN','Budaya Kerja (5R, Visi Misi & Panca Prima)','Core','Menjalankan 5R di area kerja serta memahami dan menerapkan visi, misi, dan nilai Panca Prima.']];
+const SUBS=[['COM-01','Active Listening'],['COM-02','Clear & Structured Communication'],['COM-03','Assertive Communication'],['COM-04','Questioning & Clarification'],['COM-05','Feedback & Receiving Feedback'],['COM-06','Digital & Written Communication'],['TWC-01','Role Clarity & Shared Goals'],['TWC-02','Handover & Information Sharing'],['TWC-03','Managing Disagreement'],['TWC-04','Dependability & Follow-through'],['PS-01','Define the Problem'],['PS-02','Find Root Causes: 5 Whys'],['PS-03','Generate & Compare Solutions'],['PS-04','Check Results & Prevent Recurrence'],['WP-01','Prioritize Tasks'],['WP-02','Plan Work & Estimate Time'],['WP-03','Managing Changes & Delays'],['RD-01','Data Accuracy & Double-checking'],['RD-02','Writing a Useful Work Update'],['RD-03','Escalation & Evidence'],['DP-01','Digital File & Version Management'],['DP-02','Spreadsheet & Document Hygiene'],['DP-03','Cybersecurity & Data Confidentiality'],['CI-01','Spot Waste & Improvement Opportunities'],['CI-02','Small Experiments & Standardization'],['SA-01','Stop, Check, Report'],['MAN-5R-01','5R di Area Kerja'],['MAN-PP-01','Visi, Misi & Panca Prima']];
+const CIDX=Object.fromEntries(COMPS.map((c,i)=>[c[0],i]));
+const compOf=sub=>CIDX[sub.split('-')[0]];
+COMPS.forEach(c=>{CAT[c[0]]=c[1]});
+const groupOf=code=>COMPS[CIDX[code.split('-')[0]]]?.[2]||'General';
+
+/* --- organisasi (departemen dari jobdesk_mapping.csv; nama SBU = TODO) --- */
+const SBUS=['SBU 1','SBU 2','SBU 3','SBU 4','SBU 5'];
+const DEPTS=[['Operasional','Production',30],['Operasional','Material Preparation',6],['Operasional','PPC',4],['Operasional','Engineering',4],['Operasional','Engineering Product',3],['Operasional','Inventory Control',5],['Operasional','MSQA',3],['Operasional','Mechanical',6],['Operasional','Quality Control',9],['Komersial','Marketing',3],['Komersial','Procurement',2],['Komersial','Purchasing',2],['Keuangan & Akuntansi','Akuntansi',3],['HRGA, Legal & HSE','HSE',2],['HRGA, Legal & HSE','HR/Personalia',3],['HRGA, Legal & HSE','Legal/GA',2]];
+const ROLES=['Operator','Staff','Leader','Supervisor','Manager'];
+const ROLE_BASE={Operator:1.5,Staff:1.9,Leader:2.3,Supervisor:2.6,Manager:3};
+const ROLE_TARGET={Operator:2,Staff:3,Leader:3,Supervisor:3,Manager:3};
+const QS=['Q1 2025','Q2 2025','Q3 2025','Q4 2025','Q1 2026','Q2 2026','Q3 2026','Q4 2026'];
+const CERT_TYPES=[['Ahli K3 Umum','Kemnaker RI',3,['HSE','Production','Mechanical']],['SIO Operator Forklift','Kemnaker RI',5,['Inventory Control','Production','Material Preparation']],['Juru Las SMAW','BNSP / LSP',3,['Mechanical','Production','Engineering']],['ISO 9001:2015 Internal Auditor','Lembaga pelatihan',0,['Quality Control','MSQA','PPC']],['ISO 14001 Awareness','Lembaga pelatihan',0,['HSE','MSQA','Legal/GA']],['Petugas P3K','Kemnaker RI',4,['HSE','Production','HR/Personalia']],['Petugas Peran Kebakaran','Kemnaker RI',3,['HSE','Legal/GA','Production']],['Brevet Pajak A & B','Lembaga pelatihan',0,['Akuntansi']],['Ahli Pengadaan','Lembaga sertifikasi',3,['Procurement','Purchasing']],['Microsoft Excel Associate','Certiport',0,['PPC','Marketing','Akuntansi','Inventory Control']]];
+
+/* --- pembangkit data contoh (deterministik) --- */
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const pick=(r,a)=>a[Math.floor(r()*a.length)];
+const wpick=(r,a,w)=>{let s=w.reduce((x,y)=>x+y,0),u=r()*s;for(let i=0;i<a.length;i++){u-=w[i];if(u<=0)return a[i]}return a[a.length-1]};
+const FN=['Agus','Budi','Dedi','Eko','Fajar','Hendra','Joko','Rudi','Slamet','Wahyu','Yusuf','Arif','Bayu','Dimas','Gilang','Hadi','Irfan','Kurniawan','Lukman','Rizki','Taufik','Teguh','Andi','Bambang','Doni','Ilham','Reza','Surya','Adi','Galih','Siti','Dewi','Rina','Ayu','Lina','Nur','Fitri','Indah','Wulan','Ratna','Sri','Yuni','Maya','Putri','Dian','Tika','Novi','Lestari','Endah','Rahma'];
+const LN=['Santoso','Wijaya','Pratama','Saputra','Hidayat','Gunawan','Kusuma','Lestari','Prakoso','Nugroho','Setiawan','Susanto','Purnomo','Wibowo','Hartono','Rahman','Firmansyah','Kurniawan','Ramadhan','Permana','Utomo','Sasmita','Hakim','Maulana','Siregar','Nasution','Harahap','Sihombing','Aminah','Marlina','Wulandari','Anggraini','Fauzi','Syahputra','Hermawan','Suryadi','Prasetyo','Mulyadi','Haryanto','Iskandar'];
+const D=(()=>{const r=rng(20270201);const E=[],R=[],C=[];
+ const bias={};SBUS.forEach(s=>DEPTS.forEach(d=>COMPS.forEach((c,ci)=>{bias[s+'|'+d[1]+'|'+ci]=(r()-.55)*.9})));
+ const office=new Set(['PPC','Engineering','Engineering Product','MSQA','Marketing','Procurement','Purchasing','Akuntansi','HSE','HR/Personalia','Legal/GA']);
+ const sbuW=[30,25,20,15,10];let nik=0;
+ for(let i=0;i<1248;i++){const sbu=wpick(r,SBUS,sbuW);const d=wpick(r,DEPTS,DEPTS.map(x=>x[2]));const dept=d[1];
+  const role=office.has(dept)?wpick(r,ROLES,[0,70,8,15,7]):wpick(r,ROLES,[70,14,9,5,2]);
+  const fn=pick(r,FN),ln=pick(r,LN);const join=2008+Math.floor(r()*18);
+  const e={id:i,nik:String(join%100).padStart(2,'0')+String(SBUS.indexOf(sbu)+1)+String(1000+(nik++)).slice(-4)+String(Math.floor(r()*90+10)),name:fn+' '+ln,sbu,fungsi:d[0],dept,role,join,boss:null,lv0:[],lvq:[],tr:0};
+  e.lv0=COMPS.map(()=>Math.max(1,Math.min(5,Math.round(ROLE_BASE[role]+(r()-.5)*1.2))));
+  const cur=e.lv0.slice();
+  for(let q=0;q<8;q++){
+   const n=r()<.55?1:r()<.25?2:0;
+   for(let k=0;k<n;k++){
+    const ci=r()<.6?cur.indexOf(Math.min(...cur)):Math.floor(r()*COMPS.length);
+    const subs=SUBS.filter(s=>compOf(s[0])===ci);const sub=pick(r,subs)[0];
+    const b=bias[sbu+'|'+dept+'|'+ci];
+    const pre=Math.round(40+r()*35);const post=Math.min(100,Math.round(pre+5+r()*35+b*20));
+    const lb=cur[ci];let la=lb;
+    if(post>=80&&r()<.5+b)la=Math.min(5,lb+1);else if(r()<.12-b*.25)la=Math.max(1,lb-1);
+    cur[ci]=la;
+    const m=q*3+Math.floor(r()*3),day=1+Math.floor(r()*27);const y=2025+Math.floor(m/12);
+    const kind=pick(r,['Kelas offline','Kelas offline','Online live','Eksternal']);
+    const reason=wpick(r,['Gap kompetensi','Usulan atasan','Wajib (mandatory)'],[5,3,2]);
+    R.push({e:i,sub,ci,q,date:`${y}-${String(m%12+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`,kind,reason,pre,post,lb,la});e.tr++}
+   for(let ci=0;ci<COMPS.length;ci++){const b=bias[sbu+'|'+dept+'|'+ci];if(b<-.15&&r()<-b*.22)cur[ci]=Math.max(1,cur[ci]-1)}
+   e.lvq.push(cur.slice())}
+  E.push(e)}
+ /* atasan: supervisor/manager di SBU+dept yang sama */
+ E.forEach(e=>{if(e.role==='Manager')return;const b=E.find(x=>x.sbu===e.sbu&&x.dept===e.dept&&x!==e&&ROLES.indexOf(x.role)>ROLES.indexOf(e.role));e.boss=b?b.id:null});
+ /* sertifikat */
+ let cid=0;E.forEach(e=>{const pool=CERT_TYPES.filter(c=>c[3].includes(e.dept));const n=pool.length?(r()<.55?1:0)+(r()<.2?1:0):0;
+  for(let k=0;k<n;k++){const c=pick(r,pool);const iy=2019+Math.floor(r()*8);const im=Math.floor(r()*12);const issued=new Date(iy,im,1+Math.floor(r()*27));
+   const until=c[2]?new Date(iy+c[2],im,issued.getDate()):null;const u=r();
+   C.push({id:'C'+(cid++),e:e.id,name:c[0],issuer:c[1],no:`${c[0].split(' ').map(w=>w[0]).join('').toUpperCase()}/${iy}/${String(Math.floor(r()*9000+1000))}`,issued,until,up:new Date(2027,0,4+Math.floor(r()*27)),st:u<.035?'wait':u<.05?'reject':u<.06?'more':'ok',reason:u>=.035&&u<.05?'Nomor sertifikat tidak ditemukan di situs penerbit':u>=.05&&u<.06?'Halaman 2 sertifikat belum diunggah':''})}});
+ /* tokoh demo */
+ const rina=E.find(e=>e.sbu==='SBU 1'&&e.dept==='Quality Control'&&e.role==='Staff');const siti=E.find(e=>e.sbu==='SBU 1'&&e.dept==='Quality Control'&&e.role==='Supervisor');
+ if(siti){siti.name='Siti Aminah'}if(rina){rina.name='Rina Kusuma';rina.boss=siti?siti.id:rina.boss}
+ return{E,R,C,rina}})();
+const lvlAt=(e,ci,k)=>k<0?e.lv0[ci]:e.lvq[k][ci];
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+const f1=x=>x.toFixed(1).replace('.',',');
+const fdate=d=>d?`${d.getDate()} ${MONTHS[d.getMonth()].slice(0,3)} ${d.getFullYear()}`:'—';
+const subName=s=>(SUBS.find(x=>x[0]===s)||[s,s])[1];
+const initials=n=>n.split(' ').map(w=>w[0]).slice(0,2).join('');
+
+/* --- status sertifikat: keputusan admin & unggahan Rina disimpan di S --- */
+S.cdec=S.cdec||{};S.myCerts=S.myCerts||[];
+const fileURL={};
+const allCerts=()=>D.C.concat(S.myCerts.map(c=>({...c,e:D.rina.id,issued:new Date(c.issued),until:c.until?new Date(c.until):null,up:new Date(2027,1,1),mine:true})));
+const certSt=c=>S.cdec[c.id]?S.cdec[c.id].st:c.st;
+const certReason=c=>S.cdec[c.id]?S.cdec[c.id].reason:c.reason;
+const ST={ok:['Terverifikasi','ok'],wait:['Menunggu verifikasi','warn'],reject:['Ditolak','red'],more:['Perlu dokumen tambahan','red']};
+const CTODAY=new Date(2027,1,1);
+const daysLeft=c=>c.until?Math.round((c.until-CTODAY)/864e5):null;
+
+/* --- sertifikat di profil peserta --- */
+function certSection(isA){
+ if(isA)return '';
+ const mine=allCerts().filter(c=>c.e===D.rina.id);
+ return `${mine.map(c=>{const[s,k]=ST[certSt(c)];const dl=daysLeft(c);return `<div class="between" style="padding:10px 0;border-bottom:1px solid var(--line)"><span><b>${esc(c.name)}</b><br><span class="muted small">${esc(c.issuer)} · No. ${esc(c.no)} · ${c.until?'berlaku s.d. '+fdate(c.until):'tanpa masa berlaku'}</span>${certReason(c)&&certSt(c)!=='ok'?`<br><span class="small" style="color:var(--red2)">Catatan HC: ${esc(certReason(c))}</span>`:''}</span><span class="pill ${k}">${s}${certSt(c)==='ok'&&dl!==null&&dl<=60?` · habis ${dl} hr`:''}</span></div>`}).join('')||'<p class="muted small mt">Belum ada sertifikat eksternal.</p>'}
+ <details class="mt"><summary class="btn" style="width:100%">+ Unggah sertifikat eksternal</summary>
+ <form data-f="certup" class="grid g2e mt" style="gap:10px"><label class="f">Nama sertifikasi<input type="text" name="name" required placeholder="mis. Ahli K3 Umum"></label><label class="f">Lembaga penerbit<input type="text" name="issuer" required placeholder="mis. Kemnaker RI"></label>
+ <label class="f">Nomor sertifikat<input type="text" name="no" required></label><label class="f">Tanggal terbit<input type="date" name="issued" required></label>
+ <label class="f">Berlaku sampai<input type="date" name="until"><span class="muted small" style="font-weight:500">Kosongkan bila seumur hidup</span></label>
+ <label class="f">Berkas (foto/PDF)<input type="file" name="file" accept=".pdf,image/*" required></label>
+ <button class="btn pri" style="grid-column:1/-1">Kirim ke Admin HC untuk verifikasi</button></form></details>`}
+
+/* --- navigasi admin baru --- */
+NAV.admin=[['PERENCANAAN',[['a-tna','TNA 2027',()=>String(S.tna.filter(r=>r[5]==='wait').length||'')],['a-seleksi','Seleksi peserta'],['a-jadwal','Jadwal 2027']]],
+ ['KOMPETENSI & KONTEN',[['a-kerangka','Kerangka kompetensi'],['a-konten','Konten & bank soal'],['a-angkatan','Angkatan & notifikasi']]],
+ ['ORGANISASI',[['a-direktori','Direktori & talenta'],['a-verif','Verifikasi sertifikat',()=>String(allCerts().filter(c=>certSt(c)==='wait').length||'')],['a-pengguna','Pengguna & akses',()=>String(Object.values(S.pend).filter(v=>v==='wait').length||'')]]],
+ ['LAPORAN',[['a-riwayat','Riwayat training'],['a-analitik','Analitik & laporan']]]];
+
+const sampleNote=`<p class="pill warn" style="white-space:normal;margin-bottom:14px">Data contoh: ${D.E.length.toLocaleString('id-ID')} karyawan, nama SBU, riwayat, dan sertifikat dibangkitkan untuk demo. Nama SBU asli: TODO.</p>`;
+const sel=(key,opts,val,label)=>`<label class="f"><span class="muted small">${label}</span><select data-flt="${key}">${opts.map(o=>Array.isArray(o)?`<optgroup label="${esc(o[0])}">${o[1].map(x=>`<option ${x===val?'selected':''}>${esc(x)}</option>`).join('')}</optgroup>`:`<option ${o===val?'selected':''}>${esc(o)}</option>`).join('')}</select></label>`;
+const deptOpts=()=>['Semua',...[...new Set(DEPTS.map(d=>d[0]))].map(f=>[f,DEPTS.filter(d=>d[0]===f).map(d=>d[1])])];
+
+/* --- halaman: kerangka kompetensi --- */
+V['a-kerangka']=()=>`<div class="top"><div><p class="eyebrow">Sumber: competency_framework.csv & competency_dictionary.csv · status "Belum divalidasi"</p><h1>Kerangka kompetensi</h1></div></div>
+ <div class="grid g2e">${GROUPS.map(g=>{const cs=COMPS.filter(c=>c[2]===g.id);return `<section class="card" style="${g.todo?'border-style:dashed':''}"><div class="between"><h2>${g.id} competency</h2><span class="pill ${g.todo?'red':'warn'}">${g.todo?'TODO':'Usulan · perlu konfirmasi'}</span></div><p class="muted small">${esc(g.note)}</p>
+ ${cs.map(c=>`<details class="disc"><summary><b>${c[0]} · ${esc(c[1])}</b> <span class="muted small">${SUBS.filter(s=>compOf(s[0])===CIDX[c[0]]).length} subkompetensi</span></summary><p class="small">${esc(c[3])}</p><ul class="small plain">${SUBS.filter(s=>compOf(s[0])===CIDX[c[0]]).map(s=>`<li style="padding:3px 0">${s[0]} ${esc(s[1])} ${TP[s[0]]?'<span class="pill ok">video siap</span>':'<span class="pill mut">belum ada video</span>'}</li>`).join('')}</ul></details>`).join('')||`<p class="small mt">Kirimkan daftar kompetensi ${g.id} beserta subkompetensinya, nanti langsung muncul di sini, di profil karyawan, dan di dashboard.</p>`}</section>`}).join('')}</div>`;
+
+/* --- halaman: direktori --- */
+const dirF=()=>{const f=ui.dir||(ui.dir={sbu:'Semua',dept:'Semua',role:'Semua',cert:'Semua',q:'',page:0});return f};
+function dirList(){const f=dirF(),q=f.q.trim().toLowerCase();const verified=new Set();if(f.cert!=='Semua')allCerts().forEach(c=>{if(c.name===f.cert&&certSt(c)==='ok'&&(daysLeft(c)===null||daysLeft(c)>0))verified.add(c.e)});
+ return D.E.filter(e=>(f.sbu==='Semua'||e.sbu===f.sbu)&&(f.dept==='Semua'||e.dept===f.dept)&&(f.role==='Semua'||e.role===f.role)&&(f.cert==='Semua'||verified.has(e.id))&&(!q||e.name.toLowerCase().includes(q)||e.nik.includes(q))).sort((a,b)=>a.name.localeCompare(b.name))}
+V['a-direktori']=()=>{const f=dirF(),L=dirList(),per=25,pages=Math.max(1,Math.ceil(L.length/per));f.page=Math.min(f.page,pages-1);const rows=L.slice(f.page*per,f.page*per+per);
+ const vc=new Map();allCerts().forEach(c=>{if(certSt(c)==='ok')vc.set(c.e,(vc.get(c.e)||0)+1)});
+ return `<div class="top"><div><p class="eyebrow">Keahlian, sertifikasi, dan riwayat training per karyawan</p><h1>Direktori & talenta</h1></div><button class="btn" data-a="dirxls">Ekspor hasil (CSV)</button></div>${sampleNote}
+ <section class="card"><div class="grid g4" style="gap:12px">${sel('sbu',['Semua',...SBUS],f.sbu,'SBU')}${sel('dept',deptOpts(),f.dept,'Departemen')}${sel('role',['Semua',...ROLES],f.role,'Jabatan')}${sel('cert',['Semua',...CERT_TYPES.map(c=>c[0])],f.cert,'Punya sertifikat terverifikasi & berlaku')}</div>
+ <label class="f mt"><span class="muted small">Cari nama atau NIK</span><input type="search" data-flt="q" value="${esc(f.q)}" placeholder="Ketik nama atau NIK"></label></section>
+ <section class="card mt"><div class="between"><h2>${L.length.toLocaleString('id-ID')} karyawan</h2><span class="muted small">Halaman ${f.page+1} dari ${pages}</span></div>
+ <div class="scroll mt"><table class="stack"><thead><tr><th>NAMA · NIK</th><th>SBU · DEPARTEMEN</th><th>JABATAN</th><th>LEVEL RATA-RATA</th><th>SERTIFIKAT</th><th>TRAINING</th></tr></thead><tbody>
+ ${rows.map(e=>`<tr class="rowlink" data-a="emp" data-v="${e.id}" tabindex="0"><td data-l="Nama"><b>${esc(e.name)}</b><br><span class="muted small">${e.nik}</span></td><td data-l="SBU · Dept">${e.sbu} · ${esc(e.dept)}</td><td data-l="Jabatan">${e.role}</td><td data-l="Level">${f1(avg(e.lvq[7]))}</td><td data-l="Sertifikat">${vc.get(e.id)||0}</td><td data-l="Training">${e.tr}</td></tr>`).join('')||'<tr><td class="muted">Tidak ada karyawan yang cocok.</td></tr>'}</tbody></table></div>
+ <div class="row mt" style="justify-content:center"><button class="btn sm" data-a="dpage" data-v="-1" ${f.page===0?'disabled':''}>‹ Sebelumnya</button><span class="small muted">${f.page*per+1}–${Math.min(L.length,f.page*per+per)} dari ${L.length}</span><button class="btn sm" data-a="dpage" data-v="1" ${f.page>=pages-1?'disabled':''}>Berikutnya ›</button></div></section>`};
+
+/* --- grafik garis sederhana (SVG) --- */
+function lineChart(series,labels,opt={}){const W=560,H=200,p=[34,14,28,10];const lo=opt.min??1,hi=opt.max??5;const x=i=>p[0]+(W-p[0]-p[1])*i/(labels.length-1),y=v=>p[3]+(H-p[2]-p[3])*(1-(v-lo)/(hi-lo));
+ const grid=[1,2,3,4,5].filter(v=>v>=lo&&v<=hi).map(v=>`<line x1="${p[0]}" x2="${W-p[1]}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${p[0]-8}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${v}</text>`).join('');
+ const xl=labels.map((l,i)=>`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="10" fill="var(--mut)">${l.replace(' 20',"'")}</text>`).join('');
+ const lines=series.map(s=>`<polyline fill="none" stroke="${s.c}" stroke-width="2.5" points="${s.v.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>${s.v.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="${s.c}"><title>${esc(s.n)} · ${labels[i]}: ${f1(v)}</title></circle>`).join('')}`).join('');
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opt.label||'Grafik level')}" style="width:100%;height:auto">${grid}${xl}${lines}</svg>${series.length>1?`<div class="row small">${series.map(s=>`<span class="row" style="gap:6px"><i style="width:12px;height:3px;background:${s.c};display:inline-block"></i>${esc(s.n)}</span>`).join('')}</div>`:''}`}
+
+/* --- halaman: profil karyawan lengkap --- */
+V['a-karyawan']=()=>{const e=D.E[ui.emp??D.rina.id];const boss=e.boss!=null?D.E[e.boss]:null;const recs=D.R.filter(r=>r.e===e.id).sort((a,b)=>b.date.localeCompare(a.date));
+ const certs=allCerts().filter(c=>c.e===e.id);const tgt=ROLE_TARGET[e.role];
+ const gaps=COMPS.map((c,i)=>[c,i,tgt-e.lvq[7][i]]).filter(x=>x[2]>0).sort((a,b)=>b[2]-a[2]).slice(0,3);
+ const series=[{n:'Rata-rata level semua kompetensi',c:'var(--navy2)',v:[avg(e.lv0),...e.lvq.map(a=>avg(a))]}];
+ return `<p class="eyebrow"><a href="#a-direktori">← Direktori & talenta</a></p>
+ <div class="card" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:18px"><span class="av" style="width:64px;height:64px;font-size:20px;background:var(--navy);color:#fff">${initials(e.name)}</span><div style="flex:1;min-width:220px"><h1>${esc(e.name)}</h1><p class="muted">${e.role} · ${esc(e.dept)} (${esc(e.fungsi)}) · ${e.sbu}</p><p class="small">NIK ${e.nik} · masuk ${e.join} (${2027-e.join} tahun) · atasan ${boss?`<a href="#a-karyawan" data-a="emp" data-v="${boss.id}">${esc(boss.name)}</a>`:'—'}</p></div>
+ <div class="row">${[[f1(avg(e.lvq[7])),'level rata-rata'],[e.lvq[7].filter(v=>v>=3).length,'kompetensi ≥ L3'],[certs.filter(c=>certSt(c)==='ok').length,'sertifikat terverifikasi'],[recs.length,'training 2025–26']].map(([v,l])=>`<div style="text-align:center;padding:8px 14px;border:1px solid var(--line);border-radius:10px"><b style="font-size:22px;display:block">${v}</b><span class="small muted">${l}</span></div>`).join('')}</div></div>
+ <div class="grid g2"><section class="card"><div class="between"><h2>Kompetensi</h2><span class="muted small">Target ${e.role}: Level ${tgt} · garis tipis = target</span></div>
+ ${GROUPS.map(g=>{const cs=COMPS.map((c,i)=>[c,i]).filter(([c])=>c[2]===g.id);return `<p class="small mt" style="font-weight:800">${g.id.toUpperCase()} COMPETENCY ${g.todo?'<span class="pill red">TODO</span>':''}</p>${cs.map(([c,i])=>{const v=e.lvq[7][i],d=v-e.lv0[i];return `<div class="lvrow"><span class="small">${esc(c[1])}</span><div class="lvbar" aria-label="Level ${v} dari 5">${[1,2,3,4,5].map(n=>`<i class="${n<=v?'on':''} ${n===tgt?'tg':''}"></i>`).join('')}</div><b class="small">L${v}</b><span class="small" style="color:${d>0?'var(--ok)':d<0?'var(--red2)':'var(--mut)'}">${d>0?'▲'+d:d<0?'▼'+(-d):'—'}</span></div>`}).join('')||'<p class="muted small">Belum ada data (menunggu daftar kompetensi).</p>'}`}).join('')}
+ <p class="muted small mt">▲▼ = perubahan level sejak awal 2025.</p></section>
+ <div class="grid" style="align-content:start"><section class="card"><h2>Perkembangan level</h2>${lineChart(series,['Awal 2025',...QS])}</section>
+ <section class="card"><h2>Rencana pengembangan (usulan)</h2>${gaps.map(([c,i,g])=>{const vids=T.filter(t=>compOf(t.code)===i);return `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b class="small">${esc(c[1])}</b> <span class="pill red">gap −${g}</span><br><span class="small muted">${vids.length?'E-learning: '+vids.map(t=>t.code).join(', '):'Belum ada video untuk kompetensi ini'}</span></div>`}).join('')||'<p class="muted small">Semua kompetensi sudah mencapai target jabatan.</p>'}</section></div></div>
+ <section class="card mt"><h2>Sertifikasi</h2><div class="scroll mt"><table class="stack"><thead><tr><th>SERTIFIKASI</th><th>PENERBIT · NOMOR</th><th>TERBIT</th><th>BERLAKU S.D.</th><th>STATUS</th></tr></thead><tbody>${certs.map(c=>{const[s,k]=ST[certSt(c)];const dl=daysLeft(c);return `<tr><td data-l="Sertifikasi"><b>${esc(c.name)}</b></td><td data-l="Penerbit">${esc(c.issuer)}<br><span class="muted small">${esc(c.no)}</span></td><td data-l="Terbit">${fdate(c.issued)}</td><td data-l="Berlaku">${c.until?fdate(c.until)+(dl!==null&&dl<0?' <span class="pill red">kedaluwarsa</span>':dl<=60?` <span class="pill warn">${dl} hr lagi</span>`:''):'Seumur hidup'}</td><td data-l="Status"><span class="pill ${k}">${s}</span></td></tr>`}).join('')||'<tr><td class="muted">Belum ada sertifikat.</td></tr>'}</tbody></table></div></section>
+ <section class="card mt"><h2>Riwayat training</h2><div class="scroll mt"><table class="stack"><thead><tr><th>TANGGAL</th><th>TOPIK</th><th>KOMPETENSI</th><th>JENIS</th><th>ALASAN TERPILIH</th><th>PRE → POST</th><th>LEVEL</th></tr></thead><tbody>${recs.map(r=>`<tr><td data-l="Tanggal">${r.date}</td><td data-l="Topik"><b>${r.sub}</b> ${esc(subName(r.sub))}</td><td data-l="Kompetensi">${esc(COMPS[r.ci][1])}</td><td data-l="Jenis">${r.kind}</td><td data-l="Alasan">${r.reason}</td><td data-l="Skor">${r.pre} → <b>${r.post}</b></td><td data-l="Level">L${r.lb} → <b style="color:${r.la>r.lb?'var(--ok)':r.la<r.lb?'var(--red2)':'inherit'}">L${r.la}</b></td></tr>`).join('')||'<tr><td class="muted">Belum ada riwayat.</td></tr>'}</tbody></table></div></section>`};
+
+/* --- halaman: verifikasi sertifikat --- */
+V['a-verif']=()=>{const v=ui.verif||(ui.verif={sbu:'Semua',type:'Semua',tab:'wait',sel:null,chk:[]});
+ const C=allCerts().filter(c=>(v.sbu==='Semua'||D.E[c.e].sbu===v.sbu)&&(v.type==='Semua'||c.name===v.type));
+ const tabs=[['wait','Menunggu'],['more','Perlu dokumen'],['reject','Ditolak'],['ok','Terverifikasi'],['exp','Habis ≤ 60 hari']];
+ const inTab=c=>v.tab==='exp'?certSt(c)==='ok'&&daysLeft(c)!==null&&daysLeft(c)>=0&&daysLeft(c)<=60:certSt(c)===v.tab;
+ const list=C.filter(inTab).sort((a,b)=>(b.mine?1:0)-(a.mine?1:0)||a.up-b.up);const cur=list.find(c=>c.id===v.sel)||list[0];if(cur)v.sel=cur.id;
+ const CHK=['Nama di sertifikat sama dengan data karyawan (nama & NIK)','Nomor sertifikat tercantum dan formatnya wajar','Lembaga penerbit resmi / berwenang untuk sertifikasi ini','Masih berlaku pada tanggal pemeriksaan','Sudah dicek ke situs/kanal verifikasi lembaga penerbit'];
+ let detail='<p class="muted">Tidak ada sertifikat di daftar ini.</p>';
+ if(cur){const e=D.E[cur.e];const st=certSt(cur);const dl=daysLeft(cur);
+  detail=`<div class="between"><div><p class="eyebrow">${cur.mine?'Diunggah peserta lewat demo ini':'Diunggah '+fdate(cur.up)}</p><h2 style="font-size:20px">${esc(cur.name)}</h2></div><span class="pill ${ST[st][1]}">${ST[st][0]}</span></div>
+  <div class="grid g2e mt" style="gap:14px"><div class="docbox">${cur.mine&&fileURL[cur.id]?(fileURL[cur.id].type.startsWith('image/')?`<img src="${fileURL[cur.id].url}" alt="Berkas sertifikat">`:`<a class="btn" href="${fileURL[cur.id].url}" target="_blank" rel="noopener">Buka berkas PDF</a>`):`<span class="muted small">${cur.mine?esc(cur.file||'berkas')+' (hanya bisa dibuka di sesi pengunggahan)':'Contoh: berkas tidak tersedia di demo'}</span>`}</div>
+  <dl class="small dl" style="display:grid;gap:8px;margin:0">${[['Karyawan',`<a href="#a-karyawan" data-a="emp" data-v="${e.id}">${esc(e.name)}</a> · NIK ${e.nik}`],['SBU · Dept',`${e.sbu} · ${esc(e.dept)}`],['Penerbit',esc(cur.issuer)],['Nomor',esc(cur.no)],['Terbit',fdate(cur.issued)],['Berlaku s.d.',cur.until?fdate(cur.until)+(dl<0?' (kedaluwarsa)':` (${dl} hari lagi)`):'Seumur hidup']].map(([a,b])=>`<div><dt class="muted">${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div>
+  ${st==='wait'||st==='more'?`<p class="small mt" style="font-weight:800">DAFTAR PERIKSA</p>${CHK.map((t,i)=>`<label class="row small" style="padding:5px 0;flex-wrap:nowrap"><input type="checkbox" data-vchk="${i}" ${v.chk[i]?'checked':''} style="width:18px;height:18px;flex:none"> ${t}</label>`).join('')}
+  <label class="f mt">Catatan / alasan<textarea rows="2" data-vnote placeholder="Wajib diisi bila menolak atau meminta dokumen tambahan">${esc(v.note||'')}</textarea></label>
+  <div class="row mt"><button class="btn pri" data-a="vdo" data-v="ok" ${v.chk.filter(Boolean).length===CHK.length?'':'disabled'}>Verifikasi</button><button class="btn" data-a="vdo" data-v="more">Minta dokumen tambahan</button><button class="btn red" data-a="vdo" data-v="reject">Tolak</button></div>
+  <p class="muted small" style="margin-top:6px">Sistem tidak bisa memastikan keaslian. Keputusan tetap di Admin HC; setiap keputusan tercatat di audit trail.</p>`:`<p class="small mt">${S.cdec[cur.id]?`Diputuskan ${esc(S.cdec[cur.id].by)} · ${esc(S.cdec[cur.id].at)}`:'Keputusan dari data contoh'}${certReason(cur)?` · Catatan: ${esc(certReason(cur))}`:''}</p>${st!=='ok'?'':`<button class="btn sm mt" data-a="vdo" data-v="wait">Buka ulang verifikasi</button>`}`}`}
+ return `<div class="top"><div><p class="eyebrow">Sertifikat yang diunggah karyawan</p><h1>Verifikasi sertifikat</h1></div></div>${sampleNote}
+ <div class="grid g2e" style="gap:12px;margin-bottom:14px">${sel('vsbu',['Semua',...SBUS],v.sbu,'SBU')}${sel('vtype',['Semua',...CERT_TYPES.map(c=>c[0])],v.type,'Jenis sertifikat')}</div>
+ <div class="chipsel" style="margin-bottom:14px">${tabs.map(([k,l])=>`<button class="${v.tab===k?'on':''}" data-a="vtab" data-v="${k}">${l} (${C.filter(c=>k==='exp'?certSt(c)==='ok'&&daysLeft(c)!==null&&daysLeft(c)>=0&&daysLeft(c)<=60:certSt(c)===k).length})</button>`).join('')}</div>
+ <div class="grid verifgrid"><section class="card" style="padding:8px;max-height:640px;overflow:auto">${list.slice(0,200).map(c=>{const e=D.E[c.e];return `<button type="button" class="vitem ${cur&&c.id===cur.id?'on':''}" data-a="vsel" data-v="${c.id}"><b class="small">${esc(c.name)}</b><span class="small">${esc(e.name)} · ${e.sbu} · ${esc(e.dept)}</span><span class="small muted">${c.mine?'baru':fdate(c.up)}${v.tab==='exp'?` · ${daysLeft(c)} hari lagi`:''}</span></button>`}).join('')||'<p class="muted small" style="padding:10px">Kosong.</p>'}</section>
+ <section class="card">${detail}</section></div>`};
+
+/* --- halaman: dashboard riwayat training --- */
+V['a-riwayat']=()=>{const f=ui.rw||(ui.rw={sbu:'Semua',dept:'Semua',grp:'Semua',per:'2026',cell:null,top:null,pg:0});
+ const [k0,k1,q0,q1]=f.per==='2025'?[-1,3,0,3]:f.per==='2026'?[3,7,4,7]:[-1,7,0,7];
+ const emps=D.E.filter(e=>(f.sbu==='Semua'||e.sbu===f.sbu)&&(f.dept==='Semua'||e.dept===f.dept));const eset=new Set(emps.map(e=>e.id));
+ const comps=COMPS.map((c,i)=>[c,i]).filter(([c])=>f.grp==='Semua'||c[2]===f.grp);const cset=new Set(comps.map(x=>x[1]));
+ const R=D.R.filter(r=>eset.has(r.e)&&cset.has(r.ci)&&r.q>=q0&&r.q<=q1);
+ const uniq=new Set(R.map(r=>r.e)).size,gain=avg(R.map(r=>r.post-r.pre)),up=R.filter(r=>r.la>r.lb).length;
+ const rows=[...new Set(emps.map(e=>e.dept))].sort((a,b)=>DEPTS.findIndex(d=>d[1]===a)-DEPTS.findIndex(d=>d[1]===b));
+ const cellV=(dept,ci)=>{const es=emps.filter(e=>e.dept===dept);const a=avg(es.map(e=>lvlAt(e,ci,k0))),b=avg(es.map(e=>lvlAt(e,ci,k1)));return{a,b,d:b-a,n:es.length}};
+ const col=d=>d>=.25?['#0B2A4A','#fff']:d>=.1?['#3E6390','#fff']:d<=-.15?['#B4152B','#fff']:d<=-.05?['#F3C7CE','#6E0D1C']:['var(--soft)','var(--ink)'];
+ const bySub={};R.forEach(r=>{(bySub[r.sub]=bySub[r.sub]||new Set()).add(r.e)});const top=Object.entries(bySub).map(([s,v])=>[s,v.size]).sort((a,b)=>b[1]-a[1]).slice(0,10);const mx=top[0]?.[1]||1;
+ const bySbu=SBUS.map(s=>[s,R.filter(r=>D.E[r.e].sbu===s).length]);const mxs=Math.max(1,...bySbu.map(x=>x[1]));
+ const reasons=['Gap kompetensi','Usulan atasan','Wajib (mandatory)'].map(x=>[x,R.filter(r=>r.reason===x).length]);
+ let cellHtml='';if(f.cell){const[dept,ci]=f.cell;const es=emps.filter(e=>e.dept===dept);const ser=[{n:dept,c:'var(--red2)',v:[-1,0,1,2,3,4,5,6,7].map(k=>avg(es.map(e=>lvlAt(e,ci,k))))},{n:'Semua dept (filter SBU)',c:'var(--navy2)',v:[-1,0,1,2,3,4,5,6,7].map(k=>avg(emps.map(e=>lvlAt(e,ci,k))))}];
+  const rr=R.filter(r=>r.ci===ci&&D.E[r.e].dept===dept);const subs={};rr.forEach(r=>subs[r.sub]=(subs[r.sub]||0)+1);
+  cellHtml=`<section class="card mt" id="celldetail"><div class="between"><h2>${esc(dept)} · ${esc(COMPS[ci][1])}</h2><button class="btn sm" data-a="rwcell" data-v="">Tutup</button></div><div class="grid g2e mt"><div>${lineChart(ser,['Awal 2025',...QS],{label:'Tren level'})}</div><div><p class="small" style="font-weight:800">Training di kompetensi ini (${f.per==='Semua'?'2025–2026':f.per})</p>${Object.entries(subs).sort((a,b)=>b[1]-a[1]).map(([s,n])=>`<div class="fn"><span class="small">${s} ${esc(subName(s))}</span><div class="b" style="width:${n/Math.max(...Object.values(subs))*100}%"></div><b>${n}</b></div>`).join('')||'<p class="muted small">Belum ada training.</p>'}</div></div></section>`}
+ let partHtml='';if(f.top){const rr=R.filter(r=>r.sub===f.top).sort((a,b)=>b.date.localeCompare(a.date));const per=20,pages=Math.max(1,Math.ceil(rr.length/per));f.pg=Math.min(f.pg,pages-1);
+  partHtml=`<section class="card mt" id="partdetail"><div class="between"><h2>Peserta ${f.top} ${esc(subName(f.top))} · ${rr.length} sesi</h2><button class="btn sm" data-a="rwtop" data-v="">Tutup</button></div><div class="scroll mt"><table class="stack"><thead><tr><th>PESERTA</th><th>SBU · DEPT</th><th>TANGGAL · JENIS</th><th>ALASAN TERPILIH</th><th>PRE → POST</th><th>LEVEL</th></tr></thead><tbody>${rr.slice(f.pg*per,f.pg*per+per).map(r=>{const e=D.E[r.e];return `<tr class="rowlink" data-a="emp" data-v="${e.id}" tabindex="0"><td data-l="Peserta"><b>${esc(e.name)}</b><br><span class="muted small">${e.role}</span></td><td data-l="SBU · Dept">${e.sbu} · ${esc(e.dept)}</td><td data-l="Tanggal">${r.date}<br><span class="muted small">${r.kind}</span></td><td data-l="Alasan">${r.reason}</td><td data-l="Skor">${r.pre} → <b>${r.post}</b></td><td data-l="Level">L${r.lb} → <b style="color:${r.la>r.lb?'var(--ok)':r.la<r.lb?'var(--red2)':'inherit'}">L${r.la}</b></td></tr>`}).join('')}</tbody></table></div>
+  <div class="row mt" style="justify-content:center"><button class="btn sm" data-a="rwpg" data-v="-1" ${f.pg===0?'disabled':''}>‹</button><span class="small muted">Halaman ${f.pg+1} dari ${pages}</span><button class="btn sm" data-a="rwpg" data-v="1" ${f.pg>=pages-1?'disabled':''}>›</button></div></section>`}
+ return `<div class="top"><div><p class="eyebrow">Seluruh SBU dan departemen</p><h1>Riwayat training</h1></div><button class="btn" data-a="rwcsv">Ekspor data terfilter (CSV)</button></div>${sampleNote}
+ <section class="card"><div class="grid g4" style="gap:12px">${sel('rsbu',['Semua',...SBUS],f.sbu,'SBU')}${sel('rdept',deptOpts(),f.dept,'Departemen')}${sel('rgrp',['Semua',...GROUPS.map(g=>g.id)],f.grp,'Kelompok kompetensi')}${sel('rper',['2026','2025','Semua'],f.per,'Periode')}</div></section>
+ <div class="grid g4 mt">${[['Sesi training',R.length.toLocaleString('id-ID')],['Peserta unik',uniq.toLocaleString('id-ID')],['Rata-rata kenaikan skor','+'+f1(gain)],['Naik level setelah training',R.length?Math.round(up/R.length*100)+'%':'—']].map(([l,v])=>`<div class="card kpi"><span class="muted small">${l}</span><b>${v}</b></div>`).join('')}</div>
+ <section class="card mt"><div class="between"><div><h2>Kecenderungan level: departemen × kompetensi</h2><p class="muted small">Angka = rata-rata level di akhir periode · ▲▼ = perubahan dari awal periode · klik kotak untuk tren dan detail</p></div><span class="chips small"><span style="background:#0B2A4A;color:#fff">naik</span><span style="background:var(--soft);border:1px solid var(--line)">stabil</span><span style="background:#B4152B;color:#fff">turun</span></span></div>
+ ${comps.length?`<div class="scroll mt"><div class="heat2" style="grid-template-columns:150px repeat(${comps.length},minmax(64px,1fr))"><div></div>${comps.map(([c])=>`<div class="hh" title="${esc(c[1])}">${c[0]}<br><span>${c[2]}</span></div>`).join('')}
+ ${rows.map(dept=>`<div class="hr">${esc(dept)}</div>${comps.map(([c,i])=>{const x=cellV(dept,i),[bg,fg]=col(x.d),on=f.cell&&f.cell[0]===dept&&f.cell[1]===i;return `<button type="button" class="hc ${on?'on':''}" data-a="rwcell" data-v="${esc(dept)}|${i}" style="background:${bg};color:${fg}" title="${esc(dept)} · ${esc(c[1])}: ${f1(x.a)} → ${f1(x.b)} (${x.n} orang)"><b>${f1(x.b)}</b><span>${x.d>=.05?'▲':x.d<=-.05?'▼':'·'} ${f1(Math.abs(x.d))}</span></button>`}).join('')}`).join('')}</div></div>`:'<p class="mt">Kelompok ini belum punya isi (TODO).</p>'}</section>
+ ${cellHtml}
+ <div class="grid g2 mt"><section class="card"><h2>Training terbanyak</h2><p class="muted small">Jumlah peserta unik · klik untuk melihat siapa saja</p>${top.map(([s,n])=>`<button type="button" class="fnb ${f.top===s?'on':''}" data-a="rwtop" data-v="${s}"><span class="small">${s} ${esc(subName(s))}</span><div class="b" style="width:${n/mx*100}%"></div><b>${n}</b></button>`).join('')||'<p class="muted small">Tidak ada data.</p>'}</section>
+ <div class="grid" style="align-content:start"><section class="card"><h2>Sesi per SBU</h2>${bySbu.map(([s,n])=>`<div class="fn"><span class="small">${s}</span><div class="b" style="width:${n/mxs*100}%"></div><b>${n}</b></div>`).join('')}</section>
+ <section class="card"><h2>Dasar pemilihan peserta</h2>${reasons.map(([s,n])=>`<div class="fn"><span class="small">${s}</span><div class="b" style="width:${R.length?n/R.length*100:0}%;background:var(--red)"></div><b>${R.length?Math.round(n/R.length*100):0}%</b></div>`).join('')}</section></div></div>
+ ${partHtml}`};
+
+/* --- aksi --- */
+const csvDl=(name,rows)=>{const t=rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+t],{type:'text/csv'}));a.download=name;document.body.append(a);a.click();a.remove();toast('File CSV diunduh')};
+const EXTRA={
+ emp(v){ui.emp=+v;if(location.hash==='#a-karyawan')render();else location.hash='a-karyawan'},
+ dpage(v){dirF().page+=+v;render(true)},
+ dirxls(){csvDl('direktori-karyawan.csv',[['NIK','Nama','SBU','Fungsi','Departemen','Jabatan','Level rata-rata','Jumlah training'],...dirList().map(e=>[e.nik,e.name,e.sbu,e.fungsi,e.dept,e.role,f1(avg(e.lvq[7])),e.tr])])},
+ vtab(v){ui.verif.tab=v;ui.verif.sel=null;ui.verif.chk=[];ui.verif.note='';render(true)},
+ vsel(v){ui.verif.sel=v;ui.verif.chk=[];ui.verif.note='';render(true)},
+ vdo(v){const c=allCerts().find(x=>x.id===ui.verif.sel);if(!c)return;const note=(ui.verif.note||'').trim();
+  if((v==='reject'||v==='more')&&!note){toast('Tulis alasan atau dokumen yang diminta dulu');document.querySelector('[data-vnote]')?.focus();return}
+  S.cdec[c.id]={st:v,reason:note,by:'Admin HC',at:'1 Feb 2027'};audit('Admin HC',`${v==='ok'?'memverifikasi':v==='reject'?'menolak':v==='more'?'meminta dokumen tambahan untuk':'membuka ulang'} sertifikat ${c.name} milik ${D.E[c.e].name}`);save();
+  toast(v==='ok'?'✓ Sertifikat terverifikasi':v==='reject'?'Sertifikat ditolak, karyawan mendapat notifikasi':v==='more'?'Permintaan dokumen dikirim ke karyawan':'Dibuka ulang');ui.verif.chk=[];ui.verif.note='';ui.verif.sel=null;render(true)},
+ rwcell(v){ui.rw.cell=v?[v.split('|')[0],+v.split('|')[1]]:null;render(true);if(v)document.getElementById('celldetail')?.scrollIntoView({behavior:'smooth',block:'start'})},
+ rwtop(v){ui.rw.top=v||null;ui.rw.pg=0;render(true);if(v)document.getElementById('partdetail')?.scrollIntoView({behavior:'smooth',block:'start'})},
+ rwpg(v){ui.rw.pg+=+v;render(true)},
+ rwcsv(){const f=ui.rw;const[q0,q1]=f.per==='2025'?[0,3]:f.per==='2026'?[4,7]:[0,7];
+  const R=D.R.filter(r=>{const e=D.E[r.e];return(f.sbu==='Semua'||e.sbu===f.sbu)&&(f.dept==='Semua'||e.dept===f.dept)&&(f.grp==='Semua'||COMPS[r.ci][2]===f.grp)&&r.q>=q0&&r.q<=q1});
+  csvDl('riwayat-training.csv',[['Tanggal','NIK','Nama','SBU','Departemen','Jabatan','Kelompok','Kompetensi','Topik','Jenis','Alasan terpilih','Pre','Post','Level sebelum','Level sesudah'],...R.map(r=>{const e=D.E[r.e];return[r.date,e.nik,e.name,e.sbu,e.dept,e.role,COMPS[r.ci][2],COMPS[r.ci][1],r.sub+' '+subName(r.sub),r.kind,r.reason,r.pre,r.post,r.lb,r.la]})])}};
+const FLT={sbu:['dir','sbu'],dept:['dir','dept'],role:['dir','role'],cert:['dir','cert'],q:['dir','q'],vsbu:['verif','sbu'],vtype:['verif','type'],rsbu:['rw','sbu'],rdept:['rw','dept'],rgrp:['rw','grp'],rper:['rw','per']};
+let fltT;
+const onFlt=el=>{const[o,k]=FLT[el.dataset.flt];ui[o][k]=el.value;if(o==='dir')ui.dir.page=0;if(o==='rw'){ui.rw.cell=null;ui.rw.top=null}if(o==='verif'){ui.verif.sel=null}
+ if(k==='q'){clearTimeout(fltT);fltT=setTimeout(()=>{render(true);const i=document.querySelector('[data-flt="q"]');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},250)}else render(true)};
+document.addEventListener('change',e=>{const el=e.target;if(el.dataset.flt&&el.tagName==='SELECT')onFlt(el);if(el.dataset.vchk!==undefined){ui.verif.chk[+el.dataset.vchk]=el.checked;render(true)}});
+document.addEventListener('input',e=>{const el=e.target;if(el.dataset.flt==='q')onFlt(el);if(el.dataset.vnote!==undefined)ui.verif.note=el.value});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList?.contains('rowlink')){EXTRA.emp(e.target.dataset.v)}});
+document.addEventListener('submit',e=>{const f=e.target;if(f.dataset.f!=='certup')return;e.preventDefault();e.stopImmediatePropagation();const fd=new FormData(f);const file=fd.get('file');const id='U'+Date.now();
+ S.myCerts.push({id,name:fd.get('name'),issuer:fd.get('issuer'),no:fd.get('no'),issued:fd.get('issued'),until:fd.get('until')||null,file:file&&file.name,st:'wait',reason:''});
+ if(file&&file.size)fileURL[id]={url:URL.createObjectURL(file),type:file.type||''};audit('Rina Kusuma',`mengunggah sertifikat ${fd.get('name')} untuk diverifikasi`);save();toast('✓ Sertifikat dikirim ke Admin HC · status: menunggu verifikasi');render(true)},true);
+
 /* ---------- render & routing ---------- */
 const app=document.getElementById('app');
 function route(){let r=location.hash.slice(1)||'masuk';if(!V[r]||r.startsWith('_'))r='masuk';if(r!=='masuk'&&!S.user)r='masuk';return r}
@@ -580,6 +835,7 @@ const A={
  acc(v){S.pend[v]='on';audit('Admin HC',`mengaktifkan akun ${v}`);save();render(true)},
  rej(v){S.pend[v]='off';audit('Admin HC',`menolak pendaftaran ${v}`);save();render(true)},
  dir(v){ui.dirSel=v;render(true)},pass(v){ui.passT=+v;render(true)}};
+Object.assign(A,EXTRA);
 const SKIP_PREVENT=new Set(['logout','opentopic','tasktab']);
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||(el.tagName==='INPUT'&&el.type!=='button')||el.tagName==='SELECT'||el.tagName==='TEXTAREA')return;const a=el.dataset.a;if(!A[a])return;if(!SKIP_PREVENT.has(a)||el.tagName==='BUTTON')e.preventDefault();A[a](el.dataset.v,el)});
 document.addEventListener('change',e=>{const el=e.target,a=el.dataset.a;
