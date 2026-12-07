@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IDL Learning Center · Demo</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: practical, calm, factory-floor friendly (Bahasa Indonesia, short labels)
+   IDEA: the prototype "IDL Learning Center" brought to life as a working demo
+   PICTURE: each screen's working tool is the picture (player, form, calendar, tables)
+   COLOUR+TYPE: navy #0B2A4A + signal red #B4152B on warm paper; Manrope
+   LAYOUT: fixed navy sidebar, content up to 1180px; sidebar becomes top bar on phones */
+:root{color-scheme:light dark;
+--bg:light-dark(#F4F2EC,#0E1520);--card:light-dark(#fff,#16202E);--soft:light-dark(#FAF9F6,#1B2736);
+--ink:light-dark(#0B1B33,#E8EDF4);--mut:light-dark(#5E6675,#9AA6B8);--line:light-dark(#E6E3DB,#26344A);--line2:light-dark(#D9D5CB,#334560);
+--navy:#0B2A4A;--navy2:light-dark(#0B2A4A,#8FB5DD);--red:#B4152B;--red2:light-dark(#B4152B,#F06A7C);--redbg:light-dark(#FBF3F4,#3A1820);
+--ok:light-dark(#1F7A4D,#5BC48E);--okbg:light-dark(#E6F2EC,#163326);--warn:light-dark(#8A5A00,#E8B655);--warnbg:light-dark(#FFF8E8,#33280F);--blbg:light-dark(#EEF2F7,#1C2A3D)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,3vw,32px);line-height:1.15;font-weight:800;text-wrap:balance}h2{font-size:17px;font-weight:800}h3{font-size:15px;font-weight:800}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.demo{background:#FFF4D6;color:#5A3D00;font-size:13px;padding:7px 16px;text-align:center;border-bottom:1px solid #F1DDAE}
+.demo b{font-weight:800}.demo button{background:none;border:0;text-decoration:underline;cursor:pointer;font-weight:700;color:inherit;padding:0 4px;min-height:auto}
+.shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:calc(100vh - 34px)}
+.side{background:var(--navy);color:#fff;padding:22px 14px;display:flex;flex-direction:column;gap:20px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;gap:11px;align-items:center;padding:0 6px;text-decoration:none;color:#fff}
+.logo{width:38px;height:38px;border-radius:10px;background:#fff;display:grid;place-items:center;flex:none;padding:4px}.logo img{width:100%;height:100%;object-fit:contain}
+.brand b{display:block;font-size:16px}.brand small{color:#9FB0C8;font-size:12px}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#082037;border-radius:10px;padding:3px}
+.roles a{text-align:center;padding:8px 2px;border-radius:8px;text-decoration:none;font-size:12px;font-weight:700;color:#C9D3E3}
+.roles a.on{background:#fff;color:var(--navy)}
+.grp p{font-size:11px;font-weight:800;letter-spacing:.06em;color:#8FA2BD;padding:0 10px;margin-bottom:6px}
+.nav a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px;padding:0 10px;border-radius:8px;text-decoration:none;color:#C9D3E3;font-weight:500;font-size:14px}
+.nav a:hover{background:#123557}.nav a.on{background:#173C63;color:#fff;font-weight:700}
+.nav a span:first-child{display:flex;gap:10px;align-items:center}.nav a span:first-child::before{content:"";width:6px;height:6px;border-radius:50%;background:#3A5A80}
+.nav a.on span:first-child::before{background:#E04A5F}
+.badge{font-size:11px;font-weight:800;background:var(--red);color:#fff;border-radius:99px;padding:1px 8px}
+.who{margin-top:auto;display:flex;gap:10px;align-items:center;border-top:1px solid #1E4168;padding:16px 6px 0;font-size:13px}
+.av{width:38px;height:38px;border-radius:50%;background:#E7ECF3;color:var(--navy);display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+.who b{display:block;font-size:14px}.who span{color:#9FB0C8}
+main{padding:28px clamp(16px,3vw,40px) 60px;max-width:1240px;width:100%}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.eyebrow{color:var(--mut);font-size:13px;font-weight:600;margin-bottom:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.grid{display:grid;gap:18px}.g2{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.g2e{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border-radius:10px;border:1px solid var(--line2);background:var(--card);font-weight:700;cursor:pointer;text-decoration:none;font-size:14px}
+.btn.pri{background:var(--navy);border-color:var(--navy);color:#fff}.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}.btn.sm{min-height:34px;padding:0 12px;font-size:13px}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #6FA0D8;outline-offset:2px}
+.pill{display:inline-block;font-size:12px;font-weight:800;border-radius:99px;padding:2px 10px;background:var(--blbg);color:var(--navy2);white-space:nowrap}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.red{background:var(--redbg);color:var(--red2)}.pill.warn{background:var(--warnbg);color:var(--warn)}.pill.mut{background:var(--soft);color:var(--mut)}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700}
+input[type=text],input[type=search],input[type=password],input[type=date],input[type=number],select,textarea{width:100%;min-height:44px;border:1px solid var(--line2);border-radius:10px;padding:10px 12px;background:var(--card);font-size:16px;font-weight:500}
+textarea{resize:vertical}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;font-size:11px;letter-spacing:.04em;color:var(--mut);font-weight:800;padding:10px 10px;border-bottom:1px solid var(--line)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto}.muted{color:var(--mut)}.small{font-size:13px}
+.cover{border-radius:10px;overflow:hidden;aspect-ratio:16/9;background:var(--soft)}.cover img{display:block;width:100%;height:100%;object-fit:cover}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ok);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;box-shadow:0 8px 30px rgba(0,0,0,.2);z-index:50;max-width:92vw;animation:up .25s ease}
+@keyframes up{from{opacity:0;transform:translate(-50%,10px)}}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--navy2);border-radius:99px}
+.mt{margin-top:18px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.list{list-style:none;margin:0;padding:0}.list li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}.list li:last-child{border-bottom:0}
+.chk{width:22px;height:22px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center;font-size:12px;color:#fff;flex:none;margin-top:2px}.chk.on{background:var(--ok);border-color:var(--ok)}
+.sample{font-size:12px;color:var(--mut);font-style:italic}
+@media(max-width:1000px){.g2,.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){
+ .shell{grid-template-columns:1fr}
+ .side{position:static;height:auto;padding:12px;gap:10px}
+ .side .grp p{display:none}.nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:2px}
+ .navwrap{display:flex;gap:4px;overflow-x:auto}.nav a{white-space:nowrap;min-height:38px}.nav a span:first-child::before{display:none}
+ .who{display:none}.grps{display:flex;gap:4px;overflow-x:auto}
+ .g2,.g2e,.g3,.g4{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:11px;font-weight:800}.stack td:empty{display:none}}
+</style>
+<div class="demo" id="demoBar"><b>Website demo</b> · materi, video, dan soal asli; nama orang, progres, dan angka adalah data contoh. Bukan sistem resmi. <button type="button" data-a="reset">Reset data demo</button></div>
+<div id="app"></div>
+
+<style>
+/* login */
+.login{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:calc(100vh - 34px)}
+.lhero{background:var(--navy);color:#fff;padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;justify-content:space-between;gap:28px;position:relative;overflow:hidden}
+.lhero h1{font-size:clamp(30px,4vw,46px);max-width:14ch;line-height:1.08}
+.lhero .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.lform{padding:clamp(24px,5vw,64px);display:flex;align-items:center;justify-content:center}
+.lform .box{width:min(440px,100%);display:flex;flex-direction:column;gap:16px}
+.tabs{display:flex;gap:4px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:4px}
+.tabs button{flex:1;min-height:40px;border:0;border-radius:9px;background:none;font-weight:800;cursor:pointer;color:var(--mut)}
+.tabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.acct{display:grid;gap:8px}.acct button{display:flex;justify-content:space-between;align-items:center;text-align:left;border:1px solid var(--line2);background:var(--card);border-radius:10px;padding:10px 12px;cursor:pointer;min-height:52px}
+.acct button:hover{border-color:var(--navy2)}
+@media(max-width:820px){.login{grid-template-columns:1fr}.lhero .tiles{display:none}}
+/* player */
+.player{background:#08131F;border-radius:14px;overflow:hidden;color:#fff}
+.screen{aspect-ratio:16/9;position:relative;display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,#1D4A7A,#08131F 70%)}
+.screen .wm{position:absolute;right:14px;bottom:12px;font-size:12px;opacity:.35}
+.screen .ttl{text-align:center;padding:20px}.screen .ttl b{display:block;font-size:clamp(20px,3vw,30px)}
+.quiz{position:absolute;inset:0;background:rgba(8,19,31,.92);display:flex;flex-direction:column;justify-content:center;gap:10px;padding:clamp(16px,4vw,48px)}
+.quiz button{text-align:left;padding:12px 14px;border-radius:10px;border:1.5px solid #34506F;background:#10243A;color:#fff;cursor:pointer;min-height:44px;font-weight:600}
+.ctrl{display:flex;align-items:center;gap:12px;padding:10px 14px;flex-wrap:wrap}
+.ctrl .play{width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#08131F;cursor:pointer;font-size:14px;font-weight:800}
+.track{flex:1;min-width:120px;height:8px;background:#22374F;border-radius:99px;position:relative;cursor:pointer}
+.track .seen{position:absolute;inset:0 auto 0 0;background:#41607F;border-radius:99px}.track .pos{position:absolute;inset:0 auto 0 0;background:#E04A5F;border-radius:99px}
+.ctrl .chip{font-size:12px;border:1px solid #34506F;border-radius:8px;padding:4px 8px;color:#C9D3E3}
+.steps .st{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.steps .st:last-child{border-bottom:0}
+.dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none;border:2px solid var(--line2);color:var(--mut)}
+.dot.done{background:var(--ok);border-color:var(--ok);color:#fff}.dot.now{background:var(--red);border-color:var(--red);color:#fff}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;cursor:pointer;border:1px solid transparent}
+.q label:hover{background:var(--soft)}.q input{margin-top:4px;width:18px;height:18px;flex:none}
+.q .good{border-color:var(--ok);background:var(--okbg)}.q .bad{border-color:var(--red2);background:var(--redbg)}
+.ttabs{display:flex;gap:18px;border-bottom:1px solid var(--line);margin-bottom:14px;overflow-x:auto}
+.ttabs button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 0;font-weight:800;color:var(--mut);cursor:pointer;white-space:nowrap}
+.ttabs button.on{color:var(--ink);border-color:var(--red)}
+.msg{max-width:85%;padding:10px 12px;border-radius:12px;margin:6px 0;font-size:14px}.msg.me{margin-left:auto;background:var(--navy);color:#fff}.msg.ai{background:var(--soft);border:1px solid var(--line)}
+.scale{display:flex;gap:6px}.scale button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line2);background:var(--card);font-weight:800;cursor:pointer}
+.scale button.on{background:var(--navy);border-color:var(--navy);color:#fff}.scale small{display:block;font-weight:600;font-size:11px}
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.cal .h{font-size:11px;font-weight:800;color:var(--mut);padding:8px;border-bottom:1px solid var(--line);background:var(--soft)}
+.cal .d{min-height:104px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px;display:flex;flex-direction:column;gap:4px}
+.cal .d:nth-child(7n){border-right:0}.cal .d.out{background:var(--soft);color:var(--mut)}
+.cal .n{font-size:12px;font-weight:800;width:24px;height:24px;display:grid;place-items:center;border-radius:50%}.cal .n.today{background:var(--red);color:#fff}
+.ev{display:block;font-size:11px;line-height:1.25;padding:4px 6px;border-radius:6px;text-decoration:none;font-weight:600}
+.ev.due{background:var(--red);color:#fff}.ev.open{background:var(--navy);color:#fff}.ev.boss{border:1.5px dashed var(--mut)}.ev.obs{background:var(--blbg);color:var(--navy2)}.ev.note{background:var(--soft);border:1px solid var(--line);color:var(--mut)}
+@media(max-width:700px){.cal .d{min-height:64px}.cal .ev{font-size:0;height:6px;padding:0}}
+/* misc */
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font-size:12px;font-weight:700;padding:4px 8px;border-radius:7px}
+.l3{background:#0B2A4A;color:#fff}.l2{background:#6B8BB0;color:#fff}.l1{background:#F3C7CE;color:#6E0D1C}.l0{background:var(--soft);color:var(--mut);border:1px solid var(--line)}
+.weeks{display:flex;gap:3px}.weeks i{width:14px;height:14px;border-radius:4px;background:var(--line)}.weeks i.d{background:var(--navy2)}.weeks i.n{background:var(--red)}
+.kpi b{display:block;font-size:clamp(24px,3vw,32px);font-weight:800;line-height:1.1;margin:4px 0}
+.heat{display:grid;grid-template-columns:110px repeat(7,minmax(0,1fr));gap:3px;font-size:12px}.heat div{padding:8px 4px;text-align:center;border-radius:6px;font-weight:700}
+.fn{display:grid;grid-template-columns:120px minmax(0,1fr) 40px;gap:10px;align-items:center;margin:6px 0;font-size:13px}
+.fn .b{height:22px;border-radius:6px;background:var(--navy2)}
+.mobile{max-width:390px;margin:0 auto;border:10px solid #1B2433;border-radius:36px;overflow:hidden;background:var(--card)}
+.az{display:flex;flex-wrap:wrap;gap:2px;font-size:12px}.az span{width:22px;text-align:center}
+.dlist button{display:flex;width:100%;gap:10px;align-items:center;text-align:left;background:none;border:0;padding:8px;border-radius:10px;cursor:pointer;min-height:48px}
+.dlist button.on{background:var(--navy);color:#fff}
+pre.tpl{white-space:pre-wrap;font:14px/1.6 Manrope,system-ui,sans-serif;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
+.seg{display:inline-flex;gap:2px;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;border-radius:8px;padding:6px 12px;font-weight:700;cursor:pointer;min-height:34px;color:var(--mut)}.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+</style>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:20px;align-items:center}
+.thead{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:20px;align-items:center;margin-bottom:18px}
+.tcard{padding:12px;text-decoration:none;display:block}.tcard:hover{border-color:var(--navy2)}
+.screen video{position:absolute;inset:0;width:100%;height:100%;background:#000}
+.screen .wm{pointer-events:none;z-index:2;top:12px;left:14px;right:auto;bottom:auto}
+.ctrl #vt{font-size:13px;color:#C9D3E3;font-variant-numeric:tabular-nums}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.drop{border-style:dashed;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;padding:14px;position:relative}
+.plain{list-style:none;padding:0;margin:6px 0 0}
+.dl{gap:10px;margin:12px 0 0}.dl dd{margin:0;font-weight:700}
+.disc{border-bottom:1px solid var(--line);padding:8px 0}.disc summary{cursor:pointer;list-style-position:outside}.disc p,.disc ol{margin:6px 0 0}
+.skrow{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.cert{margin-top:12px;border-radius:12px;padding:18px;background:linear-gradient(135deg,#0B2A4A,#173C63);color:#fff}
+.chipsel{display:flex;flex-wrap:wrap;gap:6px}.chipsel button{min-height:38px;padding:0 14px;border-radius:99px;border:1px solid var(--line2);background:var(--card);font-weight:700;cursor:pointer;color:var(--ink)}
+.chipsel button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.calgrid{grid-template-columns:minmax(0,2.2fr) minmax(0,1fr)}.tnagrid{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}.dirgrid{grid-template-columns:minmax(0,280px) minmax(0,1fr)}
+fieldset{border:0;margin:0;padding:0;min-width:0}fieldset.q{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}fieldset.q legend{float:left;width:100%;margin-bottom:6px}
+.q label span{flex:1}.fbq{margin-top:12px}.fbq legend{margin-bottom:6px}
+.scale button.inv{background:#173C63;color:#C9D3E3;border-color:#173C63}.scale button.inv.on{background:#fff;color:var(--navy)}
+.seg.dark{background:#082037;border-color:#173C63}.seg.dark button{color:#C9D3E3}.seg.dark button.on{color:var(--ink)}
+.cal .ev{word-break:break-word}
+.pill{align-self:flex-start}
+@media(max-width:820px){.grps .grp{flex:none}.grps .nav{overflow:visible}.grps{scrollbar-width:none}.hero,.thead,.calgrid,.tnagrid,.dirgrid{grid-template-columns:1fr}.skrow{grid-template-columns:1fr}}
+</style>
+<script src="data.js"></script>
+<script>
+{
+/* ---------- materi asli (data.js dibangkitkan dari folder "5. Export") ---------- */
+const T=window.IDL_TOPICS||[];
+const TP=Object.fromEntries(T.map(t=>[t.code,t]));
+const CAT={COM:'Komunikasi',MAN:'Budaya kerja',PS:'Problem solving',RD:'Data & laporan',SA:'Keselamatan',TWC:'Kerja sama tim',WP:'Perencanaan kerja'};
+const PREREQ={'COM-04':'COM-01','COM-06':'COM-02','PS-02':'PS-01','RD-03':'RD-02'};
+const cat=c=>CAT[c.split('-')[0]];
+const tname=c=>TP[c]?TP[c].name:c;
+const MONTHS=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const parseID=s=>{const m=String(s).match(/(\d+) (\w+) (\d{4})/);return m?new Date(+m[3],MONTHS.indexOf(m[2]),+m[1]):null};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const fmtL=d=>`${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+const fmtS=d=>`${d.getDate()} ${MONTHS[d.getMonth()].slice(0,3)}`;
+const TODAY=new Date(2027,1,1);
+T.forEach(t=>{t.rel=parseID(t.upload)});
+const plan=t=>({rel:t.rel,post:addD(t.rel,13),formA:addD(t.rel,27),obs:addD(t.rel,28),formC:addD(t.rel,55),ext:addD(t.rel,83)});
+const weekOf=t=>{const d=Math.floor((TODAY-t.rel)/864e5);return d<0?0:Math.min(9,Math.floor(d/7)+1)};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const cover=(c,h)=>`<div class="cover"${h?` style="aspect-ratio:auto;height:${h}px"`:''}><img src="media/${c}.jpg" alt="Thumbnail ${esc(c)} ${esc(tname(c))}" loading="lazy"></div>`;
+const mm=x=>String(Math.floor(x/60)).padStart(2,'0')+':'+String(Math.floor(x%60)).padStart(2,'0');
+
+/* ---------- data contoh (orang, progres, angka) ---------- */
+const PEOPLE=[
+['Andi Wijaya','Teknisi · Maintenance','Hendra Gunawan',{'SA-01':3,'MAN-5R-01':2,'PS-01':2,'PS-02':1,'RD-03':2}],
+['Ayu Wulandari','Staff · QC','Siti Aminah',{'COM-02':2,'MAN-PP-01':1}],
+['Budi Santoso','Supervisor · Produksi','Taufik Hidayat',{'COM-01':3,'COM-02':3,'PS-01':3,'PS-02':3,'TWC-02':2,'WP-01':2,'MAN-PP-01':3}],
+['Dewi Lestari','Planner · Logistik','Yusuf Pratama',{'WP-01':3,'RD-01':2,'RD-02':1}],
+['Dimas Prakoso','Operator · QC','Siti Aminah',{'MAN-5R-01':1}],
+['Hendra Gunawan','Supervisor · Maintenance','Taufik Hidayat',{'SA-01':3,'PS-02':3,'TWC-02':3,'COM-01':2}],
+['Lina Marlina','Staff · HRD','Yusuf Pratama',{'COM-06':3,'RD-02':3,'COM-01':1}],
+['Rina Kusuma','Staff QC · Plant 2','Siti Aminah',{}],
+['Siti Aminah','Supervisor · QC','Taufik Hidayat',{'RD-01':3,'COM-01':3,'PS-01':2}],
+['Taufik Hidayat','Manager · Plant 2','—',{'COM-02':3,'WP-01':3,'PS-02':2}]];
+
+const ansFor=(c,correct)=>TP[c].questions.map((q,i)=>i<correct?q.k:(q.k+1)%q.a.length);
+const SEED=()=>({
+ user:null,role:'peserta',topic:'COM-01',taskTab:'COM-01',
+ prog:{
+  'COM-01':{pre:{done:true,score:60,ans:ansFor('COM-01',3)},post:{done:true,score:100,ans:ansFor('COM-01',5)},max:TP['COM-01'].dur,survey:{done:true,v:[5,4,5]},formD:4},
+  'MAN-5R-01':{pre:{done:true,score:80,ans:ansFor('MAN-5R-01',4)},post:{done:true,score:100,ans:ansFor('MAN-5R-01',5)},max:TP['MAN-5R-01'].dur,survey:{done:true,v:[4,4,5]},formD:3}},
+ formA:[{d:'25 Jan 2027',from:'Supervisor QC',out:'Rekap reject Line 3 (Excel)',tg:'26 Jan, 10.00',pic:'Rina',q:'Line 3 saja atau semua line?',para:'Siap Pak, saya kirim rekap reject Line 3 format Excel besok jam 10.00.',res:'Sesuai, tanpa pengerjaan ulang',ev:'konfirmasi-chat.jpg'}],
+ draft:{d:'1 Feb 2027',from:'Leader Produksi Line 2',out:'Cek ulang 20 sampel batch B-114',tg:'',pic:'',q:'Yang dicek dimensi saja atau juga visual?',para:'Oke, saya cek ulang 20 sampel B-114 untuk dimensi dan visual.',res:'',ev:''},
+ selfchk:[true,false,false],formASent:false,formB:null,
+ gen:{},notes:{'COM-01':[['01:40','Kebiasaan saya: siapkan jawaban sebelum leader selesai. Coba tahan.']]},
+ obs:[],rateC:0,formCSaved:false,coachDone:false,delegate:false,
+ tna:[['Produksi','Januari 2027','COM-01','Video e-learning','Operator mengulang output, tenggat, dan PIC sebelum mulai bekerja.','ok'],
+  ['QC','Januari 2027','MAN-5R-01','Video e-learning','Area inspeksi tetap sesuai 5R tanpa diingatkan.','ok'],
+  ['Semua plant','Februari 2027','SA-01','Video + briefing offline','Kondisi tidak aman dihentikan, dicek, dan dilaporkan di shift yang sama.','ok'],
+  ['Logistik','Februari 2027','RD-01','Video e-learning','Selisih data stok di laporan harian turun karena cek ganda.','ok'],
+  ['Maintenance','Mei 2027','PS-02','Video + kelas offline','Setiap breakdown berulang punya analisis 5 Why tertulis.','wait'],
+  ['HR/GA','April 2027','TWC-02','Online live','Serah terima antar-shift memakai format yang sama, tanpa info hilang.','wait']],
+ seleksiOff:{'Dewi Lestari':true,'Yusuf Pratama':true},locked:false,versions:{},
+ cohorts:[['COM-01 · pilot','15 Jan 2027',16],['MAN-5R-01 · pilot','15 Jan 2027',16],['MAN-PP-01 · pilot','29 Jan 2027',16],['COM-02 · pilot','5 Feb 2027',16]],
+ pend:{'Eko Saputra':'wait','Agus Salim':'wait','Nur Hasanah':'wait','Rudi H.':'wait'},
+ audit:[['08.40 hari ini','Admin HC','memperpanjang tenggat Form A COM-01 untuk 2 peserta Logistik'],['kemarin','Admin HC','mengimpor 15 topik dari folder "5. Export"'],['kemarin','Sistem','sinkron HRIS: 6 karyawan baru, 2 pindah departemen'],['29 Jan','Admin HC','merilis MAN-PP-01 untuk 16 peserta pilot']],
+ notifRead:false});
+const KEY='idl-demo-v2';
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||SEED()}catch(e){S=SEED()}
+const P=c=>S.prog[c]||(S.prog[c]={pre:{done:false,score:0,ans:[]},post:{done:false,score:0,ans:[]},max:0,survey:{done:false,v:[0,0,0]},formD:0});
+const ui={ltab:'login',btab:'Tujuan belajar',test:null,testAns:[],testShown:false,calMonth:1,calView:'Bulan',jadwalF:'Semua',tplTab:0,dirSel:'Rina Kusuma',passT:80,cohort:{topic:'COM-02',date:'2027-03-01'},tnaF:'Semua',bankT:'COM-01',katF:'Semua',formB:{ans:[],rating:0,note:''}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let toastT;const toast=m=>{document.querySelector('.toast')?.remove();const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=m;document.body.append(t);clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),3800)};
+const audit=(who,what)=>{S.audit.unshift(['baru saja',who,what]);save()};
+const status=c=>{const t=TP[c],p=P(c),w=weekOf(t);if(t.rel>TODAY)return['Dibuka '+fmtS(t.rel),'mut'];if(PREREQ[c]&&!P(PREREQ[c]).post.done)return['Terkunci','mut'];if(p.post.done)return['Minggu '+w+' dari 8','ok'];if(p.pre.done)return['Sedang belajar','red'];return['Belum mulai','red']};
+const level=c=>c==='COM-01'&&S.formB&&S.formB.decision==='Dikonfirmasi'?2:(S.prog[c]&&S.prog[c].pre.done?1:0);
+const hours=()=>Object.entries(S.prog).reduce((h,[c,p])=>h+Math.min(p.max,TP[c].dur)/3600+(p.survey.done?0.1:0),0);
+
+/* ---------- navigasi ---------- */
+const NAV={
+ peserta:[['BELAJAR',[['p-beranda','Beranda'],['p-katalog','Katalog 15 topik'],['p-belajar','Belajar'],['p-kalender','Kalender saya'],['p-tugas','Tugas',()=>S.formASent?'':String(3-S.formA.length)]]],['SAYA',[['p-profil','Profil & sertifikat']]]],
+ atasan:[['TIM SAYA',[['t-tim','Dashboard tim',()=>S.formASent&&!S.formB?'1':''],['t-formc','Form C lewat HP']]],['SAYA',[['p-profil','Profil']]]],
+ admin:[['PERENCANAAN',[['a-tna','TNA 2027',()=>String(S.tna.filter(r=>r[5]==='wait').length||'')],['a-seleksi','Seleksi peserta'],['a-jadwal','Jadwal 2027']]],['KONTEN',[['a-konten','Konten & bank soal'],['a-angkatan','Angkatan & notifikasi']]],['ORGANISASI',[['a-pengguna','Pengguna & akses',()=>String(Object.values(S.pend).filter(v=>v==='wait').length||'')],['a-direktori','Direktori & talenta']]],['LAPORAN',[['a-analitik','Analitik & laporan']]]]};
+const WHO={peserta:['RK','Rina Kusuma','Staff QC · Plant 2'],atasan:['SA','Siti Aminah','Supervisor QC'],admin:['HC','Tim HC Development','Admin L&D']};
+const HOME={peserta:'p-beranda',atasan:'t-tim',admin:'a-tna'};
+const roleOf=r=>r.startsWith('p-')?'peserta':r.startsWith('t-')?'atasan':'admin';
+const brand=`<span class="logo"><img src="media/mark.png" alt="Logo Indoprima Group"></span><span><b>IDL Learning Center</b><small>MMNR Group</small></span>`;
+function side(route){const role=S.role;
+ return `<aside class="side"><a class="brand" href="#${HOME[role]}">${brand}</a>
+ <div class="roles" role="group" aria-label="Ganti peran">${['peserta','atasan','admin'].map(r=>`<a href="#${HOME[r]}" class="${r===role?'on':''}">${r==='admin'?'Admin':r[0].toUpperCase()+r.slice(1)}</a>`).join('')}</div>
+ <nav class="grps" aria-label="Navigasi utama">${NAV[role].map(([g,ls])=>`<div class="grp"><p>${g}</p><div class="nav">${ls.map(([id,l,b])=>{const n=b?b():'';return `<a href="#${id}" class="${id===route?'on':''}"><span>${l}</span>${n&&n!=='0'?`<span class="badge">${n}</span>`:''}</a>`}).join('')}</div></div>`).join('')}
+ <div class="grp"><div class="nav"><a href="#masuk" data-a="logout"><span>Keluar</span></a></div></div></nav>
+ <div class="who"><span class="av">${WHO[role][0]}</span><span><b>${WHO[role][1]}</b><span>${WHO[role][2]}</span></span></div></aside>`}
+
+const V={};
+/* ---------- masuk ---------- */
+V.masuk=()=>`<div class="login"><section class="lhero"><div class="brand">${brand}</div>
+ <div><p class="eyebrow" style="color:#9FB0C8">15 topik · 7 kategori kompetensi · video ± 5 menit</p><h1>Belajar 5 menit, terapkan di pekerjaan minggu ini.</h1></div>
+ <div class="tiles">${['COM-01','SA-01','PS-02'].map(c=>cover(c)).join('')}</div>
+ <p style="color:#9FB0C8;font-size:13px">Butuh bantuan akses? Hubungi PIC HC Development di plant Anda.</p></section>
+ <section class="lform"><div class="box"><div class="tabs" role="tablist"><button type="button" role="tab" class="${ui.ltab==='login'?'on':''}" data-a="ltab" data-v="login">Masuk</button><button type="button" role="tab" class="${ui.ltab==='reg'?'on':''}" data-a="ltab" data-v="reg">Daftar akun</button></div>
+ ${ui.ltab==='login'?`<div><h2 style="font-size:22px">Selamat datang</h2><p class="muted">Untuk demo, pilih salah satu akun contoh. Tidak perlu password.</p></div>
+ <div class="acct">${[['peserta','Rina Kusuma','Peserta · Staff QC'],['atasan','Siti Aminah','Atasan · Supervisor QC'],['admin','Tim HC Development','Admin L&D']].map(([r,n,d])=>`<button type="button" data-a="login" data-v="${r}"><span><b>${n}</b><br><span class="muted small">${d}</span></span><span aria-hidden="true">→</span></button>`).join('')}</div>
+ <p class="muted small">Versi pilot memakai username dan password akun karyawan.</p>`
+ :`<div><h2 style="font-size:22px">Buat akun karyawan</h2><p class="muted">Akun aktif setelah Admin HC mencocokkan NIK Anda dengan data karyawan.</p></div>
+ <form class="grid g2e" data-f="reg" style="gap:12px"><label class="f">NIK<input type="text" required></label><label class="f">Nama lengkap<input type="text" required></label>
+ <label class="f">Plant / departemen<select><option>Plant 2 · QC</option><option>Plant 2 · Produksi</option><option>Plant 1 · Maintenance</option><option>Logistik</option></select></label><label class="f">Atasan langsung<input type="text"></label>
+ <label class="f">Username<input type="text" required></label><label class="f">Password<input type="password" required minlength="8"></label>
+ <button class="btn pri" style="grid-column:1/-1">Kirim pendaftaran</button></form>`}</div></section></div>`;
+
+/* ---------- peserta ---------- */
+V['p-beranda']=()=>{
+ const left=3-S.formA.length;
+ const active=T.filter(t=>t.rel<=TODAY);
+ const next=T.filter(t=>t.rel>TODAY).sort((a,b)=>a.rel-b.rel).slice(0,3);
+ const todo=[[S.formASent?'Form A COM-01 terkirim':`Catat ${left} instruksi lagi`,'Form A COM-01 · lampirkan bukti konfirmasi','11 Feb',S.formASent?'done':'urgent','p-tugas','COM-01'],
+  [P('MAN-PP-01').post.done?'MAN-PP-01 selesai sampai post-test':'Selesaikan MAN-PP-01','Pre-test, video, post-test · batas 11 Feb',P('MAN-PP-01').post.done?'selesai':'11 Feb',P('MAN-PP-01').post.done?'done':'open','p-belajar','MAN-PP-01'],
+  [S.gen['MAN-5R-01']?'Form A MAN-5R-01 terkirim':'Foto sebelum–sesudah 5R','Form A MAN-5R-01 · 2 langkah 5R','11 Feb',S.gen['MAN-5R-01']?'done':'open','p-tugas','MAN-5R-01'],
+  ['Post-test COM-01',`Nilai ${P('COM-01').post.score} · naik ${P('COM-01').post.score-P('COM-01').pre.score} poin dari pre-test`,'selesai','done','p-belajar','COM-01']];
+ const notif=[['Pengingat: Form A COM-01 tenggat 11 Feb','Email dan WhatsApp · hari ini 07.00','var(--red)'],['MAN-PP-01 Visi, Misi & Panca Prima sudah dibuka','Sejak 29 Jan','var(--navy2)'],['Siti Aminah memberi kesempatan praktik di briefing Line 2','Atasan · kemarin','var(--navy2)']];
+ if(S.formB)notif.unshift([`Siti Aminah mengisi Form B COM-01: ${S.formB.decision}`,'baru saja','var(--ok)']);
+ const cats=Object.keys(CAT).map(k=>{const ts=T.filter(t=>t.code.startsWith(k+'-'));return[k,CAT[k],ts.filter(t=>P(t.code).post.done).length,ts.length]});
+ return `<div class="top"><div><p class="eyebrow">Senin, 1 Februari 2027 · Selamat pagi, Rina</p><h1>${S.formASent?'Form A COM-01 terkirim. Tinggal tunggu konfirmasi atasan.':`Minggu ini, catat ${left} instruksi lagi untuk Form A.`}</h1></div>
+ <label class="f" style="width:min(340px,100%)"><span class="muted small">Cari topik</span><input type="search" data-a="search" placeholder="Cari kode atau judul topik"></label></div>
+ <div id="searchRes"></div>
+ <div class="grid g2"><article class="card hero">${cover('COM-01')}
+ <div><p class="eyebrow" style="color:var(--red2);font-weight:800">SEDANG BERJALAN · COM-01</p><h2 style="font-size:24px">Active Listening</h2><p class="muted">Minggu ${weekOf(TP['COM-01'])} dari 8. Tes dan video selesai, tugas penerapan ${S.formASent?'menunggu Form B':'berjalan'}.</p>
+ <div class="weeks mt">${[1,2,3,4,5,6,7,8].map(i=>{const w=weekOf(TP['COM-01']);return `<i class="${i<w?'d':i===w?'n':''}"></i>`}).join('')}</div>
+ <div class="row mt"><a class="btn red" href="#p-tugas" data-a="tasktab" data-v="COM-01">Lanjutkan Form A</a><a class="btn" href="#p-belajar" data-a="opentopic" data-v="COM-01">Tonton ulang</a></div></div></article>
+ <div class="grid"><a class="card" href="#p-kalender" style="text-decoration:none;background:var(--navy);color:#fff;border-color:var(--navy)"><span class="small" style="color:#9FB0C8;font-weight:800">TENGGAT TERDEKAT</span><b style="display:block;font-size:34px">10 hari</b><span style="color:#C9D3E3">Form A COM-01 & MAN-5R-01 · 11 Februari 2027</span></a>
+ <section class="card"><h2>Jam training 2027</h2><p style="font-size:28px;font-weight:800">${hours().toFixed(1).replace('.',',')} <span class="muted small" style="font-weight:600">jam</span></p><p class="muted small">Dihitung dari durasi video yang benar-benar ditonton, plus 0,1 jam per survei.</p></section></div></div>
+ <div class="grid g2e mt"><section class="card"><h2>Tugas minggu ini</h2><ul class="list">${todo.map(([t,n,d,s,h,c])=>`<li><span class="chk ${s==='done'?'on':''}">${s==='done'?'✓':''}</span><a href="#${h}" data-a="${h==='p-tugas'?'tasktab':'opentopic'}" data-v="${c}" style="flex:1;text-decoration:none"><b style="${s==='done'?'color:var(--mut)':''}">${t}</b><br><span class="muted small">${n}</span></a><span class="small" style="font-weight:800;color:${s==='urgent'?'var(--red2)':'var(--mut)'}">${d}</span></li>`).join('')}</ul></section>
+ <section class="card"><div class="between"><h2>Notifikasi</h2><button class="btn sm" data-a="readall">Tandai dibaca</button></div><ul class="list">${notif.map(([t,m,c])=>`<li><span style="width:9px;height:9px;border-radius:50%;margin-top:7px;flex:none;background:${S.notifRead?'var(--line2)':c}"></span><span><b style="font-weight:${S.notifRead?600:800}">${t}</b><br><span class="muted small">${m}</span></span></li>`).join('')}</ul></section></div>
+ <section class="mt"><div class="between" style="margin-bottom:12px"><h2>Topik yang sedang dibuka</h2><a href="#p-katalog" class="small">Lihat 15 topik →</a></div>
+ <div class="grid g3">${active.map(t=>{const[s,k]=status(t.code);return `<a href="#p-belajar" data-a="opentopic" data-v="${t.code}" class="card tcard">${cover(t.code)}<div class="between" style="margin-top:10px"><b class="small">${t.code}</b><span class="pill ${k}">${s}</span></div><b style="display:block">${esc(t.name)}</b><span class="muted small">Dibuka ${fmtL(t.rel)} · ${mm(t.dur)}</span></a>`}).join('')}</div></section>
+ <div class="grid g2 mt"><section class="card"><div class="between"><h2>Progres per kategori</h2><span class="muted small">Selesai sampai post-test</span></div>
+ <div class="grid g2e" style="margin-top:12px;gap:10px">${cats.map(([c,n,d,t])=>`<div class="row" style="flex-wrap:nowrap;padding:8px;border:1px solid var(--line);border-radius:10px"><span class="av" style="width:34px;height:34px;font-size:11px">${c}</span><span style="flex:1"><b class="small">${n}</b><div class="bar" style="margin:4px 0"><i style="width:${d/t*100}%"></i></div><span class="small muted">${d} dari ${t} topik</span></span></div>`).join('')}</div></section>
+ <section class="card" style="background:var(--soft)"><p class="eyebrow" style="font-weight:800">BERIKUTNYA DI JADWAL</p>${next.map(t=>`<a href="#p-belajar" data-a="opentopic" data-v="${t.code}" class="card" style="display:flex;justify-content:space-between;gap:10px;margin-top:10px;text-decoration:none;padding:14px"><span><b>${t.code} · ${esc(t.name)}</b><br><span class="muted small">${cat(t.code)}</span></span><span class="pill">${fmtS(t.rel)}</span></a>`).join('')}</section></div>`};
+
+V['p-katalog']=()=>{
+ const f=ui.katF;const list=T.filter(t=>f==='Semua'||cat(t.code)===f);
+ return `<div class="top"><div><p class="eyebrow">Jadwal rilis 2027 dari HC Development</p><h1>Katalog 15 topik</h1></div></div>
+ <div class="chipsel" role="group" aria-label="Filter kategori">${['Semua',...Object.values(CAT)].map(c=>`<button class="${f===c?'on':''}" data-a="katf" data-v="${c}">${c}</button>`).join('')}</div>
+ <div class="grid g3 mt">${list.map(t=>{const[s,k]=status(t.code);return `<a href="#p-belajar" data-a="opentopic" data-v="${t.code}" class="card tcard">${cover(t.code)}<div class="between" style="margin-top:10px"><b class="small">${t.code} · ${cat(t.code)}</b><span class="pill ${k}">${s}</span></div><b style="display:block">${esc(t.name)}</b><span class="muted small">Video ${mm(t.dur)} · 5 soal · dibuka ${fmtL(t.rel)}${PREREQ[t.code]?` · prasyarat ${PREREQ[t.code]}`:''}</span></a>`}).join('')}</div>`};
+
+function testView(c){
+ const t=TP[c],qs=t.questions,kind=ui.test;
+ return `<section class="card"><div class="between"><div><p class="eyebrow" style="font-weight:800">${c} · ${kind==='pre'?'PRE-TEST':'POST-TEST'} · ${qs.length} SOAL</p><h2>${kind==='pre'?'Cek pemahaman awal sebelum menonton':'Soal sama dengan pre-test, supaya kenaikan terlihat per objective'}</h2></div><button class="btn sm" data-a="testcancel">Batal</button></div>
+ <form data-f="test" class="mt">${qs.map((q,i)=>`<fieldset class="q"><legend><b>${i+1}. ${esc(q.q)}</b> <span class="pill mut">${q.o}</span></legend>${q.a.map((a,j)=>{let cls='';if(ui.testShown){if(j===q.k)cls='good';else if(ui.testAns[i]===j)cls='bad'}return `<label class="${cls}"><input type="radio" name="q${i}" value="${j}" ${ui.testAns[i]===j?'checked':''} ${ui.testShown?'disabled':''}> <span><b>${'abcd'[j]}.</b> ${esc(a)}</span></label>`}).join('')}${ui.testShown?`<p class="small muted" style="margin-top:6px">${esc(q.fb)}</p>`:''}</fieldset>`).join('')}
+ ${ui.testShown?`<button type="button" class="btn pri" data-a="testdone">Lanjut</button>`:`<button class="btn pri">Kirim jawaban</button> <span class="muted small">Semua jawaban mulai kosong.</span>`}</form></section>`}
+
+V['p-belajar']=()=>{
+ const c=S.topic,t=TP[c],p=P(c),pct=Math.min(100,Math.round(p.max/t.dur*100)),opened=t.rel<=TODAY,locked=PREREQ[c]&&!P(PREREQ[c]).post.done;
+ const crumb=`<p class="eyebrow"><a href="#p-katalog">Katalog</a> / ${cat(c)} / ${c}</p>`;
+ if(ui.test)return `<div class="top"><div>${crumb}<h1>${esc(t.name)}</h1></div></div>${testView(c)}`;
+ const watched=pct>=90;
+ const st=[['Pre-test',`${t.questions.length} soal`,p.pre.done?String(p.pre.score):'',p.pre.done?'done':'now','pre'],['Materi video',`ditonton ${pct}%`,mm(t.dur),watched?'done':p.pre.done?'now':'next',''],['Post-test','soal sama',p.post.done?String(p.post.score):'',p.post.done?'done':(watched?'now':'next'),'post'],['Survei & klaim jam','3 pertanyaan',p.survey.done?'+0,1 j':'',p.survey.done?'done':(p.post.done?'now':'next'),''],['Form A · tugas penerapan',`tenggat ${fmtS(plan(t).formA)}`,'',p.survey.done?'now':'next','task'],['Form C · rating atasan',`${fmtS(plan(t).obs)}–${fmtS(plan(t).formC)}`,'','next','']];
+ const tabs=['Tujuan belajar','Tugas penerapan','Catatan saya','Diskusi'];let body='';
+ if(ui.btab==='Tujuan belajar')body=`<ul class="list">${t.objectives.map(([o,x])=>`<li><span class="pill">${o}</span><span>Peserta mampu ${esc(x)}</span></li>`).join('')}</ul><p class="muted small mt">Jadwal: ${esc(t.window)}.</p>`;
+ if(ui.btab==='Tugas penerapan')body=`<p>${md(t.taskA)}</p><p class="small mt"><b>Bukti yang diunggah:</b> ${md(t.evidence)}</p><p class="small mt" style="font-weight:800">Kriteria memenuhi</p><ol class="small" style="margin:6px 0 0;padding-left:20px">${t.criteria.map(x=>`<li>${md(x)}</li>`).join('')}</ol><p class="small mt"><b>Perilaku yang diamati atasan (Form C):</b> ${esc(t.behavior)}</p>`;
+ if(ui.btab==='Catatan saya'){const ns=S.notes[c]||[];body=`${ns.map(([tm,x])=>`<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:nowrap"><b>${esc(tm)}</b><span>${esc(x)}</span></div>`).join('')||'<p class="muted small">Belum ada catatan.</p>'}<form data-f="note" class="row mt"><input type="text" name="n" placeholder="Catatan di posisi video sekarang" style="flex:1"><button class="btn">+ Catatan</button></form>`}
+ if(ui.btab==='Diskusi')body=`<p class="muted small">Contoh tampilan forum. Di versi pilot, pertanyaan dijawab trainer.</p><div class="card mt" style="background:var(--soft)"><b>Contoh pertanyaan peserta</b><p>Kalau ada bagian materi yang belum jelas, saya tanya ke siapa?</p><div class="card mt" style="padding:12px"><b class="small">Jawaban trainer</b><br>Tulis di sini; trainer menjawab maksimal 2 hari kerja.</div></div>`;
+ let screen;
+ if(!opened)screen=`<div class="ttl"><b>Dibuka ${fmtL(t.rel)}</b><p style="opacity:.8">Topik ini sesuai jadwal rilis 2027.</p><button class="btn red mt" data-a="preview">Lihat pratinjau untuk demo</button></div>`;
+ else if(locked)screen=`<div class="ttl"><b>Selesaikan ${PREREQ[c]} dulu</b><p style="opacity:.8">Topik ini terbuka setelah prasyarat selesai sampai post-test.</p></div>`;
+ else if(!p.pre.done)screen=`<div class="ttl"><b>Kerjakan pre-test dulu</b><p style="opacity:.8">Video terbuka setelah pre-test selesai.</p><button class="btn red mt" data-a="starttest" data-v="pre">Mulai pre-test</button></div>`;
+ else screen=`<video id="vid" src="media/${c}.mp4" poster="media/${c}.jpg" controls controlslist="nodownload noplaybackrate" disablepictureinpicture playsinline preload="metadata"></video>`;
+ if(ui.preview&&!opened)screen=`<video id="vid" src="media/${c}.mp4" poster="media/${c}.jpg" controls controlslist="nodownload" playsinline preload="metadata"></video>`;
+ return `<div class="top"><div>${crumb}<h1>${esc(t.name)}</h1></div><div class="row"><select data-a="pickt" aria-label="Pilih topik" style="width:auto">${T.map(x=>`<option value="${x.code}" ${x.code===c?'selected':''}>${x.code} ${esc(x.name)}</option>`).join('')}</select>${p.pre.done?`<button class="btn sm" data-a="restart">Ulangi alur topik ini</button>`:''}</div></div>
+ <div class="grid g2"><div><figure class="player" style="margin:0"><div class="screen">${screen}<span class="wm" aria-hidden="true">Rina Kusuma · 1027</span></div>
+ <figcaption class="ctrl"><span id="vt">Ditonton ${pct}% · v${S.versions[c]||t.ver} · ${mm(t.dur)}</span><div class="track" aria-hidden="true"><span class="seen" id="vseen" style="width:${pct}%"></span></div></figcaption></figure>
+ <p class="muted small" style="margin:8px 0 18px">Nama Anda tampil samar sebagai watermark. Lompat ke depan hanya ke bagian yang sudah ditonton. Post-test terbuka setelah video ditonton minimal 90%.</p>
+ <section class="card"><div class="ttabs" role="tablist">${tabs.map(x=>`<button type="button" role="tab" class="${x===ui.btab?'on':''}" data-a="btab" data-v="${x}">${x}</button>`).join('')}</div>${body}</section></div>
+ <aside class="grid" style="align-content:start"><section class="card steps"><h2>Urutan wajib</h2>${st.map(([n,no,s,k,go],i)=>`<div class="st"><span class="dot ${k}">${k==='done'?'✓':i+1}</span><span style="flex:1"><b>${n}</b><br><span class="muted small">${no}</span></span>${k==='now'&&(go==='pre'||go==='post')&&opened&&!locked?`<button class="btn sm red" data-a="starttest" data-v="${go}">Mulai</button>`:k==='now'&&go==='task'?`<a class="btn sm red" href="#p-tugas" data-a="tasktab" data-v="${c}">Buka</a>`:`<b class="small" style="color:${k==='done'?'var(--ok)':'var(--mut)'}">${s}</b>`}</div>`).join('')}</section>
+ ${p.post.done?`<section class="card"><div class="between"><h2>Pembahasan post-test</h2><b style="font-size:24px;color:var(--ok)">${p.post.score}</b></div><p class="muted small">Pre-test ${p.pre.score} → post-test ${p.post.score} · soal sama</p>${t.questions.map((q,i)=>`<details class="disc"><summary><b class="small">${i+1}. ${esc(q.q)}</b> ${p.post.ans[i]===q.k?'<span class="pill ok">benar</span>':'<span class="pill red">salah</span>'}</summary><p class="small">Jawaban: <b>${esc(q.a[q.k])}</b></p><p class="muted small">${esc(q.fb)}</p></details>`).join('')}</section>`:''}
+ ${p.post.done?`<section class="card" style="background:var(--navy);color:#fff;border-color:var(--navy)"><h2>Survei singkat · 3 pertanyaan</h2>${['Materinya relevan dengan pekerjaan saya','Durasinya pas','Saya siap menerapkannya minggu ini'].map((q,i)=>`<p class="small" style="margin-top:12px">${q}</p><div class="scale" style="margin-top:6px">${[1,2,3,4,5].map(n=>`<button type="button" data-a="sv" data-i="${i}" data-v="${n}" class="${p.survey.v[i]===n?'on inv':'inv'}" ${p.survey.done?'disabled':''}>${n}</button>`).join('')}</div>`).join('')}
+ ${p.survey.done?`<p class="small mt" style="color:#8FE0B5">✓ Terkirim · 0,1 jam training masuk ke log</p>`:`<button class="btn red mt" data-a="svsend" ${p.survey.v.every(Boolean)?'':'disabled'}>Kirim survei</button>`}</section>`:''}
+ <section class="card"><h2>Self assessment · Form D</h2><p class="small">${esc(t.formDq[0])}</p><div class="scale mt">${[1,2,3,4,5].map(n=>`<button type="button" data-a="fd" data-v="${n}" class="${p.formD===n?'on':''}">${n}</button>`).join('')}</div><p class="muted small" style="margin-top:6px">1 = belum pernah · 3 = rutin tanpa diingatkan · 5 = jadi contoh tim. Tidak menentukan level.</p></section></aside></div>`};
+
+V['p-tugas']=()=>{
+ const tabs=T.filter(t=>t.rel<=TODAY&&P(t.code).pre.done).map(t=>t.code);
+ if(!tabs.includes(S.taskTab))S.taskTab=tabs[0]||'COM-01';
+ const c=S.taskTab,t=TP[c];
+ const head=`<div class="card thead">${cover(c)}<div><p class="eyebrow" style="color:var(--red2);font-weight:800">${c} · FORM A · TENGGAT ${fmtL(plan(t).formA).toUpperCase()}</p><h1>${esc(t.name)}</h1><p class="muted">${md(t.taskA)}</p></div></div>`;
+ const tabsel=`<div class="chipsel" style="margin-bottom:14px">${tabs.map(x=>`<button class="${x===c?'on':''}" data-a="tasktab" data-v="${x}">${x}</button>`).join('')}</div>`;
+ const crit=(done)=>`<section class="card"><h2>Kriteria memenuhi</h2><p class="muted small">Dicek atasan di Form B</p><ol class="small" style="padding-left:20px">${t.criteria.map((x,i)=>`<li style="margin:6px 0">${md(x)}${done&&done[i]?' <span class="pill ok">✓</span>':''}</li>`).join('')}</ol></section>`;
+ const conf=`<p class="card small" style="background:var(--redbg);border-color:transparent"><b>Rahasia perusahaan:</b> samarkan harga, formula, data pelanggan, dan angka produksi asli.</p>`;
+ if(c!=='COM-01'){const g=S.gen[c];
+  return tabsel+head+`<div class="grid g2"><section class="card"><h2>Isian Form A</h2><p class="small muted">${md(t.evidence)}</p>
+  ${g?`<div class="card mt" style="background:var(--okbg);border-color:transparent"><b style="color:var(--ok)">✓ Terkirim ke atasan</b><p class="small">${esc(g.note)}</p><p class="small muted">Lampiran: ${esc(g.files||'—')}</p></div>`:`<form data-f="gen" class="grid mt" style="gap:12px"><label class="f">Ringkasan yang Anda kerjakan<textarea name="note" rows="4" required placeholder="Apa yang dikerjakan, kapan, dan hasilnya"></textarea></label>
+  <label class="card drop"><span><b>Unggah bukti</b><br><span class="muted small" id="genfiles">Foto atau PDF</span></span><span class="btn sm">Pilih file</span><input type="file" multiple accept="image/*,.pdf" data-a="genfile" class="vh"></label>
+  <button class="btn red">Kirim ke atasan</button><p class="muted small">Di demo, file tidak diunggah ke mana pun.</p></form>`}</section><aside class="grid" style="align-content:start">${crit()}${conf}</aside></div>`}
+ const d=S.draft,n=S.formA.length;
+ const chk=d=>({out:!!d.out.trim(),tg:/\d/.test(d.tg),pic:!!d.pic.trim(),para:!!d.para.trim()});
+ const pcHtml=d=>{const k=chk(d),ok=Object.values(k).every(Boolean);return `<div class="card" style="padding:14px;background:${ok?'var(--okbg)':'var(--warnbg)'};border-color:transparent"><p class="small" style="font-weight:800;color:${ok?'var(--ok)':'var(--warn)'}">PRA-CEK · ${ok?'SIAP DISIMPAN':'BELUM LENGKAP'}</p><ul class="small plain">
+ <li>${k.out?'✓ Output sudah jelas.':'! Output belum diisi.'}</li><li>${k.tg?'✓ Tenggat sudah disebut.':'! Tenggat belum disebut (tanggal/jam).'}</li><li>${k.pic?'✓ PIC sudah diisi.':'! PIC belum diisi.'}</li><li>${k.para?'✓ Ada parafrase/pesan konfirmasi.':'! Parafrase belum ditulis.'}</li></ul><p class="small muted" style="margin-top:6px">Pemeriksaan otomatis sederhana. Keputusan tetap di atasan lewat Form B.</p></div>`};
+ V._pc=pcHtml;V._ok=d=>Object.values(chk(d)).every(Boolean);
+ const field=(k,l,ta)=>`<label class="f">${l}${ta?`<textarea rows="2" data-d="${k}">${esc(d[k])}</textarea>`:`<input type="text" data-d="${k}" value="${esc(d[k])}">`}</label>`;
+ const cur=S.formB?2:S.formASent?1:0;
+ return tabsel+head+`<ol class="row small plain" style="font-weight:800;margin-bottom:14px">${['Draf','Terkirim','Dikonfirmasi atasan'].map((s,i)=>`<li class="pill ${i<=cur?(i===cur?'red':'ok'):'mut'}">${i+1} ${s}</li>`).join('')}</ol>
+ <div class="grid g2"><div class="grid" style="align-content:start">
+ ${S.formA.map((x,i)=>`<article class="card"><div class="between"><h2>Instruksi ${i+1} · ${esc(x.d)}</h2><span class="pill ok">Lengkap</span></div><dl class="grid g2e small dl">${[['Siapa yang meminta',x.from],['Inti permintaan (output)',x.out],['Tenggat · PIC',x.tg+' · '+x.pic],['Pertanyaan klarifikasi',x.q||'—'],['Parafrase / pesan konfirmasi','“'+x.para+'”'],['Hasil',x.res||'—']].map(([a,b])=>`<div><dt class="muted">${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl><p class="muted small mt">Bukti: ${esc(x.ev||'—')}</p></article>`).join('')}
+ ${n<3&&!S.formASent?`<article class="card" style="border-color:var(--navy2)"><div class="between"><h2>Instruksi ${n+1}</h2><span class="pill red">Sedang diisi</span></div>
+ <div class="grid g2e mt" style="gap:12px">${field('d','Tanggal')}${field('from','Siapa yang meminta (jabatan/fungsi)')}${field('out','Inti permintaan (output)')}${field('tg','Tenggat')}${field('pic','PIC')}${field('res','Hasil (sesuai? ada pengerjaan ulang?)')}</div>
+ <div class="grid mt" style="gap:12px">${field('q','Pertanyaan klarifikasi yang saya ajukan',1)}${field('para','Parafrase / isi pesan konfirmasi',1)}
+ <label class="card drop"><span><b>Bukti: tangkapan layar atau foto catatan</b><br><span class="muted small" id="evname">${d.ev?esc(d.ev):'JPG, PNG, PDF'}</span></span><span class="btn sm">Pilih bukti</span><input type="file" accept="image/*,.pdf" data-a="file" class="vh"></label>
+ <div id="pcwrap">${pcHtml(d)}</div></div>
+ <div class="row mt"><button class="btn pri" data-a="saveinstr" id="saveI" ${V._ok(d)?'':'disabled'}>Simpan instruksi ${n+1}</button><span class="muted small">Draf tersimpan otomatis di perangkat ini.</span></div></article>`:''}
+ ${n<2&&!S.formASent?`<article class="card" style="border-style:dashed;color:var(--mut)"><h2>Instruksi ${n+2}</h2><p class="small">Terbuka setelah instruksi ${n+1}</p></article>`:''}</div>
+ <aside class="grid" style="align-content:start">${crit([n>=3,n>=3,n>=3])}
+ <section class="card"><h2>Cek mandiri sebelum unggah</h2>${['Saya mendengarkan sampai selesai sebelum menanggapi.','Parafrase saya menyebut output dan tenggat (dan PIC bila relevan).','Saya menanyakan hal yang belum jelas, bukan menebak.'].map((x,i)=>`<label class="row small" style="padding:6px 0;flex-wrap:nowrap"><input type="checkbox" data-a="selfchk" data-v="${i}" ${S.selfchk[i]?'checked':''} style="width:18px;height:18px;flex:none"> ${x}</label>`).join('')}</section>${conf}
+ ${S.formB?`<div class="card" style="background:var(--okbg);border-color:transparent"><b style="color:var(--ok)">Form B: ${esc(S.formB.decision)}</b><p class="small">Rating awal ${S.formB.rating} · ${esc(S.formB.note||'')}</p></div>`:S.formASent?`<div class="card" style="background:var(--blbg);border-color:transparent"><b>Terkirim ke Siti Aminah</b><p class="small muted">Menunggu Form B. Buka peran Atasan untuk mengisinya.</p></div>`:`<button class="btn red" data-a="sendA" ${n>=3&&S.selfchk.every(Boolean)?'':'disabled'}>${n<3?'Kirim ke atasan · butuh 3 instruksi':S.selfchk.every(Boolean)?'Kirim ke atasan':'Centang cek mandiri dulu'}</button>`}</aside></div>`};
+
+function calEvents(m){const E={};const add=(d,e)=>{if(d.getMonth()===m&&d.getFullYear()===2027)(E[d.getDate()]=E[d.getDate()]||[]).push(e)};
+ T.forEach(t=>{const p=plan(t);add(p.rel,['open',t.code,'dibuka',t.code]);add(p.post,['due',t.code,'batas post-test',t.code]);add(p.formA,['due',t.code,'Form A',t.code]);add(p.formA,['boss',t.code,'Form B atasan',t.code]);add(p.obs,['obs',t.code,'observasi mulai',t.code]);add(p.formC,['boss',t.code,'Form C atasan',t.code])});return E}
+V['p-kalender']=()=>{
+ const m=ui.calMonth,E=calEvents(m);const first=new Date(2027,m,1),days=new Date(2027,m+1,0).getDate(),off=(first.getDay()+6)%7;
+ let cells='';for(let i=0;i<off;i++)cells+=`<div class="d out"></div>`;
+ for(let d=1;d<=days;d++){const today=m===1&&d===1;cells+=`<div class="d"><span class="n ${today?'today':''}">${d}</span>${(E[d]||[]).map(([k,c,l,v])=>`<a class="ev ${k}" href="#p-belajar" data-a="opentopic" data-v="${v}"><b>${c}</b> ${l}</a>`).join('')}</div>`}
+ const rest=(7-(off+days)%7)%7;for(let i=0;i<rest;i++)cells+=`<div class="d out"></div>`;
+ const all=Object.entries(E).flatMap(([d,es])=>es.map(e=>[+d,...e])).sort((a,b)=>a[0]-b[0]);
+ const up=[];T.forEach(t=>{const p=plan(t);[[p.rel,t.code+' dibuka',t.name,'var(--navy2)'],[p.post,'Batas post-test '+t.code,t.name,'var(--red2)'],[p.formA,'Tenggat Form A '+t.code,t.name,'var(--red2)'],[p.formC,'Form C oleh atasan · '+t.code,t.name,'var(--mut)']].forEach(x=>{if(x[0]>=TODAY)up.push(x)})});up.sort((a,b)=>a[0]-b[0]);
+ return `<div class="top"><div><p class="eyebrow">Dihitung otomatis dari tanggal rilis setiap topik</p><h1>${MONTHS[m]} 2027</h1></div><div class="row"><button class="btn sm" data-a="cal" data-v="-1" ${m===0?'disabled':''} aria-label="Bulan sebelumnya">‹</button><button class="btn sm" data-a="cal" data-v="1" ${m===11?'disabled':''} aria-label="Bulan berikutnya">›</button><div class="seg">${['Bulan','Agenda'].map(x=>`<button class="${ui.calView===x?'on':''}" data-a="calview" data-v="${x}">${x}</button>`).join('')}</div></div></div>
+ <div class="grid calgrid"><div>${ui.calView==='Bulan'?`<div class="cal">${['SEN','SEL','RAB','KAM','JUM','SAB','MIN'].map(h=>`<div class="h">${h}</div>`).join('')}${cells}</div>`:`<section class="card"><ul class="list">${all.map(([d,k,c,l,v])=>`<li><b style="min-width:54px">${d} ${MONTHS[m].slice(0,3)}</b><a class="ev ${k}" href="#p-belajar" data-a="opentopic" data-v="${v}" style="font-size:13px"><b>${c}</b> ${l}</a></li>`).join('')||'<li class="muted">Tidak ada agenda.</li>'}</ul></section>`}</div>
+ <aside class="grid" style="align-content:start"><section class="card"><h2>Agenda berikutnya</h2>${up.slice(0,6).map(([d,t,n,c])=>`<div class="row" style="flex-wrap:nowrap;padding:10px 0;border-bottom:1px solid var(--line)"><span style="text-align:center;min-width:48px;border-left:3px solid ${c};padding-left:8px"><b style="display:block;font-size:20px;line-height:1">${d.getDate()}</b><span class="small muted">${MONTHS[d.getMonth()].slice(0,3).toUpperCase()}</span></span><span><b>${t}</b><br><span class="muted small">${esc(n)}</span></span></div>`).join('')}</section>
+ <section class="card"><h2>Arti warna</h2><div class="grid" style="gap:8px;margin-top:10px">${[['due','Tenggat Anda'],['open','Topik dibuka'],['boss','Giliran atasan'],['obs','Periode observasi']].map(([k,l])=>`<span class="row small"><span class="ev ${k}" style="width:22px;height:14px;padding:0"></span>${l}</span>`).join('')}</div>
+ <button class="btn mt" style="width:100%" data-a="ics">Unduh kalender (.ics)</button></section></aside></div>`};
+
+V['p-profil']=()=>{
+ const isA=S.role==='atasan';const pp=PEOPLE.find(x=>x[0]===(isA?'Siti Aminah':'Rina Kusuma'));
+ const lv=c=>isA?(pp[3][c]||0):level(c);
+ const groups=Object.keys(CAT).map(k=>[CAT[k],T.filter(t=>t.code.startsWith(k+'-')).map(t=>t.code)]);
+ const hist=isA?[]:Object.entries(S.prog).filter(([c,p])=>p.pre.done).map(([c,p])=>[fmtS(TP[c].rel),c+' '+TP[c].name,`${p.pre.score} → ${p.post.done?p.post.score:'—'}`]);
+ return `<div class="card" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:18px"><span class="av" style="width:64px;height:64px;font-size:20px;background:var(--navy);color:#fff">${isA?'SA':'RK'}</span><div style="flex:1;min-width:200px"><h1>${pp[0]}</h1><p class="muted">${pp[1]} · atasan ${pp[2]}</p></div>
+ <div class="row">${[[T.filter(t=>lv(t.code)>=3).length,'Level 3'],[T.filter(t=>lv(t.code)===2).length,'Level 2'],[isA?'—':hours().toFixed(1).replace('.',','),'jam 2027']].map(([v,l])=>`<div style="text-align:center;padding:8px 16px;border:1px solid var(--line);border-radius:10px"><b style="font-size:22px;display:block">${v}</b><span class="small muted">${l}</span></div>`).join('')}</div></div>
+ <div class="grid g2"><section class="card"><div class="between"><h2>Peta keahlian · 15 topik</h2><span class="chips"><span class="l3">Level 3</span><span class="l2">Level 2</span><span class="l1">Berjalan</span></span></div>
+ ${groups.map(([n,cs])=>`<div class="skrow"><b class="small">${n}</b><div class="chips">${cs.map(c=>`<span class="l${lv(c)}" title="${esc(tname(c))}">${c}</span>`).join('')}</div></div>`).join('')}
+ <p class="muted small mt">Level 2 tercatat setelah Form B dikonfirmasi; Level 3 setelah Form C terverifikasi.</p></section>
+ <section class="card"><h2>Sertifikat</h2>${!isA&&S.formB&&S.formB.decision==='Dikonfirmasi'?`<article class="cert"><p class="small" style="color:#C9A24A;font-weight:800">LEVEL 2 TERKONFIRMASI</p><p style="font-size:22px;font-weight:800">Active Listening</p><p class="small" style="color:#C9D3E3">${pp[0]} · COM-01 · Form B oleh Siti Aminah</p></article>`:`<p class="muted small" style="margin-top:8px">Sertifikat internal terbit otomatis setelah Level 3 terverifikasi (Form C). Pilot pertama selesai Maret 2027.</p>`}
+ <div class="between" style="padding:10px 0;border-bottom:1px solid var(--line)"><span><b>Ahli K3 Umum</b><br><span class="muted small">Eksternal · contoh data · berlaku s.d. Mar 2027</span></span><span class="pill warn">Habis 60 hr</span></div>
+ <label class="btn mt" style="width:100%">+ Unggah sertifikat eksternal<input type="file" data-a="certup" accept=".pdf,image/*" class="vh"></label></section></div>
+ ${isA?'':`<section class="card mt"><h2>Riwayat training</h2>${hist.map(([d,t,s])=>`<div class="row" style="flex-wrap:nowrap;padding:10px 0;border-bottom:1px solid var(--line)"><span class="muted small" style="min-width:52px">${d}</span><b style="flex:1">${esc(t)}</b><span class="small" style="font-weight:800">${s}</span></div>`).join('')}</section>`}`};
+
+/* ---------- atasan ---------- */
+V['t-tim']=()=>{
+ const W=n=>[1,2,3,4,5,6,7,8].map(i=>`<i class="${i<n?'d':i===n?'n':''}"></i>`).join('');
+ const team=[['Rina Kusuma','Staff QC','COM-01',S.formB?'Observasi mulai 12 Feb':S.formASent?'Form B · siap diisi':'Form B · paling lambat 11 Feb'],['Dimas Prakoso','Operator QC','MAN-5R-01','Form A · 11 Feb'],['Ayu Wulandari','Staff QC','MAN-PP-01','Post-test · 11 Feb'],['Eko Saputra','Operator QC','COM-02','Mulai 5 Feb']];
+ const tA=TP['COM-01'],tC=TP['MAN-5R-01'];const fb=ui.formB;
+ const nObs=S.obs.length,okC=nObs>=3;
+ const dimasD=5,gap=S.formCSaved&&S.rateC?Math.abs(dimasD-S.rateC):0;
+ return `<div class="top"><div><p class="eyebrow">Siti Aminah · Supervisor QC · 4 anggota tim di pilot</p><h1>${S.formASent&&!S.formB?'Form A Rina menunggu konfirmasi Anda':'Posisi tim minggu ini'}</h1></div><button class="btn" data-a="delegate">${S.delegate?'✓ Validasi dialihkan ke Taufik Hidayat':'Cuti? Alihkan validasi ke atasan lain'}</button></div>
+ <section class="card"><h2>Posisi tim di setiap tahap</h2><div class="scroll mt"><table class="stack"><thead><tr><th>ANGGOTA</th><th>TOPIK</th><th>8 MINGGU</th><th>BERIKUTNYA</th></tr></thead><tbody>${team.map(([n,r,c,nx])=>`<tr><td data-l="Anggota"><b>${n}</b><br><span class="muted small">${r}</span></td><td data-l="Topik">${c} ${esc(tname(c))}</td><td data-l="8 minggu"><span class="weeks">${W(weekOf(TP[c]))}</span></td><td data-l="Berikutnya"><b>${nx}</b></td></tr>`).join('')}</tbody></table></div></section>
+ <div class="grid g2e mt"><article class="card"><p class="eyebrow" style="font-weight:800">FORM B · KONFIRMASI ATASAN (LEVEL 2)</p><h3>Rina Kusuma · COM-01 ${esc(tA.name)}</h3><p class="small muted">${esc(tA.formB)}</p>
+ ${S.formB?`<p class="pill ok mt" style="margin-top:12px">✓ ${esc(S.formB.decision)} · rating awal ${S.formB.rating}</p>`:S.formASent?`<div class="mt">${S.formA.map((x,i)=>`<p class="small" style="padding:6px 0;border-bottom:1px solid var(--line)"><b>${i+1}.</b> ${esc(x.out)} · <span class="muted">${esc(x.tg)} · ${esc(x.pic)}</span><br><i>“${esc(x.para)}”</i></p>`).join('')}</div>
+ <form data-f="formB" class="mt">${tA.formBq.map((q,i)=>`<fieldset class="fbq"><legend class="small"><b>${esc(q)}</b></legend><div class="seg">${['Ya','Sebagian','Tidak'].map(o=>`<button type="button" class="${fb.ans[i]===o?'on':''}" data-a="fbans" data-i="${i}" data-v="${o}">${o}</button>`).join('')}</div></fieldset>`).join('')}
+ <p class="small mt" style="font-weight:800">Rating awal (1–5)</p><div class="scale" style="margin-top:6px">${[1,2,3,4,5].map(n=>`<button type="button" class="${fb.rating===n?'on':''}" data-a="fbrate" data-v="${n}">${n}</button>`).join('')}</div>
+ <label class="f mt">Catatan (1–2 kalimat)<textarea name="note" rows="2" data-fb="note">${esc(fb.note)}</textarea></label>
+ <div class="row mt"><button class="btn pri" data-v="Dikonfirmasi" ${fb.ans.filter(Boolean).length===3&&fb.rating?'':'disabled'}>Dikonfirmasi</button><button class="btn" data-v="Perlu diulang" ${fb.ans.filter(Boolean).length===3&&fb.rating?'':'disabled'}>Perlu diulang</button></div>
+ <p class="muted small" style="margin-top:6px">Level 2 tercatat bila post-test lulus dan rating ≥ 2.</p></form>`
+ :`<p class="small muted mt">Form A Rina: ${S.formA.length} dari 3 instruksi. Form B bisa diisi setelah Form A dikirim.</p><div class="row mt"><button class="btn" data-a="remind">Ingatkan Rina</button></div>`}</article>
+ <article class="card"><p class="eyebrow" style="font-weight:800">FORM C · RATING ATASAN (LEVEL 3) · PRATINJAU</p><h3>Dimas Prakoso · MAN-5R-01 ${esc(tC.name)}</h3><p class="small muted">${esc(tC.formC)}. Di demo bisa dicoba lebih awal.</p>
+ <p class="small mt"><b>Perilaku kunci:</b> ${esc(tC.behavior)}</p>
+ <div class="card mt" style="padding:12px;background:var(--soft)"><p class="small" style="font-weight:800">LOG OBSERVASI · ${nObs} KESEMPATAN (MIN. 3)</p>${S.obs.map(([d,t])=>`<p class="small" style="margin-top:4px"><b>${esc(d)}</b> ${esc(t)}</p>`).join('')||'<p class="small muted">Belum ada. Catat lewat kotak di bawah.</p>'}</div>
+ ${okC?'':`<p class="pill warn mt" style="white-space:normal">Kurang dari 3 kesempatan → N/A, observasi diperpanjang sampai minggu 12</p>`}
+ <div class="scale mt">${[['1','Belum'],['2','Basic'],['3','Skilled'],['4','Advanced'],['5','Contoh']].map(([n,l])=>`<button type="button" class="${S.rateC===+n?'on':''}" data-a="rate" data-v="${n}" ${S.formCSaved||!okC?'disabled':''}>${n}<small>${l}</small></button>`).join('')}</div>
+ <label class="f mt">Contoh kejadian (wajib untuk rating 1, 3, 4, 5)<textarea rows="2" data-a="cnote" ${S.formCSaved||!okC?'disabled':''}>${esc(S.cnote||'')}</textarea></label>
+ ${S.formCSaved?`<p class="pill ok mt">✓ Rating ${S.rateC} tersimpan · Form D post dikirim ke Dimas</p>`:`<button class="btn pri mt" data-a="saveC" ${okC&&S.rateC?'':'disabled'}>Simpan rating</button>`}
+ ${S.formCSaved?`<div class="card mt" style="padding:12px;background:${gap>=2?'var(--warnbg)':'var(--okbg)'};border-color:transparent"><b class="small">Form D (self) Dimas: ${dimasD} · Form C Anda: ${S.rateC}</b><p class="small">${gap>=2?`Selisih ${gap} poin → bahan percakapan coaching. ${S.coachDone?'✓ Coaching 15 menit dijadwalkan.':`<button class="btn sm" data-a="coach">Jadwalkan coaching</button>`}`:'Selisih kurang dari 2 poin, tidak perlu coaching khusus.'}</p></div>`:''}</article></div>
+ <section class="card mt" style="background:var(--navy);color:#fff;border-color:var(--navy)"><h2>Catat observasi sekarang, bukan di minggu 8</h2><p style="color:#C9D3E3" class="small">Satu kalimat per kejadian. Log ini yang mengisi Form C.</p>
+ <form data-f="obs" class="row mt"><input type="text" name="o" required placeholder="mis. Dimas menyingkirkan barang tidak terpakai dari meja inspeksi tanpa diingatkan" style="flex:1"><button class="btn red">+ Tambah observasi</button></form></section>`};
+
+V['t-formc']=()=>{const t=TP['MAN-5R-01'],okC=S.obs.length>=3;return `<div class="top"><div><p class="eyebrow">Tampilan HP · dibuka dari link WhatsApp</p><h1>Form C lewat HP</h1></div></div>
+ <div class="mobile"><div style="background:var(--navy);color:#fff;padding:18px"><div class="row"><span class="logo" style="width:30px;height:30px"><img src="media/mark.png" alt="Logo Indoprima Group"></span><span class="small" style="color:#C9D3E3">Link khusus Siti Aminah · berlaku 7 hari</span></div><p class="small" style="margin-top:14px;color:#F3C7CE;font-weight:800">FORM C · RATING LEVEL 3</p><h2 style="font-size:20px">Dimas Prakoso · ${esc(t.name)}</h2></div>
+ <div style="padding:18px;display:grid;gap:14px"><p class="small"><b>Perilaku yang dinilai:</b> ${esc(t.behavior)}</p>
+ <p class="small"><b>Kesempatan teramati:</b> ${S.obs.length} (min. 3)</p>
+ <div class="scale">${[['1','Belum'],['2','Basic'],['3','Skilled'],['4','Advanced'],['5','Contoh']].map(([n,l])=>`<button type="button" class="${S.rateC===+n?'on':''}" data-a="rate" data-v="${n}" ${S.formCSaved||!okC?'disabled':''}>${n}<small>${l}</small></button>`).join('')}</div>
+ ${S.formCSaved?`<p class="pill ok" style="text-align:center;padding:10px">✓ Rating ${S.rateC} terkirim</p>`:okC?`<button class="btn pri" data-a="saveC" ${S.rateC?'':'disabled'}>Kirim rating</button>`:`<p class="pill warn" style="white-space:normal">Catat minimal 3 observasi di Dashboard tim dulu</p>`}</div></div>`};
+
+/* ---------- admin ---------- */
+V['a-tna']=()=>{
+ const rows=S.tna.filter(r=>ui.tnaF==='Semua'||(ui.tnaF==='Menunggu'?r[5]==='wait':r[5]==='ok'));const wait=S.tna.filter(r=>r[5]==='wait').length;
+ return `<div class="top"><div><p class="eyebrow">Training Need Analysis · 2027 · data contoh</p><h1>Kebutuhan training dari departemen</h1></div><a class="btn" href="#a-jadwal">Buka jadwal 2027 →</a></div>
+ <div class="grid g4">${[['Request masuk',S.tna.length],['Disetujui',S.tna.length-wait],['Menunggu persetujuan',wait],['Topik video siap',T.length]].map(([l,v])=>`<div class="card kpi"><span class="muted small">${l}</span><b>${v}</b></div>`).join('')}</div>
+ <div class="grid mt tnagrid"><section class="card"><h2>Ajukan kebutuhan training</h2><p class="muted small">Diisi atasan atau departemen, lengkap dengan target output kerja.</p>
+ <form data-f="tna" class="grid mt" style="gap:12px"><label class="f">Departemen<select name="dept"><option>Produksi</option><option>QC</option><option>Maintenance</option><option>Logistik</option><option>HR/GA</option></select></label>
+ <label class="f">Klasifikasi<select name="kind"><option>Video e-learning</option><option>Online live</option><option>Offline (kelas)</option></select></label>
+ <label class="f">Topik<select name="code">${T.map(t=>`<option value="${t.code}">${t.code} ${esc(t.name)}</option>`).join('')}</select></label>
+ <label class="f">Rencana bulan<select name="month">${MONTHS.map(m=>`<option>${m} 2027</option>`).join('')}</select></label>
+ <label class="f">Target output *<textarea name="target" rows="3" required placeholder="Perilaku atau hasil kerja konkret setelah training"></textarea></label><button class="btn pri">Ajukan request</button></form></section>
+ <section class="card"><div class="between"><h2>Request masuk</h2><div class="seg">${['Semua','Menunggu','Disetujui'].map(f=>`<button class="${ui.tnaF===f?'on':''}" data-a="tnaf" data-v="${f}">${f}</button>`).join('')}</div></div>
+ <div class="scroll mt"><table class="stack"><thead><tr><th>DEPT · BULAN</th><th>PROGRAM</th><th>TARGET OUTPUT</th><th>STATUS</th></tr></thead><tbody>${rows.map(r=>`<tr><td data-l="Dept"><b>${esc(r[0])}</b><br><span class="muted small">${esc(r[1])}</span></td><td data-l="Program"><b>${esc(tname(r[2]))}</b><br><span class="muted small">${r[2]} · ${esc(r[3])}</span></td><td data-l="Target" class="small">${esc(r[4])}</td><td data-l="Status">${r[5]==='wait'?`<button class="btn sm red" data-a="approve" data-v="${S.tna.indexOf(r)}">Setujui</button>`:'<span class="pill ok">✓ Disetujui</span>'}</td></tr>`).join('')||'<tr><td class="muted">Tidak ada request.</td></tr>'}</tbody></table></div></section></div>`};
+
+V['a-seleksi']=()=>{
+ const C=[['Fajar Nugroho','Produksi · Operator','Otomatis','0 / 2','Operator baru'],['Andi Wijaya','Maintenance · Teknisi','Otomatis','0 / 2','Sering terima instruksi lintas shift'],['Dewi Lestari','Logistik · Planner','Otomatis','1 / 2','Bentrok stock opname, bisa ditunda'],['Agus Salim','Produksi · Leader','Manual','— / 2','Diajukan atasan'],['Yusuf Pratama','Supply Chain · Manager','Otomatis','1 / 3','Angkatan manager terpisah']];
+ const picked=C.filter(c=>!S.seleksiOff[c[0]]).length;
+ return `<div class="top"><div><p class="eyebrow">Dihitung dari level aktual vs target jabatan · data contoh</p><h1>Siapa butuh training apa?</h1></div></div>
+ <section class="card"><div class="between"><div><h2>Kandidat COM-01 · angkatan berikutnya</h2><p class="muted small">Otomatis dari selisih level, ditambah usulan manual atasan.</p></div><button class="btn pri" data-a="lock" ${S.locked?'disabled':''}>${S.locked?'✓ Peserta dikunci':`Kunci peserta terpilih (${picked})`}</button></div>
+ <div class="scroll mt"><table class="stack"><thead><tr><th>PILIH</th><th>KARYAWAN</th><th>METODE</th><th>AKTUAL / TARGET</th><th>KETERANGAN</th></tr></thead><tbody>${C.map(([n,d,m,s,k])=>`<tr><td data-l="Pilih"><input type="checkbox" data-a="pick" data-v="${n}" ${S.seleksiOff[n]?'':'checked'} ${S.locked?'disabled':''} style="width:20px;height:20px" aria-label="Pilih ${n}"></td><td data-l="Karyawan"><b>${n}</b><br><span class="muted small">${d}</span></td><td data-l="Metode"><span class="pill ${m==='Manual'?'warn':''}">${m}</span></td><td data-l="Level"><b>${s}</b></td><td data-l="Ket." class="small muted">${k}</td></tr>`).join('')}</tbody></table></div></section>`};
+
+V['a-jadwal']=()=>{
+ const f=ui.jadwalF;const tnaOf=c=>S.tna.find(r=>r[2]===c);
+ const kindOf=c=>{const r=tnaOf(c);return r?r[3]:'Video e-learning'};
+ const match=c=>f==='Semua'||kindOf(c).includes(f==='Offline'?'ffline':f==='Video'?'Video':'Online');
+ return `<div class="top"><div><p class="eyebrow">Tanggal rilis dari messages.md tiap topik</p><h1>Jadwal 2027</h1></div><div class="seg">${['Semua','Video','Online','Offline'].map(x=>`<button class="${f===x?'on':''}" data-a="jf" data-v="${x}">${x}</button>`).join('')}</div></div>
+ <p class="pill warn" style="white-space:normal;margin-bottom:14px">Schedule belum fix — mengikuti tanggal di materi per hari ini.</p>
+ <div class="grid g4">${MONTHS.map((n,i)=>{const it=T.filter(t=>t.rel.getMonth()===i&&match(t.code));return `<section class="card" style="padding:14px;border-top:4px solid ${it.length?'var(--navy)':'var(--line)'}"><div class="between"><h3>${n}</h3><span class="pill ${it.length?'':'mut'}">${it.length} rilis</span></div>${it.map(t=>{const r=tnaOf(t.code);return `<a href="#a-konten" style="display:block;margin-top:10px;text-decoration:none">${cover(t.code)}<b class="small" style="display:block;margin-top:6px">${esc(t.name)}</b><span class="muted small">${t.code} · ${fmtS(t.rel)} · ${esc(kindOf(t.code))}</span>${r&&r[5]==='wait'?'<br><span class="pill red" style="margin-top:4px">TNA menunggu persetujuan</span>':''}</a>`}).join('')||'<p class="muted small" style="margin-top:10px">Belum ada rilis</p>'}</section>`}).join('')}</div>`};
+
+V['a-konten']=()=>{const b=TP[ui.bankT];return `<div class="top"><div><p class="eyebrow">${T.length} topik · ${T.length} video · ${T.reduce((n,t)=>n+t.questions.length,0)} soal · dari folder "5. Export"</p><h1>Konten & bank soal</h1></div></div>
+ <section class="card"><div class="between"><h2>Pustaka topik</h2><span class="muted small">Ganti versi video tanpa menghapus progres peserta</span></div><div class="scroll mt"><table class="stack"><thead><tr><th>KODE</th><th>TOPIK</th><th>KATEGORI</th><th>VIDEO</th><th>RILIS</th><th>PRASYARAT</th><th></th></tr></thead><tbody>
+ ${T.map(t=>{const vv=S.versions[t.code]||t.ver;return `<tr><td data-l="Kode"><b>${t.code}</b></td><td data-l="Topik">${esc(t.name)}</td><td data-l="Kategori" class="muted">${cat(t.code)}</td><td data-l="Video" style="white-space:nowrap">v${vv} · ${mm(t.dur)} · ${String(t.mb).replace('.',',')} MB</td><td data-l="Rilis">${fmtS(t.rel)}</td><td data-l="Prasyarat">${PREREQ[t.code]||'—'}</td><td><button class="btn sm" data-a="ver" data-v="${t.code}">Unggah v${vv+1}</button></td></tr>`}).join('')}</tbody></table></div></section>
+ <section class="card mt"><div class="between"><h2>Bank soal</h2><select data-a="bankt" style="width:auto">${T.map(t=>`<option value="${t.code}" ${t.code===ui.bankT?'selected':''}>${t.code} ${esc(t.name)}</option>`).join('')}</select></div><p class="muted small">Pre-test dan post-test memakai soal yang sama. Sumber: pre_post_test_idl.csv.</p>
+ ${b.questions.map((q,i)=>`<details class="disc"><summary class="small"><span class="pill mut">${q.o}</span> <b>${i+1}.</b> ${esc(q.q)}</summary><ol type="a" class="small">${q.a.map((a,j)=>`<li style="${j===q.k?'font-weight:800;color:var(--ok)':''}">${esc(a)}${j===q.k?' ✓':''}</li>`).join('')}</ol><p class="muted small">${esc(q.fb)}</p></details>`).join('')}
+ <p class="small mt" style="font-weight:800">Learning objective</p>${b.objectives.map(([o,x])=>`<p class="small"><b>${o}</b> ${esc(x)}</p>`).join('')}</section>`};
+
+function renderMsg(t,txt,d0){const p0=plan(t),p1={rel:d0,post:addD(d0,13),formA:addD(d0,27),obs:addD(d0,28),formC:addD(d0,55)};
+ const map=[[fmtL(p0.rel),fmtL(p1.rel)],[fmtL(addD(p0.rel,6)),fmtL(addD(p1.rel,6))],[fmtL(p0.post),fmtL(p1.post)],[fmtL(p0.formA),fmtL(p1.formA)],[fmtL(p0.obs),fmtL(p1.obs)],[fmtL(p0.formC),fmtL(p1.formC)]];
+ let out=txt;map.forEach(([a,b],i)=>{out=out.split(a).join('\u0000'+i+'\u0000')});map.forEach(([a,b],i)=>{out=out.split('\u0000'+i+'\u0000').join(b)});return out}
+V['a-angkatan']=()=>{
+ const t=TP[ui.cohort.topic],d0=new Date(ui.cohort.date+'T00:00:00'),valid=!isNaN(d0);
+ const keys=Object.keys(t.messages),k=keys[Math.min(ui.tplTab,keys.length-1)];
+ const rows=valid?[[fmtS(d0),'Rilis: pre-test, video, post-test terbuka','navy'],[fmtS(addD(d0,13)),'Batas post-test dan Form D (pre)','red'],[fmtS(addD(d0,27)),'Batas unggah Form A dan konfirmasi Form B','red'],[fmtS(addD(d0,28))+'–'+fmtS(addD(d0,55)),'Observasi atasan (minggu 5–8)','mut'],[fmtS(addD(d0,55)),'Form C oleh atasan, lalu Form D (post)','red'],[fmtS(addD(d0,83)),'Perpanjangan bila kesempatan < 3 (minggu 12)','mut']]:[];
+ return `<div class="top"><div><p class="eyebrow">Satu tanggal rilis, semua tenggat terbentuk otomatis</p><h1>Angkatan & notifikasi</h1></div></div>
+ <div class="grid g2e"><section class="card"><h2>Buat angkatan baru</h2><div class="grid g2e mt" style="gap:12px"><label class="f">Topik<select data-c="topic">${T.map(x=>`<option value="${x.code}" ${x.code===t.code?'selected':''}>${x.code} ${esc(x.name)}</option>`).join('')}</select></label><label class="f">Tanggal rilis<input type="date" data-c="date" value="${ui.cohort.date}"></label></div>
+ <p class="small mt">Jadwal resmi topik ini: <b>${fmtL(t.rel)}</b></p>
+ <p class="small mt" style="font-weight:800">JADWAL YANG TERBENTUK</p>${rows.map(([d,w,c])=>`<div class="row" style="flex-wrap:nowrap;padding:8px 0;border-bottom:1px solid var(--line)"><b style="min-width:120px;color:${c==='red'?'var(--red2)':c==='navy'?'var(--navy2)':'var(--mut)'}">${d}</b><span class="small">${w}</span></div>`).join('')}
+ <button class="btn red mt" data-a="release" ${valid?'':'disabled'}>Rilis angkatan & jadwalkan pesan</button></section>
+ <section class="card"><h2>Pesan siap kirim</h2><div class="seg mt" role="tablist">${keys.map((x,i)=>`<button class="${i===ui.tplTab?'on':''}" data-a="tpl" data-v="${i}">${esc(x.split(' (')[0])}</button>`).join('')}</div><pre class="tpl">${md(valid?renderMsg(t,t.messages[k],d0):t.messages[k])}</pre><p class="muted small">Sumber: messages.md ${t.code}. Tanggal disesuaikan dengan tanggal rilis di kiri. Bagian [kurung siku] diisi otomatis saat dikirim.</p><button class="btn mt" data-a="copytpl">Salin teks pesan</button></section></div>
+ <section class="card mt"><h2>Angkatan aktif</h2><div class="scroll mt"><table class="stack"><thead><tr><th>ANGKATAN</th><th>RILIS</th><th>PESERTA</th><th>MINGGU</th></tr></thead><tbody>${S.cohorts.map(a=>{const pr=a[1].split(' ');const d=new Date(+pr[2],MONTHS.findIndex(M=>M.startsWith(pr[1])),+pr[0]);const w=d?Math.floor((TODAY-d)/864e5/7)+1:0;return `<tr><td data-l="Angkatan"><b>${esc(a[0])}</b></td><td data-l="Rilis">${esc(a[1])}</td><td data-l="Peserta">${a[2]}</td><td data-l="Minggu">${w>0?w+' dari 8':'belum mulai'}</td></tr>`}).join('')}</tbody></table></div></section>`};
+
+V['a-pengguna']=()=>{
+ const PD=[['Eko Saputra','eko.saputra','2311045','QC · Siti Aminah','Cocok','ok'],['Agus Salim','agus.s','1908112','Produksi · Budi Santoso','Cocok','ok'],['Nur Hasanah','nurhasanah','2207031','Logistik · Dewi Lestari','Atasan beda','warn'],['Rudi H.','rudi123','9999001','Produksi · —','NIK tidak ada','red']];
+ return `<div class="top"><div><p class="eyebrow">Data contoh</p><h1>Pengguna & akses</h1></div></div>
+ <section class="card"><h2>Pendaftaran menunggu verifikasi</h2><div class="scroll mt"><table class="stack"><thead><tr><th>PENDAFTAR</th><th>NIK</th><th>DEPARTEMEN · ATASAN</th><th>COCOK DATA HR</th><th>AKSI</th></tr></thead><tbody>
+ ${PD.map(([n,u,nik,d,m,k])=>{const st=S.pend[n];return `<tr><td data-l="Pendaftar"><b>${n}</b><br><span class="muted small">${u}</span></td><td data-l="NIK">${nik}</td><td data-l="Dept">${d}</td><td data-l="Cocok"><span class="pill ${k}">${m}</span></td><td data-l="Aksi">${st==='on'?'<span class="pill ok">✓ Aktif</span>':st==='off'?'<span class="pill mut">Ditolak</span>':`<div class="row" style="gap:6px">${k!=='red'?`<button class="btn sm pri" data-a="acc" data-v="${n}">Aktifkan</button>`:''}<button class="btn sm" data-a="rej" data-v="${n}">Tolak</button></div>`}</td></tr>`}).join('')}</tbody></table></div></section>
+ <div class="grid g2e mt"><section class="card"><h2>Peran & hak akses</h2>${[['Peserta','Belajar, tugas, profil sendiri'],['Atasan','Form B/C, profil tim, ajukan TNA'],['Trainer','Nilai tugas, jawab diskusi, bank soal'],['Admin HC','Semua modul dan laporan']].map(([r,c])=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><b>${r}</b><br><span class="muted small">${c}</span></div>`).join('')}
+ ${S.delegate?'<p class="small card mt" style="padding:10px;background:var(--soft)"><b>Delegasi aktif:</b> validasi tim Siti Aminah dialihkan ke Taufik Hidayat.</p>':''}</section>
+ <section class="card"><h2>Audit trail</h2><p class="muted small">Setiap perubahan nilai, rating, tenggat, dan akses tercatat. Aksi Anda di demo ini ikut muncul.</p>${S.audit.slice(0,8).map(([t,w,x])=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)" class="small"><span class="muted">${esc(t)}</span><br><b>${esc(w)}</b> ${esc(x)}</div>`).join('')}</section></div>`};
+
+V['a-direktori']=()=>{
+ const sel=PEOPLE.find(p=>p[0]===ui.dirSel)||PEOPLE[0];const lv=c=>sel[0]==='Rina Kusuma'?level(c):(sel[3][c]||0);
+ return `<div class="top"><div><p class="eyebrow">Keahlian dari riwayat training · data contoh</p><h1>Direktori & talenta</h1></div></div>
+ <div class="grid dirgrid"><aside class="card"><h2>Direktori A–Z</h2><div class="dlist mt">${PEOPLE.map(([n,r])=>`<button type="button" class="${n===sel[0]?'on':''}" data-a="dir" data-v="${n}"><span class="av" style="width:32px;height:32px;font-size:11px">${n.split(' ').map(w=>w[0]).join('')}</span><span style="flex:1"><b class="small">${n}</b><br><span class="small" style="opacity:.7">${r}</span></span></button>`).join('')}</div></aside>
+ <section class="card" style="align-self:start"><h2 style="font-size:22px">${sel[0]}</h2><p class="muted small">${sel[1]} · atasan ${sel[2]}</p>
+ ${Object.keys(CAT).map(k=>`<div class="skrow"><b class="small">${CAT[k]}</b><div class="chips">${T.filter(t=>t.code.startsWith(k+'-')).map(t=>`<span class="l${lv(t.code)}" title="${esc(t.name)}">${t.code}</span>`).join('')}</div></div>`).join('')}</section></div>`};
+
+V['a-analitik']=()=>{
+ const t=TP['COM-01'];const rates={60:'100%',80:'94%',100:'63%'};const iv=[61,72,89,44,55];
+ return `<div class="top"><div><p class="eyebrow">Pratinjau laporan · semua angka data contoh</p><h1>Analitik & laporan</h1></div></div>
+ <p class="pill warn" style="white-space:normal;margin-bottom:14px">Pilot belum menghasilkan data. Tampilan ini menunjukkan laporan yang akan tersedia.</p>
+ <div class="grid g4">${[['Peserta pilot','16'],['Selesai post-test','—'],['Terverifikasi Level 3','—'],['Kepuasan peserta','—']].map(([l,v])=>`<div class="card kpi"><span class="muted small">${l}</span><b>${v}</b></div>`).join('')}</div>
+ <div class="grid g2e mt"><section class="card"><h2>Analisis butir soal · COM-01 pre-test (contoh)</h2><p class="muted small">% peserta menjawab benar</p>${t.questions.map((q,i)=>`<div class="fn" style="grid-template-columns:30px minmax(0,1fr) 44px"><b>S${i+1}</b><span class="small">${esc(q.q.length>70?q.q.slice(0,68)+'…':q.q)}</span><b>${iv[i]}%</b></div>`).join('')}</section>
+ <section class="card"><h2>Funnel per topik (contoh)</h2>${[['Diundang',16],['Post-test',15],['Form A',13],['Form B',12],['Form C ≥ 3 kali',10],['Level 3',9]].map(([s,n],i)=>`<div class="fn"><span>${s}</span><div class="b" style="width:${n/16*100}%;background:${i>=4?'var(--red)':'var(--navy2)'}"></div><b>${n}</b></div>`).join('')}</section></div>
+ <section class="card mt" style="background:var(--navy);color:#fff;border-color:var(--navy)"><div class="between"><div><h2>Simulasi passing score</h2><p class="small" style="color:#C9D3E3">Passing score belum ditetapkan · contoh dari 16 peserta</p></div><div class="seg dark">${[60,80,100].map(v=>`<button data-a="pass" data-v="${v}" class="${ui.passT===v?'on':''}">≥ ${v}</button>`).join('')}</div></div><p style="font-size:44px;font-weight:800;margin-top:10px">${rates[ui.passT]}</p><p class="small" style="color:#C9D3E3">peserta lulus post-test pada ambang ini</p></section>`};
+
+/* ---------- render & routing ---------- */
+const app=document.getElementById('app');
+function route(){let r=location.hash.slice(1)||'masuk';if(!V[r]||r.startsWith('_'))r='masuk';if(r!=='masuk'&&!S.user)r='masuk';return r}
+function render(keep){const r=route();
+ if(r!=='masuk'&&r!=='p-profil')S.role=roleOf(r);
+ const y=scrollY;app.innerHTML=r==='masuk'?V.masuk():`<div class="shell">${side(r)}<main id="main">${V[r]()}</main></div>`;
+ window.scrollTo(0,keep?y:0);
+ document.title=(r==='masuk'?'Masuk':(app.querySelector('h1')?.textContent||'IDL'))+' · IDL Learning Center';
+ if(r==='p-belajar')bindVideo()}
+let lastRoute=null;
+addEventListener('hashchange',()=>{const r=route();render(r===lastRoute);lastRoute=r});
+
+/* video: lompat maju hanya ke bagian yang sudah ditonton */
+function bindVideo(){const v=document.getElementById('vid');if(!v)return;const c=S.topic,t=TP[c],p=P(c);let last=0,warned=0;
+ v.addEventListener('loadedmetadata',()=>{if(p.max>5&&p.max<v.duration-2)v.currentTime=Math.max(0,p.max-2)});
+ v.addEventListener('timeupdate',()=>{if(v.seeking)return;const ct=v.currentTime;if(ct-last<1.5&&ct>p.max){p.max=ct;if(Math.floor(ct)%5===0)save()}last=ct;
+  const pct=Math.min(100,Math.round(p.max/t.dur*100));const s=document.getElementById('vseen');if(s)s.style.width=pct+'%';const vt=document.getElementById('vt');if(vt)vt.textContent=`Ditonton ${pct}% · v${S.versions[c]||t.ver} · ${mm(t.dur)}`});
+ v.addEventListener('seeking',()=>{if(ui.preview)return;if(v.currentTime>p.max+1){v.currentTime=p.max;if(Date.now()-warned>3000){warned=Date.now();toast('Lompat ke depan hanya ke bagian yang sudah ditonton')}}last=v.currentTime});
+ v.addEventListener('ended',()=>{p.max=t.dur;save();toast('✓ Video selesai · post-test terbuka');render(true)});
+ v.addEventListener('pause',()=>{save();if(p.max/t.dur>=.9&&!p.post.done)render(true)})}
+
+const A={
+ reset(){try{localStorage.removeItem(KEY)}catch(e){}S=SEED();ui.test=null;ui.formB={ans:[],rating:0,note:''};toast('Data demo dikembalikan ke awal');location.hash='masuk';render()},
+ ltab(v){ui.ltab=v;render(true)},login(v){S.user=v;S.role=v;save();location.hash=HOME[v]},logout(){S.user=null;save()},
+ readall(){S.notifRead=true;save();render(true)},btab(v){ui.btab=v;render(true)},katf(v){ui.katF=v;render(true)},
+ opentopic(v){S.topic=v;ui.test=null;ui.preview=false;ui.btab='Tujuan belajar';save();if(location.hash==='#p-belajar')render()},
+ pickt(){},preview(){ui.preview=true;render(true)},
+ starttest(v){ui.test=v;ui.testAns=[];ui.testShown=false;render()},testcancel(){ui.test=null;render()},testdone(){ui.test=null;render()},
+ restart(){S.prog[S.topic]=undefined;delete S.prog[S.topic];P(S.topic);if(S.topic==='COM-01'){S.formA=[];S.formASent=false;S.formB=null;S.draft={d:'',from:'',out:'',tg:'',pic:'',q:'',para:'',res:'',ev:''};S.selfchk=[false,false,false]}save();toast(`Alur ${S.topic} dimulai dari awal`);render()},
+ sv(v,el){P(S.topic).survey.v[+el.dataset.i]=+v;save();render(true)},
+ svsend(){P(S.topic).survey.done=true;save();toast('✓ Survei terkirim · 0,1 jam training masuk ke log');render(true)},
+ fd(v){P(S.topic).formD=+v;save();render(true)},
+ tasktab(v){S.taskTab=v;save();if(location.hash==='#p-tugas')render(true)},
+ selfchk(v,el){S.selfchk[+v]=el.checked;save();render(true)},
+ saveinstr(){if(!V._ok(S.draft))return;S.formA.push({...S.draft});S.draft={d:'',from:'',out:'',tg:'',pic:'',q:'',para:'',res:'',ev:''};save();toast(S.formA.length>=3?'✓ 3 instruksi lengkap':`✓ Instruksi ${S.formA.length} tersimpan · tinggal ${3-S.formA.length} lagi`);render(true)},
+ sendA(){S.formASent=true;audit('Rina Kusuma','mengirim Form A COM-01 (3 instruksi) ke Siti Aminah');save();toast('✓ Form A terkirim ke Siti Aminah');render(true)},
+ cal(v){ui.calMonth=Math.max(0,Math.min(11,ui.calMonth+ +v));render(true)},calview(v){ui.calView=v;render(true)},
+ ics(){const ev=[];T.forEach(t=>{const p=plan(t);[[p.rel,t.code+' dibuka'],[p.post,'Batas post-test '+t.code],[p.formA,'Tenggat Form A '+t.code],[p.formC,'Form C '+t.code]].forEach(([d,s],i)=>{const ds=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;ev.push(`BEGIN:VEVENT\r\nUID:${t.code}-${i}@idl\r\nDTSTAMP:20270101T000000Z\r\nDTSTART;VALUE=DATE:${ds}\r\nSUMMARY:${s} · ${t.name}\r\nEND:VEVENT`)})});
+  const blob=new Blob([`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//IDL//Demo//ID\r\n${ev.join('\r\n')}\r\nEND:VCALENDAR\r\n`],{type:'text/calendar'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='jadwal-idl-2027.ics';document.body.append(a);a.click();a.remove();toast('Kalender .ics diunduh')},
+ remind(){toast('Pengingat dikirim ke Rina (simulasi)')},
+ fbans(v,el){ui.formB.ans[+el.dataset.i]=v;render(true)},fbrate(v){ui.formB.rating=+v;render(true)},
+ rate(v){S.rateC=+v;save();render(true)},
+ saveC(){S.formCSaved=true;audit('Siti Aminah',`mengisi Form C Dimas Prakoso (MAN-5R-01): rating ${S.rateC}`);save();toast(`✓ Rating ${S.rateC} tersimpan`);render(true)},
+ coach(){S.coachDone=true;save();toast('✓ Coaching dijadwalkan');render(true)},
+ delegate(){S.delegate=!S.delegate;if(S.delegate)audit('Siti Aminah','mendelegasikan validasi tim ke Taufik Hidayat');save();render(true)},
+ tnaf(v){ui.tnaF=v;render(true)},
+ approve(v){const r=S.tna[+v];r[5]='ok';audit('Admin HC',`menyetujui TNA ${r[2]} (${r[0]}, ${r[1]})`);save();toast(`✓ ${r[2]} disetujui`);render(true)},
+ lock(){S.locked=true;const n=5-Object.values(S.seleksiOff).filter(Boolean).length;audit('Admin HC',`mengunci ${n} peserta COM-01 angkatan berikutnya`);save();toast(`✓ ${n} peserta dikunci`);render(true)},
+ jf(v){ui.jadwalF=v;render(true)},
+ ver(v){S.versions[v]=(S.versions[v]||TP[v].ver)+1;audit('Admin HC',`mengganti video ${v} ke v${S.versions[v]}; progres peserta dipertahankan`);save();toast(`✓ ${v} v${S.versions[v]} (simulasi)`);render(true)},
+ tpl(v){ui.tplTab=+v;render(true)},
+ copytpl(){const t=document.querySelector('pre.tpl')?.textContent||'';navigator.clipboard?.writeText(t).then(()=>toast('Teks pesan disalin'),()=>toast('Tidak bisa menyalin di sini'))},
+ release(){const d=new Date(ui.cohort.date+'T00:00:00');S.cohorts.unshift([`${ui.cohort.topic} · angkatan baru`,`${d.getDate()} ${MONTHS[d.getMonth()].slice(0,3)} ${d.getFullYear()}`,16]);audit('Admin HC',`merilis ${ui.cohort.topic} angkatan baru`);save();toast('✓ Angkatan dibuat · pesan dijadwalkan (simulasi)');render(true)},
+ acc(v){S.pend[v]='on';audit('Admin HC',`mengaktifkan akun ${v}`);save();render(true)},
+ rej(v){S.pend[v]='off';audit('Admin HC',`menolak pendaftaran ${v}`);save();render(true)},
+ dir(v){ui.dirSel=v;render(true)},pass(v){ui.passT=+v;render(true)}};
+const SKIP_PREVENT=new Set(['logout','opentopic','tasktab']);
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||(el.tagName==='INPUT'&&el.type!=='button')||el.tagName==='SELECT'||el.tagName==='TEXTAREA')return;const a=el.dataset.a;if(!A[a])return;if(!SKIP_PREVENT.has(a)||el.tagName==='BUTTON')e.preventDefault();A[a](el.dataset.v,el)});
+document.addEventListener('change',e=>{const el=e.target,a=el.dataset.a;
+ if(a==='pick'){S.seleksiOff[el.dataset.v]=!el.checked;save();return render(true)}
+ if(a==='selfchk')return A.selfchk(el.dataset.v,el);
+ if(a==='pickt'){A.opentopic(el.value);return render()}
+ if(a==='bankt'){ui.bankT=el.value;return render(true)}
+ if(a==='file'&&el.files[0]){S.draft.ev=el.files[0].name;save();document.getElementById('evname').textContent=el.files[0].name+' · dipilih';return}
+ if(a==='genfile'){document.getElementById('genfiles').textContent=[...el.files].map(f=>f.name).join(', ')||'Foto atau PDF';return}
+ if(a==='certup'&&el.files[0]){toast(`"${el.files[0].name}" dikirim ke Admin HC untuk verifikasi (simulasi)`);return}
+ if(el.dataset.c){ui.cohort[el.dataset.c]=el.value;render(true)}});
+document.addEventListener('input',e=>{const el=e.target;
+ if(el.dataset.d){S.draft[el.dataset.d]=el.value;save();const w=document.getElementById('pcwrap');if(w)w.innerHTML=V._pc(S.draft);const b=document.getElementById('saveI');if(b)b.disabled=!V._ok(S.draft)}
+ if(el.dataset.fb)ui.formB.note=el.value;
+ if(el.dataset.a==='cnote'){S.cnote=el.value;save()}
+ if(el.dataset.a==='search'){const q=el.value.trim().toLowerCase(),box=document.getElementById('searchRes');if(!q){box.innerHTML='';return}const hits=T.filter(t=>(t.code+' '+t.name+' '+cat(t.code)).toLowerCase().includes(q));box.innerHTML=`<div class="card" style="margin-bottom:18px"><b class="small">${hits.length} topik cocok</b>${hits.map(t=>`<a href="#p-belajar" data-a="opentopic" data-v="${t.code}" style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);text-decoration:none"><span><b>${t.code}</b> ${esc(t.name)}</span><span class="muted small">${cat(t.code)}</span></a>`).join('')}</div>`}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,k=f.dataset.f;
+ if(k==='reg'){toast('✓ Pendaftaran terkirim (simulasi)');f.reset()}
+ if(k==='test'){const qs=TP[S.topic].questions;const ans=qs.map((q,i)=>{const c=f.querySelector(`input[name=q${i}]:checked`);return c?+c.value:-1});if(ans.includes(-1)){toast(`Jawab semua ${qs.length} soal dulu`);return}
+  ui.testAns=ans;ui.testShown=true;const score=Math.round(ans.filter((a,i)=>a===qs[i].k).length/qs.length*100);const p=P(S.topic);p[ui.test]={done:true,score,ans};save();
+  toast(ui.test==='pre'?`Pre-test selesai · skor ${score}. Video sekarang terbuka.`:`Post-test selesai · skor ${score} (pre-test ${p.pre.score})`);render(true)}
+ if(k==='note'){const n=f.n.value.trim();if(!n)return;const v=document.getElementById('vid');(S.notes[S.topic]=S.notes[S.topic]||[]).push([mm(v?v.currentTime:0),n]);save();render(true)}
+ if(k==='gen'){const files=document.getElementById('genfiles').textContent;S.gen[S.taskTab]={note:f.note.value.trim(),files:files==='Foto atau PDF'?'':files};audit('Rina Kusuma',`mengirim Form A ${S.taskTab}`);save();toast('✓ Form A terkirim ke atasan');render(true)}
+ if(k==='formB'){const dec=e.submitter?.dataset.v||'Dikonfirmasi';S.formB={...ui.formB,decision:dec};audit('Siti Aminah',`mengisi Form B Rina Kusuma (COM-01): ${dec}, rating ${ui.formB.rating}`);save();toast(`✓ Form B: ${dec}`);render(true)}
+ if(k==='obs'){const o=f.o.value.trim();if(!o)return;S.obs.push([fmtS(addD(plan(TP['MAN-5R-01']).obs,S.obs.length*7)),o]);audit('Siti Aminah','menambah log observasi Dimas Prakoso');save();toast(`✓ Observasi ${S.obs.length} dicatat`);render(true)}
+ if(k==='tna'){const fd=new FormData(f);S.tna.push([fd.get('dept'),fd.get('month'),fd.get('code'),fd.get('kind'),fd.get('target'),'wait']);audit('Admin HC',`menerima request TNA ${fd.get('code')} dari ${fd.get('dept')}`);save();toast('✓ Request TNA masuk');ui.tnaF='Semua';render(true)}});
+lastRoute=route();render();
+}
+
+</script>
+</body>
+</html>
