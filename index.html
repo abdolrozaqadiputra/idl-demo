@@ -180,6 +180,9 @@ fieldset{border:0;margin:0;padding:0;min-width:0}fieldset.q{border:1px solid var
 {
 /* ---------- materi asli (data.js dibangkitkan dari folder "5. Export") ---------- */
 const T=window.IDL_TOPICS||[];
+/* lokasi video di GitHub: diunggah per bagian (< 50 MB per unggahan) */
+const VPART={'COM-01':1,'COM-02':1,'COM-04':1,'COM-06':2,'MAN-5R-01':2,'MAN-PP-01':2,'PS-01':3,'PS-02':3,'RD-01':3,'RD-02':4,'RD-03':4,'SA-01':4,'TWC-02':5,'TWC-04':5,'WP-01':5};
+const vsrc=c=>`Bagian%20${VPART[c]||1}/media/${c}.mp4`;
 const TP=Object.fromEntries(T.map(t=>[t.code,t]));
 const CAT={COM:'Komunikasi',MAN:'Budaya kerja',PS:'Problem solving',RD:'Data & laporan',SA:'Keselamatan',TWC:'Kerja sama tim',WP:'Perencanaan kerja'};
 const PREREQ={'COM-04':'COM-01','COM-06':'COM-02','PS-02':'PS-01','RD-03':'RD-02'};
@@ -196,7 +199,7 @@ const plan=t=>({rel:t.rel,post:addD(t.rel,13),formA:addD(t.rel,27),obs:addD(t.re
 const weekOf=t=>{const d=Math.floor((TODAY-t.rel)/864e5);return d<0?0:Math.min(9,Math.floor(d/7)+1)};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
-const cover=(c,h)=>`<div class="cover"${h?` style="aspect-ratio:auto;height:${h}px"`:''}><img src="media/${c}.jpg" alt="Thumbnail ${esc(c)} ${esc(tname(c))}" loading="lazy"></div>`;
+const cover=(c,h)=>`<div class="cover"${h?` style="aspect-ratio:auto;height:${h}px"`:''}><img src="Bagian%201/media/${c}.jpg" alt="Thumbnail ${esc(c)} ${esc(tname(c))}" loading="lazy"></div>`;
 const mm=x=>String(Math.floor(x/60)).padStart(2,'0')+':'+String(Math.floor(x%60)).padStart(2,'0');
 
 /* ---------- data contoh (orang, progres, angka) ---------- */
@@ -253,7 +256,7 @@ const NAV={
 const WHO={peserta:['RK','Rina Kusuma','Staff QC · Plant 2'],atasan:['SA','Siti Aminah','Supervisor QC'],admin:['HC','Tim HC Development','Admin L&D']};
 const HOME={peserta:'p-beranda',atasan:'t-tim',admin:'a-tna'};
 const roleOf=r=>r.startsWith('p-')?'peserta':r.startsWith('t-')?'atasan':'admin';
-const brand=`<span class="logo"><img src="media/mark.png" alt="Logo Indoprima Group"></span><span><b>IDL Learning Center</b><small>MMNR Group</small></span>`;
+const brand=`<span class="logo"><img src="Bagian%201/media/mark.png" alt="Logo Indoprima Group"></span><span><b>IDL Learning Center</b><small>MMNR Group</small></span>`;
 function side(route){const role=S.role;
  return `<aside class="side"><a class="brand" href="#${HOME[role]}">${brand}</a>
  <div class="roles" role="group" aria-label="Ganti peran">${['peserta','atasan','admin'].map(r=>`<a href="#${HOME[r]}" class="${r===role?'on':''}">${r==='admin'?'Admin':r[0].toUpperCase()+r.slice(1)}</a>`).join('')}</div>
@@ -333,8 +336,8 @@ V['p-belajar']=()=>{
  if(!opened)screen=`<div class="ttl"><b>Dibuka ${fmtL(t.rel)}</b><p style="opacity:.8">Topik ini sesuai jadwal rilis 2027.</p><button class="btn red mt" data-a="preview">Lihat pratinjau untuk demo</button></div>`;
  else if(locked)screen=`<div class="ttl"><b>Selesaikan ${PREREQ[c]} dulu</b><p style="opacity:.8">Topik ini terbuka setelah prasyarat selesai sampai post-test.</p></div>`;
  else if(!p.pre.done)screen=`<div class="ttl"><b>Kerjakan pre-test dulu</b><p style="opacity:.8">Video terbuka setelah pre-test selesai.</p><button class="btn red mt" data-a="starttest" data-v="pre">Mulai pre-test</button></div>`;
- else screen=`<video id="vid" src="media/${c}.mp4" poster="media/${c}.jpg" controls controlslist="nodownload noplaybackrate" disablepictureinpicture playsinline preload="metadata"></video>`;
- if(ui.preview&&!opened)screen=`<video id="vid" src="media/${c}.mp4" poster="media/${c}.jpg" controls controlslist="nodownload" playsinline preload="metadata"></video>`;
+ else screen=`<video id="vid" src="${vsrc(c)}" poster="Bagian%201/media/${c}.jpg" controls controlslist="nodownload noplaybackrate" disablepictureinpicture playsinline preload="metadata"></video>`;
+ if(ui.preview&&!opened)screen=`<video id="vid" src="${vsrc(c)}" poster="Bagian%201/media/${c}.jpg" controls controlslist="nodownload" playsinline preload="metadata"></video>`;
  return `<div class="top"><div>${crumb}<h1>${esc(t.name)}</h1></div><div class="row"><select data-a="pickt" aria-label="Pilih topik" style="width:auto">${T.map(x=>`<option value="${x.code}" ${x.code===c?'selected':''}>${x.code} ${esc(x.name)}</option>`).join('')}</select>${p.pre.done?`<button class="btn sm" data-a="restart">Ulangi alur topik ini</button>`:''}</div></div>
  <div class="grid g2"><div><figure class="player" style="margin:0"><div class="screen">${screen}<span class="wm" aria-hidden="true">Rina Kusuma · 1027</span></div>
  <figcaption class="ctrl"><span id="vt">Ditonton ${pct}% · v${S.versions[c]||t.ver} · ${mm(t.dur)}</span><div class="track" aria-hidden="true"><span class="seen" id="vseen" style="width:${pct}%"></span></div></figcaption></figure>
@@ -439,7 +442,7 @@ V['t-tim']=()=>{
  <form data-f="obs" class="row mt"><input type="text" name="o" required placeholder="mis. Dimas menyingkirkan barang tidak terpakai dari meja inspeksi tanpa diingatkan" style="flex:1"><button class="btn red">+ Tambah observasi</button></form></section>`};
 
 V['t-formc']=()=>{const t=TP['MAN-5R-01'],okC=S.obs.length>=3;return `<div class="top"><div><p class="eyebrow">Tampilan HP · dibuka dari link WhatsApp</p><h1>Form C lewat HP</h1></div></div>
- <div class="mobile"><div style="background:var(--navy);color:#fff;padding:18px"><div class="row"><span class="logo" style="width:30px;height:30px"><img src="media/mark.png" alt="Logo Indoprima Group"></span><span class="small" style="color:#C9D3E3">Link khusus Siti Aminah · berlaku 7 hari</span></div><p class="small" style="margin-top:14px;color:#F3C7CE;font-weight:800">FORM C · RATING LEVEL 3</p><h2 style="font-size:20px">Dimas Prakoso · ${esc(t.name)}</h2></div>
+ <div class="mobile"><div style="background:var(--navy);color:#fff;padding:18px"><div class="row"><span class="logo" style="width:30px;height:30px"><img src="Bagian%201/media/mark.png" alt="Logo Indoprima Group"></span><span class="small" style="color:#C9D3E3">Link khusus Siti Aminah · berlaku 7 hari</span></div><p class="small" style="margin-top:14px;color:#F3C7CE;font-weight:800">FORM C · RATING LEVEL 3</p><h2 style="font-size:20px">Dimas Prakoso · ${esc(t.name)}</h2></div>
  <div style="padding:18px;display:grid;gap:14px"><p class="small"><b>Perilaku yang dinilai:</b> ${esc(t.behavior)}</p>
  <p class="small"><b>Kesempatan teramati:</b> ${S.obs.length} (min. 3)</p>
  <div class="scale">${[['1','Belum'],['2','Basic'],['3','Skilled'],['4','Advanced'],['5','Contoh']].map(([n,l])=>`<button type="button" class="${S.rateC===+n?'on':''}" data-a="rate" data-v="${n}" ${S.formCSaved||!okC?'disabled':''}>${n}<small>${l}</small></button>`).join('')}</div>
