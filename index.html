@@ -187,6 +187,12 @@ details>summary.btn{list-style:none}details>summary.btn::-webkit-details-marker{
 
 .pill{align-self:flex-start}
 @media(max-width:820px){.grps .grp{flex:none}.grps .nav{overflow:visible}.grps{scrollbar-width:none}.hero,.thead,.calgrid,.tnagrid,.dirgrid{grid-template-columns:1fr}.skrow{grid-template-columns:1fr}}
+.qdots{display:inline-flex;gap:3px}.qdots i{width:10px;height:10px;border-radius:3px;display:inline-block}.qdots i.y{background:var(--ok)}.qdots i.n{background:var(--red2)}.qdots i.cur{outline:2px solid var(--ink);outline-offset:1px}
+table.tgt{border-collapse:collapse;min-width:760px;width:100%}table.tgt th,table.tgt td{padding:6px;text-align:center;border-bottom:1px solid var(--line)}table.tgt th:first-child,table.tgt td:first-child{text-align:left}table.tgt select{min-height:36px;padding:2px 6px;border-radius:8px;border:1px solid var(--line2);background:var(--card);color:var(--ink);font:inherit;font-weight:700}table.tgt select.chg{border-color:var(--red2);background:var(--redbg)}
+.jbars{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-top:12px}.jb{display:flex;flex-direction:column;align-items:center;gap:2px}.jarea{height:140px;width:100%;display:flex;align-items:flex-end;justify-content:center}.jst{width:80%;min-height:2px;display:flex;flex-direction:column;border-radius:5px 5px 0 0;overflow:hidden}.jst i.on{background:#7FA6D8}.jst i.off{background:var(--navy2)}.jb b{font-size:12px}.jb b.y{color:var(--ok)}.jb b.n{color:var(--red2)}.jb span{font-size:10px;color:var(--mut)}
+.jline{position:absolute;left:0;right:0;border-top:2px dashed var(--red2);pointer-events:none}.jline span{position:absolute;right:0;top:-18px;font-size:10px;font-weight:800;color:var(--red2)}
+.hbar{height:14px;border-radius:99px;background:var(--line);overflow:hidden}.hbar i{display:block;height:100%;background:var(--navy2);border-radius:99px}
+td select[data-lvset]{min-height:36px;padding:2px 6px;border-radius:8px;border:1px solid var(--line2);background:var(--card);color:var(--ink);font:inherit;max-width:190px}
 </style>
 <script src="data.js"></script>
 <script>
@@ -219,22 +225,22 @@ const mm=x=>String(Math.floor(x/60)).padStart(2,'0')+':'+String(Math.floor(x%60)
 const PEOPLE=[
 ['Andi Wijaya','Teknisi · Maintenance','Hendra Gunawan',{'SA-01':3,'MAN-5R-01':2,'PS-01':2,'PS-02':1,'RD-03':2}],
 ['Ayu Wulandari','Staff · QC','Siti Aminah',{'COM-02':2,'MAN-PP-01':1}],
-['Budi Santoso','Supervisor · Produksi','Taufik Hidayat',{'COM-01':3,'COM-02':3,'PS-01':3,'PS-02':3,'TWC-02':2,'WP-01':2,'MAN-PP-01':3}],
+['Budi Santoso','Assistant Manager · Produksi','Taufik Hidayat',{'COM-01':3,'COM-02':3,'PS-01':3,'PS-02':3,'TWC-02':2,'WP-01':2,'MAN-PP-01':3}],
 ['Dewi Lestari','Planner · Logistik','Yusuf Pratama',{'WP-01':3,'RD-01':2,'RD-02':1}],
 ['Dimas Prakoso','Operator · QC','Siti Aminah',{'MAN-5R-01':1}],
-['Hendra Gunawan','Supervisor · Maintenance','Taufik Hidayat',{'SA-01':3,'PS-02':3,'TWC-02':3,'COM-01':2}],
+['Hendra Gunawan','Assistant Manager · Maintenance','Taufik Hidayat',{'SA-01':3,'PS-02':3,'TWC-02':3,'COM-01':2}],
 ['Lina Marlina','Staff · HRD','Yusuf Pratama',{'COM-06':3,'RD-02':3,'COM-01':1}],
 ['Rina Kusuma','Staff QC · Plant 2','Siti Aminah',{}],
-['Siti Aminah','Supervisor · QC','Taufik Hidayat',{'RD-01':3,'COM-01':3,'PS-01':2}],
+['Siti Aminah','Assistant Manager · QC','Taufik Hidayat',{'RD-01':3,'COM-01':3,'PS-01':2}],
 ['Taufik Hidayat','Manager · Plant 2','—',{'COM-02':3,'WP-01':3,'PS-02':2}]];
 
 const ansFor=(c,correct)=>TP[c].questions.map((q,i)=>i<correct?q.k:(q.k+1)%q.a.length);
-const SEED=()=>({
+const SEED=()=>({cdec:{},myCerts:[],tgt:{},lvOv:{},
  user:null,role:'peserta',topic:'COM-01',taskTab:'COM-01',
  prog:{
   'COM-01':{pre:{done:true,score:60,ans:ansFor('COM-01',3)},post:{done:true,score:100,ans:ansFor('COM-01',5)},max:TP['COM-01'].dur,survey:{done:true,v:[5,4,5]},formD:4},
   'MAN-5R-01':{pre:{done:true,score:80,ans:ansFor('MAN-5R-01',4)},post:{done:true,score:100,ans:ansFor('MAN-5R-01',5)},max:TP['MAN-5R-01'].dur,survey:{done:true,v:[4,4,5]},formD:3}},
- formA:[{d:'25 Jan 2027',from:'Supervisor QC',out:'Rekap reject Line 3 (Excel)',tg:'26 Jan, 10.00',pic:'Rina',q:'Line 3 saja atau semua line?',para:'Siap Pak, saya kirim rekap reject Line 3 format Excel besok jam 10.00.',res:'Sesuai, tanpa pengerjaan ulang',ev:'konfirmasi-chat.jpg'}],
+ formA:[{d:'25 Jan 2027',from:'Assistant Manager QC',out:'Rekap reject Line 3 (Excel)',tg:'26 Jan, 10.00',pic:'Rina',q:'Line 3 saja atau semua line?',para:'Siap Pak, saya kirim rekap reject Line 3 format Excel besok jam 10.00.',res:'Sesuai, tanpa pengerjaan ulang',ev:'konfirmasi-chat.jpg'}],
  draft:{d:'1 Feb 2027',from:'Leader Produksi Line 2',out:'Cek ulang 20 sampel batch B-114',tg:'',pic:'',q:'Yang dicek dimensi saja atau juga visual?',para:'Oke, saya cek ulang 20 sampel B-114 untuk dimensi dan visual.',res:'',ev:''},
  selfchk:[true,false,false],formASent:false,formB:null,
  gen:{},notes:{'COM-01':[['01:40','Kebiasaan saya: siapkan jawaban sebelum leader selesai. Coba tahan.']]},
@@ -266,7 +272,7 @@ const NAV={
  peserta:[['BELAJAR',[['p-beranda','Beranda'],['p-katalog','Katalog 15 topik'],['p-belajar','Belajar'],['p-kalender','Kalender saya'],['p-tugas','Tugas',()=>S.formASent?'':String(3-S.formA.length)]]],['SAYA',[['p-profil','Profil & sertifikat']]]],
  atasan:[['TIM SAYA',[['t-tim','Dashboard tim',()=>S.formASent&&!S.formB?'1':''],['t-formc','Form C lewat HP']]],['SAYA',[['p-profil','Profil']]]],
  admin:[['PERENCANAAN',[['a-tna','TNA 2027',()=>String(S.tna.filter(r=>r[5]==='wait').length||'')],['a-seleksi','Seleksi peserta'],['a-jadwal','Jadwal 2027']]],['KONTEN',[['a-konten','Konten & bank soal'],['a-angkatan','Angkatan & notifikasi']]],['ORGANISASI',[['a-pengguna','Pengguna & akses',()=>String(Object.values(S.pend).filter(v=>v==='wait').length||'')],['a-direktori','Direktori & talenta']]],['LAPORAN',[['a-analitik','Analitik & laporan']]]]};
-const WHO={peserta:['RK','Rina Kusuma','Staff QC · Plant 2'],atasan:['SA','Siti Aminah','Supervisor QC'],admin:['HC','Tim HC Development','Admin L&D']};
+const WHO={peserta:['RK','Rina Kusuma','Staff QC · Plant 2'],atasan:['SA','Siti Aminah','Assistant Manager QC'],admin:['HC','Tim HC Development','Admin L&D']};
 const HOME={peserta:'p-beranda',atasan:'t-tim',admin:'a-tna'};
 const roleOf=r=>r.startsWith('p-')?'peserta':r.startsWith('t-')?'atasan':'admin';
 const brand=`<span class="logo"><img src="Bagian%201/media/mark.png" alt="Logo Indoprima Group"></span><span><b>IDL Learning Center</b><small>MMNR Group</small></span>`;
@@ -285,7 +291,7 @@ V.masuk=()=>`<div class="login"><section class="lhero"><div class="brand">${bran
  <p style="color:#9FB0C8;font-size:13px">Butuh bantuan akses? Hubungi PIC HC Development di plant Anda.</p></section>
  <section class="lform"><div class="box"><div class="tabs" role="tablist"><button type="button" role="tab" class="${ui.ltab==='login'?'on':''}" data-a="ltab" data-v="login">Masuk</button><button type="button" role="tab" class="${ui.ltab==='reg'?'on':''}" data-a="ltab" data-v="reg">Daftar akun</button></div>
  ${ui.ltab==='login'?`<div><h2 style="font-size:22px">Selamat datang</h2><p class="muted">Untuk demo, pilih salah satu akun contoh. Tidak perlu password.</p></div>
- <div class="acct">${[['peserta','Rina Kusuma','Peserta · Staff QC'],['atasan','Siti Aminah','Atasan · Supervisor QC'],['admin','Tim HC Development','Admin L&D']].map(([r,n,d])=>`<button type="button" data-a="login" data-v="${r}"><span><b>${n}</b><br><span class="muted small">${d}</span></span><span aria-hidden="true">→</span></button>`).join('')}</div>
+ <div class="acct">${[['peserta','Rina Kusuma','Peserta · Staff QC'],['atasan','Siti Aminah','Atasan · Assistant Manager QC'],['admin','Tim HC Development','Admin L&D']].map(([r,n,d])=>`<button type="button" data-a="login" data-v="${r}"><span><b>${n}</b><br><span class="muted small">${d}</span></span><span aria-hidden="true">→</span></button>`).join('')}</div>
  <p class="muted small">Versi pilot memakai username dan password akun karyawan.</p>`
  :`<div><h2 style="font-size:22px">Buat akun karyawan</h2><p class="muted">Akun aktif setelah Admin HC mencocokkan NIK Anda dengan data karyawan.</p></div>
  <form class="grid g2e" data-f="reg" style="gap:12px"><label class="f">NIK<input type="text" required></label><label class="f">Nama lengkap<input type="text" required></label>
@@ -432,7 +438,7 @@ V['t-tim']=()=>{
  const tA=TP['COM-01'],tC=TP['MAN-5R-01'];const fb=ui.formB;
  const nObs=S.obs.length,okC=nObs>=3;
  const dimasD=5,gap=S.formCSaved&&S.rateC?Math.abs(dimasD-S.rateC):0;
- return `<div class="top"><div><p class="eyebrow">Siti Aminah · Supervisor QC · 4 anggota tim di pilot</p><h1>${S.formASent&&!S.formB?'Form A Rina menunggu konfirmasi Anda':'Posisi tim minggu ini'}</h1></div><button class="btn" data-a="delegate">${S.delegate?'✓ Validasi dialihkan ke Taufik Hidayat':'Cuti? Alihkan validasi ke atasan lain'}</button></div>
+ return `<div class="top"><div><p class="eyebrow">Siti Aminah · Assistant Manager QC · 4 anggota tim di pilot</p><h1>${S.formASent&&!S.formB?'Form A Rina menunggu konfirmasi Anda':'Posisi tim minggu ini'}</h1></div><button class="btn" data-a="delegate">${S.delegate?'✓ Validasi dialihkan ke Taufik Hidayat':'Cuti? Alihkan validasi ke atasan lain'}</button></div>
  <section class="card"><h2>Posisi tim di setiap tahap</h2><div class="scroll mt"><table class="stack"><thead><tr><th>ANGGOTA</th><th>TOPIK</th><th>8 MINGGU</th><th>BERIKUTNYA</th></tr></thead><tbody>${team.map(([n,r,c,nx])=>`<tr><td data-l="Anggota"><b>${n}</b><br><span class="muted small">${r}</span></td><td data-l="Topik">${c} ${esc(tname(c))}</td><td data-l="8 minggu"><span class="weeks">${W(weekOf(TP[c]))}</span></td><td data-l="Berikutnya"><b>${nx}</b></td></tr>`).join('')}</tbody></table></div></section>
  <div class="grid g2e mt"><article class="card"><p class="eyebrow" style="font-weight:800">FORM B · KONFIRMASI ATASAN (LEVEL 2)</p><h3>Rina Kusuma · COM-01 ${esc(tA.name)}</h3><p class="small muted">${esc(tA.formB)}</p>
  ${S.formB?`<p class="pill ok mt" style="margin-top:12px">✓ ${esc(S.formB.decision)} · rating awal ${S.formB.rating}</p>`:S.formASent?`<div class="mt">${S.formA.map((x,i)=>`<p class="small" style="padding:6px 0;border-bottom:1px solid var(--line)"><b>${i+1}.</b> ${esc(x.out)} · <span class="muted">${esc(x.tg)} · ${esc(x.pic)}</span><br><i>“${esc(x.para)}”</i></p>`).join('')}</div>
@@ -475,7 +481,7 @@ V['a-tna']=()=>{
  <div class="scroll mt"><table class="stack"><thead><tr><th>DEPT · BULAN</th><th>PROGRAM</th><th>TARGET OUTPUT</th><th>STATUS</th></tr></thead><tbody>${rows.map(r=>`<tr><td data-l="Dept"><b>${esc(r[0])}</b><br><span class="muted small">${esc(r[1])}</span></td><td data-l="Program"><b>${esc(tname(r[2]))}</b><br><span class="muted small">${r[2]} · ${esc(r[3])}</span></td><td data-l="Target" class="small">${esc(r[4])}</td><td data-l="Status">${r[5]==='wait'?`<button class="btn sm red" data-a="approve" data-v="${S.tna.indexOf(r)}">Setujui</button>`:'<span class="pill ok">✓ Disetujui</span>'}</td></tr>`).join('')||'<tr><td class="muted">Tidak ada request.</td></tr>'}</tbody></table></div></section></div>`};
 
 V['a-seleksi']=()=>{
- const C=[['Fajar Nugroho','Produksi · Operator','Otomatis','0 / 2','Operator baru'],['Andi Wijaya','Maintenance · Teknisi','Otomatis','0 / 2','Sering terima instruksi lintas shift'],['Dewi Lestari','Logistik · Planner','Otomatis','1 / 2','Bentrok stock opname, bisa ditunda'],['Agus Salim','Produksi · Leader','Manual','— / 2','Diajukan atasan'],['Yusuf Pratama','Supply Chain · Manager','Otomatis','1 / 3','Angkatan manager terpisah']];
+ const C=[['Fajar Nugroho','Produksi · Operator','Otomatis','0 / 2','Operator baru'],['Andi Wijaya','Maintenance · Teknisi','Otomatis','0 / 2','Sering terima instruksi lintas shift'],['Dewi Lestari','Logistik · Planner','Otomatis','1 / 2','Bentrok stock opname, bisa ditunda'],['Agus Salim','Produksi · Operator','Manual','— / 2','Diajukan atasan'],['Yusuf Pratama','Supply Chain · Manager','Otomatis','1 / 3','Angkatan manager terpisah']];
  const picked=C.filter(c=>!S.seleksiOff[c[0]]).length;
  return `<div class="top"><div><p class="eyebrow">Dihitung dari level aktual vs target jabatan · data contoh</p><h1>Siapa butuh training apa?</h1></div></div>
  <section class="card"><div class="between"><div><h2>Kandidat COM-01 · angkatan berikutnya</h2><p class="muted small">Otomatis dari selisih level, ditambah usulan manual atasan.</p></div><button class="btn pri" data-a="lock" ${S.locked?'disabled':''}>${S.locked?'✓ Peserta dikunci':`Kunci peserta terpilih (${picked})`}</button></div>
@@ -566,9 +572,9 @@ const groupOf=code=>COMPS[CIDX[code.split('-')[0]]]?.[2]||'General';
 /* --- organisasi (departemen dari jobdesk_mapping.csv; nama SBU = TODO) --- */
 const SBUS=['SBU 1','SBU 2','SBU 3','SBU 4','SBU 5'];
 const DEPTS=[['Operasional','Production',30],['Operasional','Material Preparation',6],['Operasional','PPC',4],['Operasional','Engineering',4],['Operasional','Engineering Product',3],['Operasional','Inventory Control',5],['Operasional','MSQA',3],['Operasional','Mechanical',6],['Operasional','Quality Control',9],['Komersial','Marketing',3],['Komersial','Procurement',2],['Komersial','Purchasing',2],['Keuangan & Akuntansi','Akuntansi',3],['HRGA, Legal & HSE','HSE',2],['HRGA, Legal & HSE','HR/Personalia',3],['HRGA, Legal & HSE','Legal/GA',2]];
-const ROLES=['Operator','Staff','Leader','Supervisor','Manager'];
-const ROLE_BASE={Operator:1.5,Staff:1.9,Leader:2.3,Supervisor:2.6,Manager:3};
-const ROLE_TARGET={Operator:2,Staff:3,Leader:3,Supervisor:3,Manager:3};
+const ROLES=['Operator','Staff','Assistant Manager','Manager'];
+const ROLE_BASE={Operator:1.5,Staff:2.3,'Assistant Manager':3.3,Manager:4.1};
+const ROLE_TARGET={Operator:2,Staff:3,'Assistant Manager':4,Manager:5};
 const QS=['Q1 2025','Q2 2025','Q3 2025','Q4 2025','Q1 2026','Q2 2026','Q3 2026','Q4 2026'];
 const CERT_TYPES=[['Ahli K3 Umum','Kemnaker RI',3,['HSE','Production','Mechanical']],['SIO Operator Forklift','Kemnaker RI',5,['Inventory Control','Production','Material Preparation']],['Juru Las SMAW','BNSP / LSP',3,['Mechanical','Production','Engineering']],['ISO 9001:2015 Internal Auditor','Lembaga pelatihan',0,['Quality Control','MSQA','PPC']],['ISO 14001 Awareness','Lembaga pelatihan',0,['HSE','MSQA','Legal/GA']],['Petugas P3K','Kemnaker RI',4,['HSE','Production','HR/Personalia']],['Petugas Peran Kebakaran','Kemnaker RI',3,['HSE','Legal/GA','Production']],['Brevet Pajak A & B','Lembaga pelatihan',0,['Akuntansi']],['Ahli Pengadaan','Lembaga sertifikasi',3,['Procurement','Purchasing']],['Microsoft Excel Associate','Certiport',0,['PPC','Marketing','Akuntansi','Inventory Control']]];
 
@@ -583,25 +589,28 @@ const D=(()=>{const r=rng(20270201);const E=[],R=[],C=[];
  const office=new Set(['PPC','Engineering','Engineering Product','MSQA','Marketing','Procurement','Purchasing','Akuntansi','HSE','HR/Personalia','Legal/GA']);
  const sbuW=[30,25,20,15,10];let nik=0;
  for(let i=0;i<1248;i++){const sbu=wpick(r,SBUS,sbuW);const d=wpick(r,DEPTS,DEPTS.map(x=>x[2]));const dept=d[1];
-  const role=office.has(dept)?wpick(r,ROLES,[0,70,8,15,7]):wpick(r,ROLES,[70,14,9,5,2]);
+  const role=office.has(dept)?wpick(r,ROLES,[0,78,12,10]):wpick(r,ROLES,[82,15,2,1]);
   const fn=pick(r,FN),ln=pick(r,LN);const join=2008+Math.floor(r()*18);
   const e={id:i,nik:String(join%100).padStart(2,'0')+String(SBUS.indexOf(sbu)+1)+String(1000+(nik++)).slice(-4)+String(Math.floor(r()*90+10)),name:fn+' '+ln,sbu,fungsi:d[0],dept,role,join,boss:null,lv0:[],lvq:[],tr:0};
   e.lv0=COMPS.map(()=>Math.max(1,Math.min(5,Math.round(ROLE_BASE[role]+(r()-.5)*1.2))));
   const cur=e.lv0.slice();
   for(let q=0;q<8;q++){
-   const n=r()<.55?1:r()<.25?2:0;
+   for(let mm=0;mm<3;mm++){const m=q*3+mm;
+   const n=wpick(r,[0,1,2],[36,44,20]);
    for(let k=0;k<n;k++){
     const ci=r()<.6?cur.indexOf(Math.min(...cur)):Math.floor(r()*COMPS.length);
     const subs=SUBS.filter(s=>compOf(s[0])===ci);const sub=pick(r,subs)[0];
     const b=bias[sbu+'|'+dept+'|'+ci];
     const pre=Math.round(40+r()*35);const post=Math.min(100,Math.round(pre+5+r()*35+b*20));
     const lb=cur[ci];let la=lb;
-    if(post>=80&&r()<.5+b)la=Math.min(5,lb+1);else if(r()<.12-b*.25)la=Math.max(1,lb-1);
+    const fc=Math.max(1,Math.min(5,Math.round(lb+-.7+(post-65)/20+b*2+(r()-.5)*1.3)));
+    if(post>=80&&fc>lb)la=Math.min(5,lb+1);
     cur[ci]=la;
-    const m=q*3+Math.floor(r()*3),day=1+Math.floor(r()*27);const y=2025+Math.floor(m/12);
+    const day=1+Math.floor(r()*27);const y=2025+Math.floor(m/12);
     const kind=pick(r,['Kelas offline','Kelas offline','Online live','Eksternal']);
+    const hrs=kind==='Online live'?pick(r,[2,3,4]):kind==='Eksternal'?pick(r,[8,16]):pick(r,[4,8,8]);const mode=kind==='Online live'?'online':'offline';
     const reason=wpick(r,['Gap kompetensi','Usulan atasan','Wajib (mandatory)'],[5,3,2]);
-    R.push({e:i,sub,ci,q,date:`${y}-${String(m%12+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`,kind,reason,pre,post,lb,la});e.tr++}
+    R.push({e:i,sub,ci,q,date:`${y}-${String(m%12+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`,kind,reason,pre,post,lb,la,fc,hrs,mode,mi:m});e.tr++}}
    for(let ci=0;ci<COMPS.length;ci++){const b=bias[sbu+'|'+dept+'|'+ci];if(b<-.15&&r()<-b*.22)cur[ci]=Math.max(1,cur[ci]-1)}
    e.lvq.push(cur.slice())}
   E.push(e)}
@@ -613,7 +622,7 @@ const D=(()=>{const r=rng(20270201);const E=[],R=[],C=[];
    const until=c[2]?new Date(iy+c[2],im,issued.getDate()):null;const u=r();
    C.push({id:'C'+(cid++),e:e.id,name:c[0],issuer:c[1],no:`${c[0].split(' ').map(w=>w[0]).join('').toUpperCase()}/${iy}/${String(Math.floor(r()*9000+1000))}`,issued,until,up:new Date(2027,0,4+Math.floor(r()*27)),st:u<.035?'wait':u<.05?'reject':u<.06?'more':'ok',reason:u>=.035&&u<.05?'Nomor sertifikat tidak ditemukan di situs penerbit':u>=.05&&u<.06?'Halaman 2 sertifikat belum diunggah':''})}});
  /* tokoh demo */
- const rina=E.find(e=>e.sbu==='SBU 1'&&e.dept==='Quality Control'&&e.role==='Staff');const siti=E.find(e=>e.sbu==='SBU 1'&&e.dept==='Quality Control'&&e.role==='Supervisor');
+ const rina=E.find(e=>e.sbu==='SBU 1'&&e.dept==='Quality Control'&&e.role==='Staff');const siti=E.find(e=>e.sbu==='SBU 1'&&e.dept==='Quality Control'&&e.role==='Assistant Manager');
  if(siti){siti.name='Siti Aminah'}if(rina){rina.name='Rina Kusuma';rina.boss=siti?siti.id:rina.boss}
  return{E,R,C,rina}})();
 const lvlAt=(e,ci,k)=>k<0?e.lv0[ci]:e.lvq[k][ci];
@@ -671,7 +680,7 @@ V['a-direktori']=()=>{const f=dirF(),L=dirList(),per=25,pages=Math.max(1,Math.ce
  <label class="f mt"><span class="muted small">Cari nama atau NIK</span><input type="search" data-flt="q" value="${esc(f.q)}" placeholder="Ketik nama atau NIK"></label></section>
  <section class="card mt"><div class="between"><h2>${L.length.toLocaleString('id-ID')} karyawan</h2><span class="muted small">Halaman ${f.page+1} dari ${pages}</span></div>
  <div class="scroll mt"><table class="stack"><thead><tr><th>NAMA · NIK</th><th>SBU · DEPARTEMEN</th><th>JABATAN</th><th>LEVEL RATA-RATA</th><th>SERTIFIKAT</th><th>TRAINING</th></tr></thead><tbody>
- ${rows.map(e=>`<tr class="rowlink" data-a="emp" data-v="${e.id}" tabindex="0"><td data-l="Nama"><b>${esc(e.name)}</b><br><span class="muted small">${e.nik}</span></td><td data-l="SBU · Dept">${e.sbu} · ${esc(e.dept)}</td><td data-l="Jabatan">${e.role}</td><td data-l="Level">${f1(avg(e.lvq[7]))}</td><td data-l="Sertifikat">${vc.get(e.id)||0}</td><td data-l="Training">${e.tr}</td></tr>`).join('')||'<tr><td class="muted">Tidak ada karyawan yang cocok.</td></tr>'}</tbody></table></div>
+ ${rows.map(e=>`<tr class="rowlink" data-a="emp" data-v="${e.id}" tabindex="0"><td data-l="Nama"><b>${esc(e.name)}</b><br><span class="muted small">${e.nik}</span></td><td data-l="SBU · Dept">${e.sbu} · ${esc(e.dept)}</td><td data-l="Jabatan">${e.role}</td><td data-l="Level">${f1(avg(lvArr(e)))}</td><td data-l="Sertifikat">${vc.get(e.id)||0}</td><td data-l="Training">${e.tr}</td></tr>`).join('')||'<tr><td class="muted">Tidak ada karyawan yang cocok.</td></tr>'}</tbody></table></div>
  <div class="row mt" style="justify-content:center"><button class="btn sm" data-a="dpage" data-v="-1" ${f.page===0?'disabled':''}>‹ Sebelumnya</button><span class="small muted">${f.page*per+1}–${Math.min(L.length,f.page*per+per)} dari ${L.length}</span><button class="btn sm" data-a="dpage" data-v="1" ${f.page>=pages-1?'disabled':''}>Berikutnya ›</button></div></section>`};
 
 /* --- grafik garis sederhana (SVG) --- */
@@ -779,6 +788,174 @@ document.addEventListener('submit',e=>{const f=e.target;if(f.dataset.f!=='certup
  S.myCerts.push({id,name:fd.get('name'),issuer:fd.get('issuer'),no:fd.get('no'),issued:fd.get('issued'),until:fd.get('until')||null,file:file&&file.name,st:'wait',reason:''});
  if(file&&file.size)fileURL[id]={url:URL.createObjectURL(file),type:file.type||''};audit('Rina Kusuma',`mengunggah sertifikat ${fd.get('name')} untuk diverifikasi`);save();toast('✓ Sertifikat dikirim ke Admin HC · status: menunggu verifikasi');render(true)},true);
 
+/* =====================================================================
+   FITUR TAMBAHAN 2 (7 Des 2026): ringkasan admin, jumlah peserta,
+   indikator peningkatan, penetapan level kompetensi, jam training
+   per bulan (minimal 8 jam online + offline).
+   Semua angka karyawan = DATA CONTOH. Aturan bertanda "usulan" = TODO HC.
+   ===================================================================== */
+const MIN_JAM=8;
+const MS=Array.from({length:24},(_,i)=>`${MONTHS[i%12]} ${2025+Math.floor(i/12)}`);
+const MSS=i=>`${MONTHS[i%12].slice(0,3)} ${String(2025+Math.floor(i/12)).slice(2)}`;
+const MIX=l=>MS.indexOf(l);
+const jamF=x=>(Math.round(x*10)/10).toLocaleString('id-ID');
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+
+/* undangan yang tidak hadir (data contoh) */
+D.NS=(()=>{const r=rng(91827),NS=[],grp={};D.E.forEach(e=>{(grp[e.sbu+'|'+e.dept]=grp[e.sbu+'|'+e.dept]||[]).push(e.id)});
+ D.R.forEach(x=>{if(r()<.09){const g=grp[D.E[x.e].sbu+'|'+D.E[x.e].dept];const id=g[Math.floor(r()*g.length)];if(id!==x.e)NS.push({e:id,sub:x.sub,ci:x.ci,q:x.q,mi:x.mi})}});return NS})();
+
+/* jam training per karyawan per bulan */
+const H=D.E.map(()=>Array.from({length:24},()=>({on:0,off:0,n:0})));
+D.R.forEach(x=>{const h=H[x.e][x.mi];h[x.mode==='online'?'on':'off']+=x.hrs;h.n++});
+const tot=h=>h.on+h.off;
+const meets=(id,q)=>tot(H[id][q])>=MIN_JAM;
+
+/* target level per jabatan & level aktual (otomatis atau ditetapkan) */
+const tgtOf=(role,ci)=>S.tgt?.[role]?.[ci]??(role==='Assistant Manager'?Math.min(5,tgtOf('Staff',ci)+1):ROLE_TARGET[role]);
+const lvAuto=(e,ci)=>e.lvq[7][ci];
+const lvOvOf=(e,ci)=>S.lvOv?.[e.id]?.[ci];
+const lvNow=(e,ci)=>lvOvOf(e,ci)?.v??lvAuto(e,ci);
+const lvArr=e=>COMPS.map((c,i)=>lvNow(e,i));
+const metCount=e=>COMPS.filter((c,i)=>lvNow(e,i)>=tgtOf(e.role,i)).length;
+
+/* kumpulan statistik untuk sekumpulan sesi */
+function indStats(R){const n=R.length;const lvUp=R.filter(r=>r.la>r.lb).length;
+ return{n,pre:avg(R.map(r=>r.pre)),post:avg(R.map(r=>r.post)),gain:avg(R.map(r=>r.post-r.pre)),up:lvUp,same:n-lvUp,fc:avg(R.map(r=>r.fc)),jam:R.reduce((s,r)=>s+r.hrs,0),uniq:new Set(R.map(r=>r.e)).size}}
+const bars=(rows,opt={})=>{const mx=Math.max(1,...rows.map(x=>x[1]));return rows.map(([l,v,t,c])=>`<div class="fn"><span class="small">${l}</span><div class="b" style="width:${(opt.max?v/opt.max:v/mx)*100}%;${c?`background:${c}`:''}"></div><b>${t??v}</b></div>`).join('')};
+const kpis=a=>`<div class="grid g4">${a.map(([l,v,s])=>`<div class="card kpi"><span class="muted small">${l}</span><b>${v}</b>${s?`<span class="muted small">${s}</span>`:''}</div>`).join('')}</div>`;
+const RULE_NOTE=`<p class="muted small">Aturan level otomatis (usulan, perlu disepakati HC): level naik 1 tingkat bila <b>post-test ≥ 80</b> (passing score belum ditetapkan, 80 dipakai untuk simulasi) <b>dan</b> rating Form C atasan ≥ level berikutnya. Training tidak menurunkan level; level turun hanya lewat penilaian ulang atasan.</p>`;
+
+/* ---------------- RINGKASAN (beranda admin) ---------------- */
+V['a-beranda']=()=>{const f=ui.home||(ui.home={q:MS[23],sbu:'Semua'});const q=MIX(f.q);
+ const emps=D.E.filter(e=>f.sbu==='Semua'||e.sbu===f.sbu);const es=new Set(emps.map(e=>e.id));
+ const R=D.R.filter(r=>r.mi===q&&es.has(r.e));const st=indStats(R);
+ const ok=emps.filter(e=>meets(e.id,q)).length;
+ const tgtOk=emps.reduce((s,e)=>s+metCount(e),0),tgtAll=emps.length*COMPS.length;
+ const byDept=[...new Set(emps.map(e=>e.dept))].map(d=>{const g=emps.filter(e=>e.dept===d);return[d,pct(g.filter(e=>meets(e.id,q)).length,g.length),g.length]}).sort((a,b)=>a[1]-b[1]).slice(0,6);
+ const bySbu=SBUS.filter(s=>f.sbu==='Semua'||s===f.sbu).map(s=>{const g=emps.filter(e=>e.sbu===s);const u=new Set(R.filter(r=>D.E[r.e].sbu===s).map(r=>r.e)).size;return[s,u,`${u}/${g.length}`]});
+ const bySub={};R.forEach(r=>{(bySub[r.sub]=bySub[r.sub]||new Set()).add(r.e)});const top=Object.entries(bySub).map(([s,v])=>[s,v.size]).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ return `<div class="top"><div><p class="eyebrow">Ringkasan Admin HC · ${f.q}</p><h1>Ringkasan training & kompetensi</h1></div></div>${sampleNote}
+ <section class="card"><div class="grid g4" style="gap:12px">${sel('hq',MS,f.q,'Bulan')}${sel('hsbu',['Semua',...SBUS],f.sbu,'SBU')}</div></section>
+ <div class="mt">${kpis([['Peserta training',st.uniq.toLocaleString('id-ID'),`dari ${emps.length.toLocaleString('id-ID')} karyawan (${pct(st.uniq,emps.length)}%)`],['Sesi training',st.n.toLocaleString('id-ID'),`${jamF(st.jam)} jam total`],['Memenuhi ≥ 8 jam',pct(ok,emps.length)+'%',`${ok.toLocaleString('id-ID')} karyawan · online + offline`],['Kompetensi capai target jabatan',pct(tgtOk,tgtAll)+'%','semua karyawan × 9 kompetensi']])}</div>
+ <div class="mt">${kpis([['Rata-rata pre → post',st.n?`${Math.round(st.pre)} → ${Math.round(st.post)}`:'—',st.n?`kenaikan +${f1(st.gain)} poin`:''],['Naik level setelah training',st.n?pct(st.up,st.n)+'%':'—',`${st.up} dari ${st.n} sesi`],['Rata-rata Form C atasan',st.n?f1(st.fc):'—','skala 1–5'],['Undangan tidak hadir',D.NS.filter(x=>x.mi===q&&es.has(x.e)).length,'perlu dijadwalkan ulang']])}</div>
+ <div class="grid g2e mt"><section class="card"><div class="between"><h2>Peserta per SBU</h2><a class="small" href="#a-riwayat">Detail →</a></div><p class="muted small">Peserta unik / jumlah karyawan</p>${bars(bySbu)}</section>
+ <section class="card"><div class="between"><h2>Kepatuhan 8 jam terendah</h2><a class="small" href="#a-jam">Detail →</a></div><p class="muted small">% karyawan departemen yang memenuhi minimal 8 jam</p>${bars(byDept.map(([d,p,n])=>[esc(d),p,p+'%','var(--red)']),{max:100})}</section>
+ <section class="card"><div class="between"><h2>Training terbanyak</h2><a class="small" href="#a-riwayat">Detail →</a></div>${bars(top.map(([s,n])=>[`${s} ${esc(subName(s))}`,n]))||'<p class="muted small">Tidak ada data.</p>'}</section>
+ <section class="card"><div class="between"><h2>Penetapan level</h2><a class="small" href="#a-level">Atur →</a></div>${RULE_NOTE}<p class="small mt">${Object.values(S.lvOv||{}).reduce((n,o)=>n+Object.keys(o).length,0)} level ditetapkan manual · target jabatan ${Object.keys(S.tgt||{}).length?'sudah diubah':'sesuai ketetapan HC'}</p></section></div>`};
+
+/* ---------------- JAM TRAINING (min. 8 jam / bulan) ---------------- */
+V['a-jam']=()=>{const f=ui.jam||(ui.jam={q:MS[23],sbu:'Semua',dept:'Semua',role:'Semua',st:'Semua',page:0});const q=MIX(f.q);const y0=q-q%12;
+ const base=D.E.filter(e=>(f.sbu==='Semua'||e.sbu===f.sbu)&&(f.dept==='Semua'||e.dept===f.dept)&&(f.role==='Semua'||e.role===f.role));
+ const L=base.filter(e=>f.st==='Semua'||(f.st==='Memenuhi'?meets(e.id,q):!meets(e.id,q))).sort((a,b)=>tot(H[a.id][q])-tot(H[b.id][q])||a.name.localeCompare(b.name));
+ const ok=base.filter(e=>meets(e.id,q)).length,per=25,pages=Math.max(1,Math.ceil(L.length/per));f.page=Math.min(f.page,pages-1);const rows=L.slice(f.page*per,f.page*per+per);
+ const zero=base.filter(e=>tot(H[e.id][q])===0).length;
+ const depts=[...new Set(base.map(e=>e.dept))].map(d=>{const g=base.filter(e=>e.dept===d);return[d,pct(g.filter(e=>meets(e.id,q)).length,g.length),g.length]}).sort((a,b)=>a[1]-b[1]);
+ const trend=MS.map((l,k)=>pct(base.filter(e=>meets(e.id,k)).length,base.length));
+ return `<div class="top"><div><p class="eyebrow">Aturan: minimal ${MIN_JAM} jam per bulan, gabungan online dan offline</p><h1>Jam training per karyawan</h1></div><button class="btn" data-a="jamcsv">Ekspor (CSV)</button></div>${sampleNote}
+ <section class="card"><div class="grid g4" style="gap:12px">${sel('jq',MS,f.q,'Bulan')}${sel('jsbu',['Semua',...SBUS],f.sbu,'SBU')}${sel('jdept',deptOpts(),f.dept,'Departemen')}${sel('jrole',['Semua',...ROLES],f.role,'Jabatan')}</div>
+ <div class="chipsel mt">${['Semua','Memenuhi','Belum memenuhi'].map(s=>`<button class="${f.st===s?'on':''}" data-a="jst" data-v="${s}">${s}</button>`).join('')}</div></section>
+ <div class="mt">${kpis([['Karyawan',base.length.toLocaleString('id-ID')],['Memenuhi ≥ 8 jam',pct(ok,base.length)+'%',ok.toLocaleString('id-ID')+' orang'],['Belum memenuhi',(base.length-ok).toLocaleString('id-ID'),`${zero.toLocaleString('id-ID')} orang belum training sama sekali`],['Rata-rata jam',jamF(avg(base.map(e=>tot(H[e.id][q])))),'jam per orang']])}</div>
+ <div class="grid g2e mt"><section class="card"><h2>Kepatuhan per departemen</h2><p class="muted small">% memenuhi ${MIN_JAM} jam · ${f.q}</p>${bars(depts.map(([d,p])=>[esc(d),p,p+'%',p<50?'var(--red)':'']),{max:100})}</section>
+ <section class="card"><h2>Tren kepatuhan per bulan</h2><p class="muted small">% karyawan (sesuai filter) yang memenuhi ${MIN_JAM} jam</p>${bars(MS.map((l,k)=>[MSS(k),trend[k],trend[k]+'%',k===q?'var(--red)':'']).slice(y0,y0+12),{max:100})}</section></div>
+ <section class="card mt"><div class="between"><h2>${L.length.toLocaleString('id-ID')} karyawan</h2><span class="muted small">Urut dari jam paling sedikit · halaman ${f.page+1} dari ${pages}</span></div>
+ <div class="scroll mt"><table class="stack"><thead><tr><th>NAMA · NIK</th><th>SBU · DEPARTEMEN</th><th>JABATAN</th><th>ONLINE</th><th>OFFLINE</th><th>TOTAL</th><th>STATUS</th><th>12 BULAN ${2025+y0/12}</th></tr></thead><tbody>
+ ${rows.map(e=>{const h=H[e.id][q],m=tot(h)>=MIN_JAM;return `<tr class="rowlink" data-a="emp" data-v="${e.id}" tabindex="0"><td data-l="Nama"><b>${esc(e.name)}</b><br><span class="muted small">${e.nik}</span></td><td data-l="SBU · Dept">${e.sbu} · ${esc(e.dept)}</td><td data-l="Jabatan">${e.role}</td><td data-l="Online">${jamF(h.on)} j</td><td data-l="Offline">${jamF(h.off)} j</td><td data-l="Total"><b>${jamF(tot(h))} j</b></td><td data-l="Status"><span class="pill ${m?'ok':'red'}">${m?'Memenuhi':`Kurang ${jamF(MIN_JAM-tot(h))} j`}</span></td><td data-l="12 bulan"><span class="qdots">${MS.slice(y0,y0+12).map((l,j)=>{const k=y0+j;return `<i class="${meets(e.id,k)?'y':'n'} ${k===q?'cur':''}" title="${l}: ${jamF(tot(H[e.id][k]))} jam"></i>`}).join('')}</span></td></tr>`}).join('')||'<tr><td class="muted">Tidak ada karyawan yang cocok.</td></tr>'}</tbody></table></div>
+ <div class="row mt" style="justify-content:center"><button class="btn sm" data-a="jpage" data-v="-1" ${f.page===0?'disabled':''}>‹ Sebelumnya</button><span class="small muted">${L.length?f.page*per+1:0}–${Math.min(L.length,f.page*per+per)} dari ${L.length}</span><button class="btn sm" data-a="jpage" data-v="1" ${f.page>=pages-1?'disabled':''}>Berikutnya ›</button></div>
+ <p class="muted small mt">Jam per sesi: kelas offline 4–8 jam, online live 2–4 jam, eksternal 8–16 jam (data contoh). Mulai 2027, jam e-learning dihitung dari durasi video yang benar-benar ditonton. Kotak 12 bulan: hijau = memenuhi, merah = belum, kotak bergaris = bulan terpilih.</p></section>`};
+
+/* ---------------- PENETAPAN LEVEL ---------------- */
+V['a-level']=()=>{const f=ui.lv||(ui.lv={sbu:'Semua'});const emps=D.E.filter(e=>f.sbu==='Semua'||e.sbu===f.sbu);
+ const ov=[];Object.entries(S.lvOv||{}).forEach(([id,o])=>Object.entries(o).forEach(([ci,x])=>ov.push([D.E[+id],+ci,x])));
+ const changed=Object.keys(S.tgt||{}).length>0;
+ const cell=(role,ci)=>{const g=emps.filter(e=>e.role===role);const p=pct(g.filter(e=>lvNow(e,ci)>=tgtOf(role,ci)).length,g.length);const[bg,fg]=p>=75?['#0B2A4A','#fff']:p>=50?['#3E6390','#fff']:p>=30?['#F3C7CE','#6E0D1C']:['#B4152B','#fff'];return `<div class="hc" style="background:${bg};color:${fg};cursor:default" title="${role} · ${esc(COMPS[ci][1])}: ${p}% dari ${g.length} orang"><b>${p}%</b><span>${g.length} org</span></div>`};
+ return `<div class="top"><div><p class="eyebrow">Target per jabatan · level aktual per orang · aturan otomatis</p><h1>Penetapan level kompetensi</h1></div></div>${sampleNote}
+ <section class="card"><div class="between"><div><h2>1. Target level per jabatan</h2><p class="muted small">Level minimal (1–5) yang wajib dicapai tiap jabatan untuk tiap kompetensi. Ubah langsung di tabel.</p></div><span class="pill ok">${changed?'Sudah diubah Admin HC':'Sesuai ketetapan HC'}</span></div>
+ <div class="scroll mt"><table class="tgt"><thead><tr><th>JABATAN</th>${COMPS.map(c=>`<th title="${esc(c[1])}">${c[0]}<br><span class="muted small">${c[2]}</span></th>`).join('')}</tr></thead><tbody>
+ ${ROLES.map(role=>`<tr><td><b>${role}</b></td>${COMPS.map((c,i)=>`<td><select data-tgt="${role}|${i}" aria-label="Target ${role} ${esc(c[1])}" class="${S.tgt?.[role]?.[i]!=null?'chg':''}">${[1,2,3,4,5].map(n=>`<option ${n===tgtOf(role,i)?'selected':''}>${n}</option>`).join('')}</select></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ <div class="row mt"><button class="btn sm" data-a="tgtreset" ${changed?'':'disabled'}>Kembalikan ke ketetapan HC</button><span class="muted small">Target jabatan (dikonfirmasi HC): Operator 2 · Staff 3 · Assistant Manager = target Staff + 1 · Manager ke atas 5. Leadership & Technical belum bisa diberi target: daftar kompetensinya masih TODO.</span></div></section>
+ <section class="card mt"><h2>2. Level aktual per orang</h2>${RULE_NOTE}<p class="small">Level otomatis bisa <b>ditetapkan manual</b> oleh Admin HC di profil karyawan (mis. hasil asesmen atau uji praktik). Setiap penetapan tercatat di audit trail dan menggantikan level otomatis.</p>
+ ${ov.length?`<div class="scroll mt"><table class="stack"><thead><tr><th>KARYAWAN</th><th>KOMPETENSI</th><th>OTOMATIS → DITETAPKAN</th><th>OLEH</th></tr></thead><tbody>${ov.map(([e,ci,x])=>`<tr class="rowlink" data-a="emp" data-v="${e.id}" tabindex="0"><td data-l="Karyawan"><b>${esc(e.name)}</b><br><span class="muted small">${e.role} · ${esc(e.dept)} · ${e.sbu}</span></td><td data-l="Kompetensi">${esc(COMPS[ci][1])}</td><td data-l="Level">L${lvAuto(e,ci)} → <b>L${x.v}</b></td><td data-l="Oleh">${esc(x.by)} · ${esc(x.at)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted small mt">Belum ada level yang ditetapkan manual. Buka profil karyawan di Direktori & talenta untuk menetapkan.</p>'}</section>
+ <section class="card mt"><div class="between"><div><h2>3. Pemenuhan target: jabatan × kompetensi</h2><p class="muted small">% karyawan yang level aktualnya ≥ target jabatan</p></div><div style="min-width:200px">${sel('lsbu',['Semua',...SBUS],f.sbu,'SBU')}</div></div>
+ <div class="scroll mt"><div class="heat2" style="grid-template-columns:150px repeat(${COMPS.length},minmax(64px,1fr))"><div></div>${COMPS.map(c=>`<div class="hh" title="${esc(c[1])}">${c[0]}</div>`).join('')}
+ ${ROLES.map(role=>`<div class="hr">${role}</div>${COMPS.map((c,i)=>cell(role,i)).join('')}`).join('')}</div></div></section>`};
+
+/* ---------------- PROFIL KARYAWAN (versi baru) ---------------- */
+V['a-karyawan']=()=>{const e=D.E[ui.emp??D.rina.id];const boss=e.boss!=null?D.E[e.boss]:null;const recs=D.R.filter(r=>r.e===e.id).sort((a,b)=>b.date.localeCompare(a.date));
+ const certs=allCerts().filter(c=>c.e===e.id);const lv=lvArr(e);
+ const gaps=COMPS.map((c,i)=>[c,i,tgtOf(e.role,i)-lv[i]]).filter(x=>x[2]>0).sort((a,b)=>b[2]-a[2]).slice(0,3);
+ const series=[{n:'Rata-rata level semua kompetensi',c:'var(--navy2)',v:[avg(e.lv0),...e.lvq.map(a=>avg(a))]}];
+ const lq=23,h=H[e.id][lq],M12=[...Array(12)].map((_,j)=>12+j),mx=Math.max(MIN_JAM*1.5,...M12.map(k=>tot(H[e.id][k])));
+ const okQ=M12.filter(k=>meets(e.id,k)).length;
+ return `<p class="eyebrow"><a href="#a-direktori">← Direktori & talenta</a></p>
+ <div class="card" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:18px"><span class="av" style="width:64px;height:64px;font-size:20px;background:var(--navy);color:#fff">${initials(e.name)}</span><div style="flex:1;min-width:220px"><h1>${esc(e.name)}</h1><p class="muted">${e.role} · ${esc(e.dept)} (${esc(e.fungsi)}) · ${e.sbu}</p><p class="small">NIK ${e.nik} · masuk ${e.join} (${2027-e.join} tahun) · atasan ${boss?`<a href="#a-karyawan" data-a="emp" data-v="${boss.id}">${esc(boss.name)}</a>`:'—'}</p></div>
+ <div class="row">${[[f1(avg(lv)),'level rata-rata'],[`${metCount(e)}/${COMPS.length}`,'capai target jabatan'],[`${jamF(tot(h))} j`,`jam ${MS[lq]}`],[certs.filter(c=>certSt(c)==='ok').length,'sertifikat terverifikasi'],[recs.length,'training 2025–26']].map(([v,l])=>`<div style="text-align:center;padding:8px 14px;border:1px solid var(--line);border-radius:10px"><b style="font-size:22px;display:block">${v}</b><span class="small muted">${l}</span></div>`).join('')}</div></div>
+ <section class="card"><div class="between"><div><h2>Level kompetensi</h2><p class="muted small">Target dari jabatan ${e.role} · level otomatis dari riwayat training · Admin HC dapat menetapkan level manual</p></div><a class="small" href="#a-level">Atur target jabatan →</a></div>
+ <div class="scroll mt"><table class="stack"><thead><tr><th>KOMPETENSI</th><th>TARGET</th><th>OTOMATIS</th><th>LEVEL DITETAPKAN</th><th>STATUS</th><th>SEJAK 2025</th></tr></thead><tbody>
+ ${GROUPS.map(g=>{const cs=COMPS.map((c,i)=>[c,i]).filter(([c])=>c[2]===g.id);return `<tr><td colspan="6" class="small" style="font-weight:800;background:var(--soft)">${g.id.toUpperCase()} COMPETENCY ${g.todo?'<span class="pill red">TODO</span>':''}</td></tr>${cs.map(([c,i])=>{const t=tgtOf(e.role,i),a=lvAuto(e,i),o=lvOvOf(e,i),v=lvNow(e,i),d=v-e.lv0[i];return `<tr><td data-l="Kompetensi"><b class="small">${esc(c[1])}</b><div class="lvbar" style="margin-top:4px;max-width:180px" aria-label="Level ${v} dari 5, target ${t}">${[1,2,3,4,5].map(n=>`<i class="${n<=v?'on':''} ${n===t?'tg':''}"></i>`).join('')}</div></td><td data-l="Target">L${t}</td><td data-l="Otomatis">L${a}</td>
+  <td data-l="Ditetapkan"><select data-lvset="${i}" aria-label="Tetapkan level ${esc(c[1])}"><option value="">Ikuti otomatis (L${a})</option>${[1,2,3,4,5].map(n=>`<option value="${n}" ${o&&o.v===n?'selected':''}>L${n} (tetapkan)</option>`).join('')}</select>${o?`<br><span class="muted small">oleh ${esc(o.by)} · ${esc(o.at)}</span>`:''}</td>
+  <td data-l="Status"><span class="pill ${v>=t?'ok':'red'}">${v>=t?'Capai target':'Gap −'+(t-v)}</span></td><td data-l="Sejak 2025"><span class="small" style="color:${d>0?'var(--ok)':d<0?'var(--red2)':'var(--mut)'}">${d>0?'▲'+d:d<0?'▼'+(-d):'—'}</span></td></tr>`}).join('')||`<tr><td colspan="6" class="muted small">Belum ada data (menunggu daftar kompetensi).</td></tr>`}`}).join('')}</tbody></table></div>
+ ${RULE_NOTE}</section>
+ <div class="grid g2e mt"><section class="card"><div class="between"><h2>Jam training per bulan · 2026</h2><span class="pill ${okQ===12?'ok':'warn'}">${okQ}/12 bulan memenuhi</span></div><p class="muted small">Minimal ${MIN_JAM} jam per bulan · <span style="color:var(--navy2)">■</span> offline <span style="color:#7FA6D8">■</span> online</p>
+ <div class="jbars">${M12.map(k=>{const l=MS[k],x=H[e.id][k],t=tot(x);return `<div class="jb" title="${l}: ${jamF(x.off)} j offline + ${jamF(x.on)} j online"><div class="jarea"><div class="jst" style="height:${t/mx*140}px"><i class="on" style="flex:${x.on}"></i><i class="off" style="flex:${x.off}"></i></div></div><b class="${t>=MIN_JAM?'y':'n'}">${jamF(t)}</b><span>${MONTHS[k%12].slice(0,3)}</span></div>`}).join('')}<div class="jline" style="bottom:${33+MIN_JAM/mx*140}px"><span>${MIN_JAM} jam</span></div></div>
+ <p class="small mt">${MS[lq]}: ${jamF(h.off)} jam offline + ${jamF(h.on)} jam online = <b>${jamF(tot(h))} jam</b> · ${tot(h)>=MIN_JAM?'<span class="pill ok">Memenuhi</span>':`<span class="pill red">Kurang ${jamF(MIN_JAM-tot(h))} jam</span>`}</p></section>
+ <div class="grid" style="align-content:start"><section class="card"><h2>Perkembangan level</h2>${lineChart(series,['Awal 2025',...QS])}</section>
+ <section class="card"><h2>Rencana pengembangan (usulan)</h2>${gaps.map(([c,i,g])=>{const vids=T.filter(t=>compOf(t.code)===i);return `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b class="small">${esc(c[1])}</b> <span class="pill red">gap −${g}</span><br><span class="small muted">${vids.length?'E-learning: '+vids.map(t=>t.code).join(', '):'Belum ada video untuk kompetensi ini'}</span></div>`}).join('')||'<p class="muted small">Semua kompetensi sudah mencapai target jabatan.</p>'}</section></div></div>
+ <section class="card mt"><h2>Sertifikasi</h2><div class="scroll mt"><table class="stack"><thead><tr><th>SERTIFIKASI</th><th>PENERBIT · NOMOR</th><th>TERBIT</th><th>BERLAKU S.D.</th><th>STATUS</th></tr></thead><tbody>${certs.map(c=>{const[s,k]=ST[certSt(c)];const dl=daysLeft(c);return `<tr><td data-l="Sertifikasi"><b>${esc(c.name)}</b></td><td data-l="Penerbit">${esc(c.issuer)}<br><span class="muted small">${esc(c.no)}</span></td><td data-l="Terbit">${fdate(c.issued)}</td><td data-l="Berlaku">${c.until?fdate(c.until)+(dl!==null&&dl<0?' <span class="pill red">kedaluwarsa</span>':dl<=60?` <span class="pill warn">${dl} hr lagi</span>`:''):'Seumur hidup'}</td><td data-l="Status"><span class="pill ${k}">${s}</span></td></tr>`}).join('')||'<tr><td class="muted">Belum ada sertifikat.</td></tr>'}</tbody></table></div></section>
+ <section class="card mt"><h2>Riwayat training</h2><div class="scroll mt"><table class="stack"><thead><tr><th>TANGGAL</th><th>TOPIK</th><th>JENIS · JAM</th><th>ALASAN TERPILIH</th><th>PRE → POST</th><th>FORM C</th><th>LEVEL</th></tr></thead><tbody>${recs.map(r=>`<tr><td data-l="Tanggal">${r.date}</td><td data-l="Topik"><b>${r.sub}</b> ${esc(subName(r.sub))}<br><span class="muted small">${esc(COMPS[r.ci][1])}</span></td><td data-l="Jenis">${r.kind}<br><span class="muted small">${r.hrs} jam · ${r.mode}</span></td><td data-l="Alasan">${r.reason}</td><td data-l="Skor">${r.pre} → <b>${r.post}</b> <span class="small" style="color:${r.post>r.pre?'var(--ok)':'var(--red2)'}">(${r.post-r.pre>=0?'+':''}${r.post-r.pre})</span></td><td data-l="Form C">${r.fc}</td><td data-l="Level">L${r.lb} → <b style="color:${r.la>r.lb?'var(--ok)':'inherit'}">L${r.la}</b></td></tr>`).join('')||'<tr><td class="muted">Belum ada riwayat.</td></tr>'}</tbody></table></div></section>`};
+
+/* ---------------- RIWAYAT TRAINING: tambahan bagian ---------------- */
+const rwBase=V['a-riwayat'];
+V['a-riwayat']=()=>{const html=rwBase();const f=ui.rw;const[q0,q1]=f.per==='2025'?[0,3]:f.per==='2026'?[4,7]:[0,7];
+ const emps=D.E.filter(e=>(f.sbu==='Semua'||e.sbu===f.sbu)&&(f.dept==='Semua'||e.dept===f.dept));const es=new Set(emps.map(e=>e.id));
+ const inC=ci=>f.grp==='Semua'||COMPS[ci][2]===f.grp;
+ const R=D.R.filter(r=>es.has(r.e)&&inC(r.ci)&&r.q>=q0&&r.q<=q1);const NS=D.NS.filter(x=>es.has(x.e)&&inC(x.ci)&&x.q>=q0&&x.q<=q1);const st=indStats(R);
+ const gb=[['Turun (< 0)',r=>r.post-r.pre<0],['0–9',r=>r.post-r.pre>=0&&r.post-r.pre<10],['10–19',r=>r.post-r.pre>=10&&r.post-r.pre<20],['20–29',r=>r.post-r.pre>=20&&r.post-r.pre<30],['≥ 30',r=>r.post-r.pre>=30]].map(([l,fn])=>[l,R.filter(fn).length]);
+ let down=0;emps.forEach(e=>COMPS.forEach((c,ci)=>{if(!inC(ci))return;for(let k=Math.max(q0,0);k<=q1;k++){const a=lvlAt(e,ci,k-1),b=lvlAt(e,ci,k);if(b<a&&!R.some(r=>r.e===e.id&&r.ci===ci&&r.q===k))down++}}));
+ const subs=[...new Set(R.map(r=>r.sub).concat(NS.map(x=>x.sub)))].map(s=>{const rr=R.filter(r=>r.sub===s);const ns=NS.filter(x=>x.sub===s).length;const t=indStats(rr);return{s,inv:rr.length+ns,hadir:rr.length,ns,t}}).sort((a,b)=>b.hadir-a.hadir);
+ const units=f.sbu==='Semua'?SBUS.map(s=>[s,emps.filter(e=>e.sbu===s)]):[...new Set(emps.map(e=>e.dept))].map(d=>[d,emps.filter(e=>e.dept===d)]);
+ const urow=([n,g])=>{const ids=new Set(g.map(e=>e.id));const rr=R.filter(r=>ids.has(r.e));const u=new Set(rr.map(r=>r.e)).size;const j=rr.reduce((s,r)=>s+r.hrs,0);return `<tr><td data-l="${f.sbu==='Semua'?'SBU':'Departemen'}"><b>${esc(n)}</b></td><td data-l="Karyawan">${g.length.toLocaleString('id-ID')}</td><td data-l="Peserta unik">${u.toLocaleString('id-ID')} <span class="muted small">(${pct(u,g.length)}%)</span></td><td data-l="Sesi">${rr.length.toLocaleString('id-ID')}</td><td data-l="Tidak hadir">${NS.filter(x=>ids.has(x.e)).length}</td><td data-l="Jam total">${jamF(j)}</td><td data-l="Jam / orang">${jamF(g.length?j/g.length:0)}</td><td data-l="Kenaikan skor">+${f1(avg(rr.map(r=>r.post-r.pre)))}</td></tr>`};
+ const extra=`<section class="card mt"><h2>Indikator peningkatan setelah training</h2><p class="muted small">${f.per==='Semua'?'2025–2026':f.per} · ${st.n.toLocaleString('id-ID')} sesi sesuai filter</p>
+ <div class="grid g3 mt"><div><p class="small" style="font-weight:800">1 · NILAI PRE → POST</p><p style="font-size:26px;font-weight:800;margin:4px 0">${Math.round(st.pre)} → ${Math.round(st.post)} <span style="font-size:16px;color:var(--ok)">+${f1(st.gain)}</span></p><p class="muted small">Sebaran kenaikan skor (jumlah sesi)</p>${bars(gb.map(([l,n],i)=>[l,n,n,i===0?'var(--red)':'']))}</div>
+ <div><p class="small" style="font-weight:800">2 · PERUBAHAN LEVEL</p><p style="font-size:26px;font-weight:800;margin:4px 0">${pct(st.up,st.n)}% <span style="font-size:14px;font-weight:600" class="muted">sesi naik level</span></p>${bars([['Naik setelah training',st.up,st.up,'var(--ok)'],['Tetap',st.same,st.same],['Turun (penilaian ulang)',down,down,'var(--red)']])}<p class="muted small">"Turun" berasal dari penilaian ulang atasan, bukan dari training.</p></div>
+ <div><p class="small" style="font-weight:800">3 · PENILAIAN ATASAN (FORM C)</p><p style="font-size:26px;font-weight:800;margin:4px 0">${f1(st.fc)} <span style="font-size:14px;font-weight:600" class="muted">rata-rata, skala 1–5</span></p>${bars([1,2,3,4,5].map(n=>{const c=R.filter(r=>r.fc===n).length;return[`${n} · ${['Belum','Basic','Skilled','Advanced','Contoh'][n-1]}`,c,c]}))}</div></div></section>
+ <section class="card mt"><div class="between"><div><h2>Jumlah peserta per judul training</h2><p class="muted small">Diundang = hadir + tidak hadir · klik baris untuk melihat siapa saja</p></div></div>
+ <div class="scroll mt"><table class="stack"><thead><tr><th>JUDUL TRAINING</th><th>DIUNDANG</th><th>HADIR</th><th>TIDAK HADIR</th><th>PRE → POST</th><th>NAIK LEVEL</th><th>FORM C</th><th>JAM TOTAL</th></tr></thead><tbody>
+ ${subs.map(x=>`<tr class="rowlink" data-a="rwtop" data-v="${x.s}" tabindex="0"><td data-l="Judul"><b>${x.s}</b> ${esc(subName(x.s))}</td><td data-l="Diundang">${x.inv}</td><td data-l="Hadir"><b>${x.hadir}</b> <span class="muted small">(${pct(x.hadir,x.inv)}%)</span></td><td data-l="Tidak hadir">${x.ns}</td><td data-l="Pre → post">${Math.round(x.t.pre)} → ${Math.round(x.t.post)} <span class="small" style="color:var(--ok)">+${f1(x.t.gain)}</span></td><td data-l="Naik level">${pct(x.t.up,x.t.n)}%</td><td data-l="Form C">${f1(x.t.fc)}</td><td data-l="Jam">${jamF(x.t.jam)}</td></tr>`).join('')||'<tr><td class="muted">Tidak ada data.</td></tr>'}</tbody></table></div></section>
+ <section class="card mt"><h2>Peserta per ${f.sbu==='Semua'?'SBU':'departemen di '+f.sbu}</h2><p class="muted small">${f.sbu==='Semua'?'Pilih SBU di filter atas untuk melihat rincian per departemen.':''}</p>
+ <div class="scroll mt"><table class="stack"><thead><tr><th>${f.sbu==='Semua'?'SBU':'DEPARTEMEN'}</th><th>KARYAWAN</th><th>PESERTA UNIK</th><th>SESI</th><th>TIDAK HADIR</th><th>JAM TOTAL</th><th>JAM / ORANG</th><th>KENAIKAN SKOR</th></tr></thead><tbody>${units.map(urow).join('')}</tbody></table></div></section>`;
+ const i=html.indexOf('<section class="card mt" id="partdetail"');
+ return i<0?html+extra:html.slice(0,i)+extra+html.slice(i)};
+
+/* ---------------- PROFIL PESERTA: jam bulan ini ---------------- */
+const ppBase=V['p-profil'];
+V['p-profil']=()=>{const html=ppBase();if(S.role==='atasan')return html;const h=hours();const e=D.rina;const ok=h>=MIN_JAM;
+ return html+`<section class="card mt"><div class="between"><div><h2>Jam training · Januari 2027</h2><p class="muted small">Minimal ${MIN_JAM} jam per bulan (online + offline)</p></div><span class="pill ${ok?'ok':'warn'}">${ok?'Memenuhi':`Kurang ${jamF(MIN_JAM-h)} jam`}</span></div>
+ <div class="hbar mt" aria-label="${jamF(h)} dari ${MIN_JAM} jam"><i style="width:${Math.min(100,h/MIN_JAM*100)}%"></i></div><p class="small mt"><b>${jamF(h)} jam</b> tercatat dari e-learning (durasi video yang ditonton + survei). Kelas offline/online live yang diikuti akan ditambahkan Admin HC.</p>
+ <p class="muted small">Riwayat 2026 (data contoh): ${[...Array(12)].map((_,j)=>`${MONTHS[j].slice(0,3)} ${jamF(tot(H[e.id][12+j]))} j`).join(' · ')}</p></section>`};
+
+/* ---------------- navigasi, aksi, filter ---------------- */
+HOME.admin='a-beranda';
+NAV.admin=[['BERANDA',[['a-beranda','Ringkasan']]],
+ ['PERENCANAAN',[['a-tna','TNA 2027',()=>String(S.tna.filter(r=>r[5]==='wait').length||'')],['a-seleksi','Seleksi peserta'],['a-jadwal','Jadwal 2027']]],
+ ['KOMPETENSI & KONTEN',[['a-kerangka','Kerangka kompetensi'],['a-level','Penetapan level'],['a-konten','Konten & bank soal'],['a-angkatan','Angkatan & notifikasi']]],
+ ['ORGANISASI',[['a-direktori','Direktori & talenta'],['a-verif','Verifikasi sertifikat',()=>String(allCerts().filter(c=>certSt(c)==='wait').length||'')],['a-pengguna','Pengguna & akses',()=>String(Object.values(S.pend).filter(v=>v==='wait').length||'')]]],
+ ['LAPORAN',[['a-riwayat','Riwayat training'],['a-jam','Jam training (min. 8 jam)'],['a-analitik','Analitik & laporan']]]];
+Object.assign(FLT,{hq:['home','q'],hsbu:['home','sbu'],jq:['jam','q'],jsbu:['jam','sbu'],jdept:['jam','dept'],jrole:['jam','role'],lsbu:['lv','sbu']});
+Object.assign(EXTRA,{
+ jst(v){ui.jam.st=v;ui.jam.page=0;render(true)},
+ jpage(v){ui.jam.page+=+v;render(true)},
+ tgtreset(){S.tgt={};audit('Admin HC','mengembalikan target level jabatan ke ketetapan HC');save();toast('Target jabatan dikembalikan ke ketetapan HC');render(true)},
+ jamcsv(){const f=ui.jam,q=MIX(f.q);const L=D.E.filter(e=>(f.sbu==='Semua'||e.sbu===f.sbu)&&(f.dept==='Semua'||e.dept===f.dept)&&(f.role==='Semua'||e.role===f.role)&&(f.st==='Semua'||(f.st==='Memenuhi'?meets(e.id,q):!meets(e.id,q))));
+  csvDl(`jam-training-${f.q.replace(' ','-')}.csv`,[['NIK','Nama','SBU','Departemen','Jabatan','Bulan','Jam online','Jam offline','Total jam','Status (min. 8 jam)'],...L.map(e=>{const h=H[e.id][q];return[e.nik,e.name,e.sbu,e.dept,e.role,f.q,jamF(h.on),jamF(h.off),jamF(tot(h)),tot(h)>=MIN_JAM?'Memenuhi':'Belum memenuhi']})])}});
+document.addEventListener('change',e=>{const el=e.target;if(el.dataset.flt&&/^j/.test(el.dataset.flt)&&ui.jam)ui.jam.page=0},true);
+document.addEventListener('change',e=>{const el=e.target;
+ if(el.dataset.tgt){const[role,ci]=el.dataset.tgt.split('|');S.tgt=S.tgt||{};(S.tgt[role]=S.tgt[role]||{})[+ci]=+el.value;audit('Admin HC',`menetapkan target ${role} · ${COMPS[+ci][1]} = Level ${el.value}`);save();toast(`✓ Target ${role} · ${COMPS[+ci][0]} = L${el.value}`);render(true)}
+ if(el.dataset.lvset!==undefined){const ci=+el.dataset.lvset,emp=D.E[ui.emp??D.rina.id];S.lvOv=S.lvOv||{};const o=S.lvOv[emp.id]=S.lvOv[emp.id]||{};
+  if(el.value===''){delete o[ci];if(!Object.keys(o).length)delete S.lvOv[emp.id];audit('Admin HC',`mengembalikan level ${COMPS[ci][1]} ${emp.name} ke otomatis`);toast('Level kembali mengikuti perhitungan otomatis')}
+  else{o[ci]={v:+el.value,by:'Admin HC',at:'1 Feb 2027'};audit('Admin HC',`menetapkan level ${COMPS[ci][1]} ${emp.name} = L${el.value} (otomatis L${lvAuto(emp,ci)})`);toast(`✓ Level ${COMPS[ci][0]} ${emp.name} ditetapkan L${el.value}`)}
+  save();render(true)}});
+
 /* ---------- render & routing ---------- */
 const app=document.getElementById('app');
 function route(){let r=location.hash.slice(1)||'masuk';if(!V[r]||r.startsWith('_'))r='masuk';if(r!=='masuk'&&!S.user)r='masuk';return r}
@@ -864,7 +1041,6 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,k=f.d
  if(k==='tna'){const fd=new FormData(f);S.tna.push([fd.get('dept'),fd.get('month'),fd.get('code'),fd.get('kind'),fd.get('target'),'wait']);audit('Admin HC',`menerima request TNA ${fd.get('code')} dari ${fd.get('dept')}`);save();toast('✓ Request TNA masuk');ui.tnaF='Semua';render(true)}});
 lastRoute=route();render();
 }
-
 </script>
 </body>
 </html>
