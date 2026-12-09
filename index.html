@@ -59,8 +59,9 @@ main{padding:28px clamp(16px,3vw,40px) 60px;max-width:1240px;width:100%}
 .pill{display:inline-block;font-size:12px;font-weight:800;border-radius:99px;padding:2px 10px;background:var(--blbg);color:var(--navy2);white-space:nowrap}
 .pill.ok{background:var(--okbg);color:var(--ok)}.pill.red{background:var(--redbg);color:var(--red2)}.pill.warn{background:var(--warnbg);color:var(--warn)}.pill.mut{background:var(--soft);color:var(--mut)}
 label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700}
-input[type=text],input[type=search],input[type=password],input[type=date],input[type=number],select,textarea{width:100%;min-height:44px;border:1px solid var(--line2);border-radius:10px;padding:10px 12px;background:var(--card);font-size:16px;font-weight:500}
+input[type=text],input[type=search],input[type=password],input[type=date],input[type=month],input[type=datetime-local],input[type=number],select,textarea{width:100%;min-height:44px;border:1px solid var(--line2);border-radius:10px;padding:10px 12px;background:var(--card);font-size:16px;font-weight:500}
 textarea{resize:vertical}
+input[type=date],input[type=month],input[type=datetime-local]{cursor:pointer;min-height:44px}
 input::placeholder,textarea::placeholder{color:inherit;opacity:.5;font-style:italic}
 input:focus::placeholder,textarea:focus::placeholder{opacity:0}
 .exnote{font-size:12px;color:var(--mut);margin-top:2px}
@@ -243,6 +244,9 @@ const parseID=s=>{const m=String(s).match(/(\d+) (\w+) (\d{4})/);return m?new Da
 const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const fmtL=d=>`${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
 const fmtS=d=>`${d.getDate()} ${MONTHS[d.getMonth()].slice(0,3)}`;
+/* tanggal dari pemilih kalender (YYYY-MM-DD / YYYY-MM-DDTHH:MM) → teks */
+const fmtD=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(v||'');if(!m)return v||'';const t=`${+m[3]} ${MONTHS[+m[2]-1].slice(0,3)} ${m[1]}`;return m[4]?`${t}, pukul ${m[4]}.${m[5]}`:t};
+const isoD=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const TODAY=new Date(2027,1,1);
 T.forEach(t=>{t.rel=parseID(t.upload)});
 const plan=t=>({rel:t.rel,post:addD(t.rel,13),formA:addD(t.rel,27),obs:addD(t.rel,28),formC:addD(t.rel,55),ext:addD(t.rel,83)});
@@ -271,8 +275,8 @@ const SEED=()=>({cdec:{},myCerts:[],tgt:{},lvOv:{},
  prog:{
   'COM-01':{pre:{done:true,score:60,ans:ansFor('COM-01',3)},post:{done:true,score:100,ans:ansFor('COM-01',5)},max:TP['COM-01'].dur,survey:{done:true,v:[5,4,5]},formD:4},
   'MAN-5R-01':{pre:{done:true,score:80,ans:ansFor('MAN-5R-01',4)},post:{done:true,score:100,ans:ansFor('MAN-5R-01',5)},max:TP['MAN-5R-01'].dur,survey:{done:true,v:[4,4,5]},formD:3}},
- formA:[{d:'25 Jan 2027',from:'Assistant Manager QC',out:'Rekap reject Line 3 (Excel)',tg:'26 Jan, 10.00',pic:'Rina',q:'Line 3 saja atau semua line?',para:'Siap Pak, saya kirim rekap reject Line 3 format Excel besok jam 10.00.',res:'Sesuai, tanpa pengerjaan ulang',ev:'konfirmasi-chat.jpg'}],
- draft:{d:'1 Feb 2027',from:'Leader Produksi Line 2',out:'Cek ulang 20 sampel batch B-114',tg:'',pic:'',q:'Yang dicek dimensi saja atau juga visual?',para:'Oke, saya cek ulang 20 sampel B-114 untuk dimensi dan visual.',res:'',ev:''},
+ formA:[{d:'2027-01-25',from:'Assistant Manager QC',out:'Rekap reject Line 3 (Excel)',tg:'2027-01-26T10:00',pic:'Rina',q:'Line 3 saja atau semua line?',para:'Siap Pak, saya kirim rekap reject Line 3 format Excel besok jam 10.00.',res:'Sesuai, tanpa pengerjaan ulang',ev:'konfirmasi-chat.jpg'}],
+ draft:{d:'2027-02-01',from:'Leader Produksi Line 2',out:'Cek ulang 20 sampel batch B-114',tg:'',pic:'',q:'Yang dicek dimensi saja atau juga visual?',para:'Oke, saya cek ulang 20 sampel B-114 untuk dimensi dan visual.',res:'',ev:''},
  selfchk:[true,false,false],formASent:false,formB:null,
  gen:{},notes:{'COM-01':[['01:40','Kebiasaan saya: siapkan jawaban sebelum leader selesai. Coba tahan.']]},
  obs:[],rateC:0,formCSaved:false,coachDone:false,delegate:false,
@@ -417,15 +421,15 @@ V['p-tugas']=()=>{
  const d=S.draft,n=S.formA.length;
  const chk=d=>({out:!!d.out.trim(),tg:/\d/.test(d.tg),pic:!!d.pic.trim(),para:!!d.para.trim()});
  const pcHtml=d=>{const k=chk(d),ok=Object.values(k).every(Boolean);return `<div class="card" style="padding:14px;background:${ok?'var(--okbg)':'var(--warnbg)'};border-color:transparent"><p class="small" style="font-weight:800;color:${ok?'var(--ok)':'var(--warn)'}">CEK KELENGKAPAN · ${ok?'SIAP DISIMPAN':'BELUM LENGKAP'}</p><ul class="small plain">
- <li>${k.out?'✓ Output sudah jelas.':'! Output belum diisi.'}</li><li>${k.tg?'✓ Tenggat sudah disebut.':'! Tenggat belum disebut (tanggal/jam).'}</li><li>${k.pic?'✓ PIC sudah diisi.':'! PIC belum diisi.'}</li><li>${k.para?'✓ Pesan konfirmasi sudah ditulis.':'! Pesan konfirmasi belum ditulis.'}</li></ul><p class="small muted" style="margin-top:6px">Dicek oleh sistem. Keputusan tetap di atasan lewat Form B.</p></div>`};
+ <li>${k.out?'✓ Output sudah jelas.':'! Output belum diisi.'}</li><li>${k.tg?'✓ Tenggat sudah disebut.':'! Tenggat belum dipilih.'}</li><li>${k.pic?'✓ PIC sudah diisi.':'! PIC belum diisi.'}</li><li>${k.para?'✓ Pesan konfirmasi sudah ditulis.':'! Pesan konfirmasi belum ditulis.'}</li></ul><p class="small muted" style="margin-top:6px">Dicek oleh sistem. Keputusan tetap di atasan lewat Form B.</p></div>`};
  V._pc=pcHtml;V._ok=d=>Object.values(chk(d)).every(Boolean);
- const field=(k,l,ta)=>{const ph=esc(EXA1[k]||'');return `<label class="f">${l}${ta?`<textarea rows="2" data-d="${k}" placeholder="${ph}">${esc(d[k])}</textarea>`:`<input type="text" data-d="${k}" value="${esc(d[k])}" placeholder="${ph}">`}</label>`};
+ const field=(k,l,ta)=>{const ph=esc(EXA1[k]||'');const dt=k==='d'?'date':k==='tg'?'datetime-local':'';if(dt)return `<label class="f">${l}<input type="${dt}" data-d="${k}" value="${esc(/^\d{4}-\d{2}-\d{2}/.test(d[k])?d[k]:'')}" min="2027-01-01${dt==='date'?'':'T00:00'}" max="2027-12-31${dt==='date'?'':'T23:59'}"></label>`;return `<label class="f">${l}${ta?`<textarea rows="2" data-d="${k}" placeholder="${ph}">${esc(d[k])}</textarea>`:`<input type="text" data-d="${k}" value="${esc(d[k])}" placeholder="${ph}">`}</label>`};
  const cur=S.formB?2:S.formASent?1:0;
  return tabsel+head+`<ol class="row small plain" style="font-weight:800;margin-bottom:14px">${['Draf','Terkirim','Dikonfirmasi atasan'].map((s,i)=>`<li class="pill ${i<=cur?(i===cur?'red':'ok'):'mut'}">${i+1} ${s}</li>`).join('')}</ol>
  <div class="grid g2"><div class="grid" style="align-content:start">
- ${S.formA.map((x,i)=>`<article class="card"><div class="between"><h2>Instruksi ${i+1} · ${esc(x.d)}</h2><span class="pill ok">Lengkap</span></div><dl class="grid g2e small dl">${[['Siapa yang meminta',x.from],['Inti permintaan (output)',x.out],['Tenggat · PIC',x.tg+' · '+x.pic],['Pertanyaan klarifikasi',x.q||'—'],['Pesan konfirmasi','“'+x.para+'”'],['Hasil',x.res||'—']].map(([a,b])=>`<div><dt class="muted">${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl><p class="muted small mt">Bukti: ${esc(x.ev||'—')}</p></article>`).join('')}
+ ${S.formA.map((x,i)=>`<article class="card"><div class="between"><h2>Instruksi ${i+1} · ${esc(fmtD(x.d))}</h2><span class="pill ok">Lengkap</span></div><dl class="grid g2e small dl">${[['Siapa yang meminta',x.from],['Inti permintaan (output)',x.out],['Tenggat · PIC',fmtD(x.tg)+' · '+x.pic],['Pertanyaan klarifikasi',x.q||'—'],['Pesan konfirmasi','“'+x.para+'”'],['Hasil',x.res||'—']].map(([a,b])=>`<div><dt class="muted">${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl><p class="muted small mt">Bukti: ${esc(x.ev||'—')}</p></article>`).join('')}
  ${n<3&&!S.formASent?`<article class="card" style="border-color:var(--navy2)"><div class="between"><h2>Instruksi ${n+1}</h2><span class="pill red">Sedang diisi</span></div>
- <p class="exnote mt">Tulisan samar di setiap kolom adalah contoh pengisian. Contoh hilang saat Anda mengetuk kolom.</p><div class="grid g2e mt" style="gap:12px">${field('d','Tanggal')}${field('from','Siapa yang meminta (jabatan/fungsi)')}${field('out','Inti permintaan (output)')}${field('tg','Tenggat')}${field('pic','PIC (penanggung jawab)')}${field('res','Hasil (sesuai? ada pengerjaan ulang?)')}</div>
+ <p class="exnote mt">Tulisan samar di setiap kolom adalah contoh pengisian. Contoh hilang saat Anda mengetuk kolom.</p><div class="grid g2e mt" style="gap:12px">${field('d','Tanggal')}${field('from','Siapa yang meminta (jabatan/fungsi)')}${field('out','Inti permintaan (output)')}${field('tg','Tenggat (tanggal & jam)')}${field('pic','PIC (penanggung jawab)')}${field('res','Hasil (sesuai? ada pengerjaan ulang?)')}</div>
  <div class="grid mt" style="gap:12px">${field('q','Pertanyaan klarifikasi yang saya ajukan',1)}${field('para','Pesan konfirmasi (ulangi permintaan dengan kata-kata sendiri)',1)}
  <label class="card drop"><span><b>Bukti: tangkapan layar atau foto catatan</b><br><span class="muted small" id="evname">${d.ev?esc(d.ev):'JPG, PNG, PDF'}</span></span><span class="btn sm">Pilih bukti</span><input type="file" accept="image/*,.pdf" data-a="file" class="vh"></label>
  <div id="pcwrap">${pcHtml(d)}</div></div>
@@ -474,7 +478,7 @@ V['t-tim']=()=>{
  return `<div class="top"><div><p class="eyebrow">Siti Aminah · Assistant Manager QC · 4 anggota tim di pilot</p><h1>${S.formASent&&!S.formB?'Form A Rina menunggu konfirmasi Anda':'Posisi tim minggu ini'}</h1></div><button class="btn" data-a="delegate">${S.delegate?'✓ Validasi dialihkan ke Taufik Hidayat':'Cuti? Alihkan validasi ke atasan lain'}</button></div>
  <section class="card"><h2>Posisi tim di setiap tahap</h2><div class="scroll mt"><table class="stack"><thead><tr><th>ANGGOTA</th><th>TOPIK</th><th>8 MINGGU</th><th>BERIKUTNYA</th></tr></thead><tbody>${team.map(([n,r,c,nx])=>`<tr><td data-l="Anggota"><b>${n}</b><br><span class="muted small">${r}</span></td><td data-l="Topik">${c} ${esc(tname(c))}</td><td data-l="8 minggu"><span class="weeks">${W(weekOf(TP[c]))}</span></td><td data-l="Berikutnya"><b>${nx}</b></td></tr>`).join('')}</tbody></table></div></section>
  <div class="grid g2e mt"><article class="card"><p class="eyebrow" style="font-weight:800">FORM B · KONFIRMASI ATASAN (LEVEL 2)</p><h3>Rina Kusuma · COM-01 ${esc(tA.name)}</h3><p class="small muted">${esc(tA.formB)}</p>
- ${S.formB?`<p class="pill ok mt" style="margin-top:12px">✓ ${esc(S.formB.decision)} · rating awal ${S.formB.rating}</p>`:S.formASent?`<div class="mt">${S.formA.map((x,i)=>`<p class="small" style="padding:6px 0;border-bottom:1px solid var(--line)"><b>${i+1}.</b> ${esc(x.out)} · <span class="muted">${esc(x.tg)} · ${esc(x.pic)}</span><br><i>“${esc(x.para)}”</i></p>`).join('')}</div>
+ ${S.formB?`<p class="pill ok mt" style="margin-top:12px">✓ ${esc(S.formB.decision)} · rating awal ${S.formB.rating}</p>`:S.formASent?`<div class="mt">${S.formA.map((x,i)=>`<p class="small" style="padding:6px 0;border-bottom:1px solid var(--line)"><b>${i+1}.</b> ${esc(x.out)} · <span class="muted">${esc(fmtD(x.tg))} · ${esc(x.pic)}</span><br><i>“${esc(x.para)}”</i></p>`).join('')}</div>
  <form data-f="formB" class="mt">${tA.formBq.map((q,i)=>`<fieldset class="fbq"><legend class="small"><b>${esc(q)}</b></legend><div class="seg">${['Ya','Sebagian','Tidak'].map(o=>`<button type="button" class="${fb.ans[i]===o?'on':''}" data-a="fbans" data-i="${i}" data-v="${o}">${o}</button>`).join('')}</div></fieldset>`).join('')}
  <p class="small mt" style="font-weight:800">Rating awal (1–5)</p><div class="scale" style="margin-top:6px">${[1,2,3,4,5].map(n=>`<button type="button" class="${fb.rating===n?'on':''}" data-a="fbrate" data-v="${n}">${n}</button>`).join('')}</div>
  <label class="f mt">Catatan (1–2 kalimat)<textarea name="note" rows="2" data-fb="note" placeholder="mis. Rina mengonfirmasi tenggat dan PIC sebelum mulai di ketiga instruksi; satu pesan belum menyebut format file.">${esc(fb.note)}</textarea></label>
@@ -490,7 +494,7 @@ V['t-tim']=()=>{
  ${S.formCSaved?`<p class="pill ok mt">✓ Rating ${S.rateC} tersimpan · Form D post dikirim ke Dimas</p>`:`<button class="btn pri mt" data-a="saveC" ${okC&&S.rateC?'':'disabled'}>Simpan rating</button>`}
  ${S.formCSaved?`<div class="card mt" style="padding:12px;background:${gap>=2?'var(--warnbg)':'var(--okbg)'};border-color:transparent"><b class="small">Form D (penilaian diri) Dimas: ${dimasD} · Form C Anda: ${S.rateC}</b><p class="small">${gap>=2?`Selisih ${gap} poin → bahan percakapan coaching. ${S.coachDone?'✓ Coaching 15 menit dijadwalkan.':`<button class="btn sm" data-a="coach">Jadwalkan coaching</button>`}`:'Selisih kurang dari 2 poin, tidak perlu coaching khusus.'}</p></div>`:''}</article></div>
  <section class="card mt" style="background:var(--navy);color:#fff;border-color:var(--navy)"><h2>Catat observasi sekarang, bukan di minggu 8</h2><p style="color:#C9D3E3" class="small">Satu kalimat per kejadian. Log ini yang mengisi Form C.</p>
- <form data-f="obs" class="row mt"><input type="text" name="o" required placeholder="mis. Dimas menyingkirkan barang tidak terpakai dari meja inspeksi tanpa diingatkan" style="flex:1"><button class="btn red">+ Tambah observasi</button></form></section>`};
+ <form data-f="obs" class="row mt"><input type="date" name="od" required min="2027-01-01" max="2027-12-31" value="${isoD(addD(plan(TP['MAN-5R-01']).obs,S.obs.length*7))}" aria-label="Tanggal kejadian" style="width:auto"><input type="text" name="o" required placeholder="mis. Dimas menyingkirkan barang tidak terpakai dari meja inspeksi tanpa diingatkan" style="flex:1"><button class="btn red">+ Tambah observasi</button></form></section>`};
 
 V['t-formc']=()=>{const t=TP['MAN-5R-01'],okC=S.obs.length>=3;return `<div class="top"><div><p class="eyebrow">Tampilan HP · dibuka dari link WhatsApp</p><h1>Form C lewat HP</h1></div></div>
  <div class="mobile"><div style="background:var(--navy);color:#fff;padding:18px"><div class="row"><span class="logo" style="width:30px;height:30px"><img src="Bagian%201/media/mark.png" alt="Logo Indoprima Group"></span><span class="small" style="color:#C9D3E3">Link khusus Siti Aminah · berlaku 7 hari</span></div><p class="small" style="margin-top:14px;color:#F3C7CE;font-weight:800">FORM C · RATING LEVEL 3</p><h2 style="font-size:20px">Dimas Prakoso · ${esc(t.name)}</h2></div>
@@ -508,7 +512,7 @@ V['a-tna']=()=>{
  <form data-f="tna" class="grid mt" style="gap:12px"><label class="f">Departemen<select name="dept"><option>Produksi</option><option>QC</option><option>Maintenance</option><option>Logistik</option><option>HR/GA</option></select></label>
  <label class="f">Klasifikasi<select name="kind"><option>Video e-learning</option><option>Online live</option><option>Offline (kelas)</option></select></label>
  <label class="f">Topik<select name="code">${T.map(t=>`<option value="${t.code}">${t.code} ${esc(t.name)}</option>`).join('')}</select></label>
- <label class="f">Rencana bulan<select name="month">${MONTHS.map(m=>`<option>${m} 2027</option>`).join('')}</select></label>
+ <label class="f">Rencana bulan<input type="month" name="month" min="2027-01" max="2027-12" value="2027-01" required></label>
  <label class="f">Target output *<textarea name="target" rows="3" required placeholder="mis. Operator mengonfirmasi output, tenggat, dan PIC sebelum mulai; pengerjaan ulang karena salah tangkap instruksi berkurang"></textarea></label><button class="btn pri">Ajukan request</button></form></section>
  <section class="card"><div class="between"><h2>Request masuk</h2><div class="seg">${['Semua','Menunggu','Disetujui'].map(f=>`<button class="${ui.tnaF===f?'on':''}" data-a="tnaf" data-v="${f}">${f}</button>`).join('')}</div></div>
  <div class="scroll mt"><table class="stack"><thead><tr><th>DEPT · BULAN</th><th>PROGRAM</th><th>TARGET OUTPUT</th><th>STATUS</th></tr></thead><tbody>${rows.map(r=>`<tr><td data-l="Dept"><b>${esc(r[0])}</b><br><span class="muted small">${esc(r[1])}</span></td><td data-l="Program"><b>${esc(tname(r[2]))}</b><br><span class="muted small">${r[2]} · ${esc(r[3])}</span></td><td data-l="Target" class="small">${esc(r[4])}</td><td data-l="Status">${r[5]==='wait'?`<button class="btn sm red" data-a="approve" data-v="${S.tna.indexOf(r)}">Setujui</button>`:'<span class="pill ok">✓ Disetujui</span>'}</td></tr>`).join('')||'<tr><td class="muted">Tidak ada request.</td></tr>'}</tbody></table></div></section></div>`};
@@ -1067,6 +1071,7 @@ const A={
  dir(v){ui.dirSel=v;render(true)},pass(v){ui.passT=+v;render(true)}};
 Object.assign(A,EXTRA);
 const SKIP_PREVENT=new Set(['logout','opentopic','tasktab']);
+document.addEventListener('click',e=>{const el=e.target;if(el.tagName==='INPUT'&&/^(date|month|datetime-local)$/.test(el.type)&&!el.disabled){try{el.showPicker()}catch(_){}}});
 VDB.all().then(o=>{const k=Object.keys(o);k.forEach(c=>{VURL[c]=URL.createObjectURL(o[c])});if(k.length)render(true)}).catch(()=>{});
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||(el.tagName==='INPUT'&&el.type!=='button')||el.tagName==='SELECT'||el.tagName==='TEXTAREA')return;const a=el.dataset.a;if(!A[a])return;if(!SKIP_PREVENT.has(a)||el.tagName==='BUTTON')e.preventDefault();A[a](el.dataset.v,el)});
 document.addEventListener('change',e=>{const el=e.target,a=el.dataset.a;
@@ -1103,8 +1108,8 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,k=f.d
  if(k==='note'){const n=f.n.value.trim();if(!n)return;const v=document.getElementById('vid');(S.notes[S.topic]=S.notes[S.topic]||[]).push([mm(v?v.currentTime:0),n]);save();render(true)}
  if(k==='gen'){const files=document.getElementById('genfiles').textContent;S.gen[S.taskTab]={note:f.note.value.trim(),files:files==='Foto atau PDF'?'':files};audit('Rina Kusuma',`mengirim Form A ${S.taskTab}`);save();toast('✓ Form A terkirim ke atasan');render(true)}
  if(k==='formB'){const dec=e.submitter?.dataset.v||'Dikonfirmasi';S.formB={...ui.formB,decision:dec};audit('Siti Aminah',`mengisi Form B Rina Kusuma (COM-01): ${dec}, rating ${ui.formB.rating}`);save();toast(`✓ Form B: ${dec}`);render(true)}
- if(k==='obs'){const o=f.o.value.trim();if(!o)return;S.obs.push([fmtS(addD(plan(TP['MAN-5R-01']).obs,S.obs.length*7)),o]);audit('Siti Aminah','menambah log observasi Dimas Prakoso');save();toast(`✓ Observasi ${S.obs.length} dicatat`);render(true)}
- if(k==='tna'){const fd=new FormData(f);S.tna.push([fd.get('dept'),fd.get('month'),fd.get('code'),fd.get('kind'),fd.get('target'),'wait']);audit('Admin HC',`menerima request TNA ${fd.get('code')} dari ${fd.get('dept')}`);save();toast('✓ Request TNA masuk');ui.tnaF='Semua';render(true)}});
+ if(k==='obs'){const o=f.o.value.trim();if(!o)return;const od=f.od&&f.od.value?new Date(f.od.value+'T00:00:00'):addD(plan(TP['MAN-5R-01']).obs,S.obs.length*7);S.obs.push([fmtS(od),o]);audit('Siti Aminah','menambah log observasi Dimas Prakoso');save();toast(`✓ Observasi ${S.obs.length} dicatat`);render(true)}
+ if(k==='tna'){const fd=new FormData(f);const mv=String(fd.get('month')||'2027-01');S.tna.push([fd.get('dept'),`${MONTHS[+mv.slice(5,7)-1]} ${mv.slice(0,4)}`,fd.get('code'),fd.get('kind'),fd.get('target'),'wait']);audit('Admin HC',`menerima request TNA ${fd.get('code')} dari ${fd.get('dept')}`);save();toast('✓ Request TNA masuk');ui.tnaF='Semua';render(true)}});
 lastRoute=route();render();
 }
 </script>
